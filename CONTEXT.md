@@ -44,7 +44,10 @@ src/
 ├── app/
 │   ├── api/
 │   │   ├── auth/             # Stage 1: Silent JWT + HttpOnly rotating refresh tokens
-│   │   └── trains/search/    # Stage 2: PostgreSQL + Redis cached train & 7-day matrix API
+│   │   ├── bookings/         # Stage 3: Tatkal lock (Redis NX + PG SKIP LOCKED), telemetry & checkout sim
+│   │   ├── passengers/       # Stage 3: Atomic cancellation + FIFO waitlist auto-promotion
+│   │   ├── trains/search/    # Stage 2: PostgreSQL + Redis cached train & 7-day matrix API
+│   │   └── webhooks/payment/ # Stage 3: HMAC-verified idempotent webhook & auto-refund
 │   ├── globals.css           # Stage 0 dual-theme tokens, easings, utilities
 │   ├── layout.tsx            # Inter + Playfair Display + JetBrains Mono + ThemeProvider
 │   ├── page.tsx              # Stage 1: Home (/)
@@ -56,12 +59,14 @@ src/
 │   ├── station-hub/          # Stage 7: IRCTC Station Hub
 │   └── mobile-demo/          # Stage 8: Mobile PWA & Swipe-to-Pay
 ├── components/
+│   ├── booking/              # Stage 3: CoachBerthSelector, TelemetryDrawer, AddPassengerModal, GoldenHourWindowBanner
 │   └── IrctcLogo.tsx         # Scalable SVG emblem (Navy+Amber light / Gold dark)
 ├── context/
 │   └── ThemeContext.tsx      # Dual-theme state synced to data-theme & .dark
 ├── lib/
 │   ├── db.ts                 # PostgreSQL connection pool
-│   ├── redis.ts              # Redis client + safe fallback
+│   ├── redis.ts              # Redis client + NX checkout gate + safe fallback
+│   ├── tatkal-engine.ts      # Stage 3: Race-condition-free Tatkal lock, webhook & FIFO WL engine
 │   └── types.ts              # Shared domain TypeScript interfaces
 └── sql/
     ├── schema.sql            # Full PostgreSQL DDL (locks, webhooks, WL counters)
@@ -74,7 +79,7 @@ src/
 - [x] **Stage 0:** Design Plan, `CONTEXT.md`, Dual-Theme Tokens, `schema.sql`, `seed.ts`
 - [x] **Stage 1:** Silent JWT + Refresh Token Auth, Home (`/`) Dual-Theme Hero + Floating Multi-Tab Search + `⌘K` Natural-Language Finder
 - [x] **Stage 2:** Train Search & 7-Day Matrix (`/search`) + API (`/api/trains/search`)
-- [ ] **Stage 3:** 1-Click Tatkal Engine (`/booking`) + Redis/PG Locks + Idempotent Webhook + Live Lock/FIFO Telemetry Drawer
+- [x] **Stage 3:** 1-Click Tatkal Engine (`/booking`) + Redis/PG Locks + Idempotent Webhook + Live Lock/FIFO Telemetry Drawer
 - [ ] **Stage 4:** Live Chart Vacancy Explorer (`/vacancy`) 72-Berth SVG Map
 - [ ] **Stage 5:** Smart 1-Stop Connecting Routes (`/connecting-routes`) Single-PNR Booking
 - [ ] **Stage 6:** Smart PNR Command Center (`/pnr-command/[pnr]`) + FIFO Cancellation + E-Catering + Offline QR & `.ics` Pass
@@ -83,5 +88,5 @@ src/
 
 ### Approved Upgrades
 - [x] **Upgrade 1:** `⌘K` Natural-Language Finder (`src/components/ui/CommandFinder.tsx`)
-- [ ] **Upgrade 2:** Live FIFO/Lock Telemetry Drawer (Stage 3 & 6)
+- [x] **Upgrade 2:** Live FIFO/Lock Telemetry Drawer (Stage 3 & 6)
 - [ ] **Upgrade 3:** Offline QR + `.ics` Boarding Pass (Stage 6 & 8)

@@ -165,3 +165,115 @@ export interface LoungeService {
   features: string[];
   tag?: string;
 }
+
+export interface BaySeatState {
+  berthNumber: number;
+  coach: string;
+  berthType: 'LB' | 'MB' | 'UB' | 'SL' | 'SU';
+  berthTypeFull: string;
+  status: 'AVAILABLE' | 'LOCKED' | 'BOOKED';
+  lockedByUserId?: string | null;
+  lockToken?: string | null;
+  lockExpiresAt?: string | null;
+  bookingId?: string | null;
+  assignedPassenger?: string | null;
+  price: number;
+}
+
+export interface BookingPassengerRecord {
+  id: string;
+  bookingId: string;
+  name: string;
+  age: number;
+  gender: 'M' | 'F' | 'O';
+  berthPreference: string;
+  bookingStatus: 'CNF' | 'RAC' | 'WL';
+  currentStatus: 'CNF' | 'RAC' | 'WL' | 'CAN';
+  wlNumber: number | null;
+  racNumber: number | null;
+  coach: string | null;
+  berthNumber: number | null;
+  berthType: string | null;
+  fare: number;
+  cancelledAt?: string | null;
+}
+
+export interface FareBreakdown {
+  baseFare: number;
+  tatkalCharges: number;
+  cateringCharges: number;
+  convenienceFeeGst: number;
+  insuranceCharges: number;
+  totalAmount: number;
+  passengerCount: number;
+}
+
+export interface BookingRecord {
+  id: string;
+  pnr: string;
+  userId: string;
+  trainNumber: string;
+  trainName: string;
+  journeyDate: string;
+  fromStation: string;
+  toStation: string;
+  classCode: string;
+  quota: string;
+  bookingStatus: 'PENDING_LOCK' | 'CONFIRMED' | 'REFUND_INITIATED' | 'CANCELLED' | 'EXPIRED';
+  paymentStatus: 'PENDING' | 'PAID' | 'REFUND_INITIATED';
+  totalFare: number;
+  insuranceOpted: boolean;
+  autoUpgrade: boolean;
+  lowerBerthOnly: boolean;
+  mobile: string;
+  email: string;
+  lockToken: string | null;
+  lockExpiresAt: string | null;
+  createdAt: string;
+  passengers: BookingPassengerRecord[];
+}
+
+export interface WebhookEventRecord {
+  eventId: string;
+  provider: string;
+  eventType: string;
+  signatureValid: boolean;
+  processingStatus: 'RECEIVED' | 'PROCESSED' | 'REFUND_TRIGGERED' | 'FAILED';
+  bookingId: string | null;
+  pnr: string | null;
+  processedAt: string | null;
+  createdAt: string;
+  note?: string;
+}
+
+export interface TelemetryEventLog {
+  id: string;
+  timestamp: string;
+  layer: 'REDIS' | 'POSTGRES' | 'WEBHOOK' | 'FIFO_WL';
+  action: string;
+  detail: string;
+  severity: 'info' | 'success' | 'warning' | 'error';
+}
+
+export interface TatkalTelemetrySnapshot {
+  backendMode: 'postgres+redis' | 'memory-fallback';
+  redisGate: {
+    lockKey: string;
+    active: boolean;
+    ttlSeconds: number;
+    lockToken: string | null;
+  };
+  waitlistCounter: {
+    trainNumber: string;
+    journeyDate: string;
+    classCode: string;
+    quota: string;
+    nextWlNumber: number;
+    activeWaitlistCount: number;
+  };
+  baySeats: BaySeatState[];
+  activeBookings: BookingRecord[];
+  waitlistQueue: Array<BookingPassengerRecord & { pnr: string }>;
+  webhookEvents: WebhookEventRecord[];
+  eventLogs: TelemetryEventLog[];
+}
