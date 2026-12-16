@@ -1,7 +1,7 @@
 'use client';
 
-import React from 'react';
-import { Clock } from 'lucide-react';
+import React, { useState } from 'react';
+import { Clock, ExternalLink, Map as MapIcon, MapPin } from 'lucide-react';
 import {
   DESTINATION_POINT,
   ORIGIN_POINT,
@@ -35,9 +35,18 @@ export const VisualRouteMap: React.FC<VisualRouteMapProps> = ({
   onSelectRoute,
   isDark,
 }) => {
+  const [mapMode, setMapMode] = useState<'corridor' | 'google'>('corridor');
+
   const origin = ORIGIN_POINT;
   const hub = activeRoute.hubPoint;
   const dest = DESTINATION_POINT;
+
+  const hubWaypoint = encodeURIComponent(`${activeRoute.hubStationName} Railway Station`);
+  const googleMapsExternalUrl = `https://www.google.com/maps/dir/?api=1&origin=New+Delhi+Railway+Station&waypoints=${hubWaypoint}&destination=Mumbai+Central+Railway+Station&travelmode=transit`;
+  const googleMapsApiKey = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY;
+  const googleMapsEmbedUrl = googleMapsApiKey
+    ? `https://www.google.com/maps/embed/v1/directions?key=${googleMapsApiKey}&origin=New+Delhi+Railway+Station&waypoints=${hubWaypoint}&destination=Mumbai+Central+Railway+Station&mode=transit`
+    : `https://maps.google.com/maps?saddr=New+Delhi+Railway+Station&daddr=${hubWaypoint}+to:Mumbai+Central+Railway+Station&output=embed`;
 
   // Dynamic Bezier offsets per hub so paths sweep naturally across the map
   const leg1Bend =
@@ -84,19 +93,29 @@ export const VisualRouteMap: React.FC<VisualRouteMapProps> = ({
       {/* Card Header */}
       <div
         className={cn(
-          'flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 px-5 py-3.5 border-b',
+          'flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 px-5 py-3.5 border-b',
           isDark ? 'border-[#E8C166]/15' : 'border-slate-100'
         )}
       >
         <div>
-          <h2
-            className={cn(
-              'text-[15px] font-bold tracking-tight',
-              isDark ? 'text-[#F8FAFC]' : 'text-[#0F1E3D]'
-            )}
-          >
-            Visual Route Map
-          </h2>
+          <div className="flex flex-wrap items-center gap-2.5">
+            <h2
+              className={cn(
+                'text-[15px] font-bold tracking-tight',
+                isDark ? 'text-[#F8FAFC]' : 'text-[#0F1E3D]'
+              )}
+            >
+              Visual Route Map
+            </h2>
+            <span
+              className={cn(
+                'text-xs font-semibold font-mono-num tabular-nums whitespace-nowrap',
+                isDark ? 'text-[#E8C166]' : 'text-[#D97706]'
+              )}
+            >
+              {activeRoute.totalDistance} • {activeRoute.totalDuration} overall
+            </span>
+          </div>
           <p className={cn('text-xs mt-0.5', isDark ? 'text-slate-300' : 'text-slate-600')}>
             Visual Journey Route:{' '}
             <span className={cn('font-semibold', isDark ? 'text-[#E8C166]' : 'text-[#0F1E3D]')}>
@@ -104,18 +123,176 @@ export const VisualRouteMap: React.FC<VisualRouteMapProps> = ({
             </span>
           </p>
         </div>
-        <div
-          className={cn(
-            'text-xs font-semibold font-mono-num tabular-nums whitespace-nowrap',
-            isDark ? 'text-[#E8C166]' : 'text-slate-600'
-          )}
-        >
-          {activeRoute.totalDistance} • {activeRoute.totalDuration} overall
+
+        <div className="flex flex-wrap items-center gap-2">
+          {/* Map Mode Segmented Toggle */}
+          <div
+            role="group"
+            aria-label="Map view mode"
+            className={cn(
+              'inline-flex items-center rounded-full p-0.5 border transition-colors',
+              isDark
+                ? 'bg-[#0B1120] border-[#E8C166]/25'
+                : 'bg-[#FAF9F6] border-[#0F1E3D]/15'
+            )}
+          >
+            <button
+              type="button"
+              onClick={() => setMapMode('corridor')}
+              aria-pressed={mapMode === 'corridor'}
+              className={cn(
+                'inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold transition-all cursor-pointer',
+                mapMode === 'corridor'
+                  ? isDark
+                    ? 'bg-[#E8C166] text-[#0B1120] shadow-sm'
+                    : 'bg-[#0F1E3D] text-[#FAF9F6] shadow-sm'
+                  : isDark
+                    ? 'text-slate-300 hover:text-[#E8C166]'
+                    : 'text-[#0F1E3D]/70 hover:text-[#0F1E3D]'
+              )}
+            >
+              <MapPin
+                size={12}
+                className={cn(
+                  mapMode === 'corridor'
+                    ? isDark
+                      ? 'text-[#0B1120]'
+                      : 'text-[#D97706]'
+                    : 'opacity-75'
+                )}
+              />
+              <span>Rail Corridor</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setMapMode('google')}
+              aria-pressed={mapMode === 'google'}
+              className={cn(
+                'inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold transition-all cursor-pointer',
+                mapMode === 'google'
+                  ? isDark
+                    ? 'bg-[#E8C166] text-[#0B1120] shadow-sm'
+                    : 'bg-[#0F1E3D] text-[#FAF9F6] shadow-sm'
+                  : isDark
+                    ? 'text-slate-300 hover:text-[#E8C166]'
+                    : 'text-[#0F1E3D]/70 hover:text-[#0F1E3D]'
+              )}
+            >
+              <MapIcon
+                size={12}
+                className={cn(
+                  mapMode === 'google'
+                    ? isDark
+                      ? 'text-[#0B1120]'
+                      : 'text-[#D97706]'
+                    : 'opacity-75'
+                )}
+              />
+              <span>Google Maps</span>
+            </button>
+          </div>
+
+          {/* Open in Google Maps External Link */}
+          <a
+            href={googleMapsExternalUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={cn(
+              'inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold border transition-colors whitespace-nowrap',
+              isDark
+                ? 'bg-[#0B1120]/80 border-[#E8C166]/30 text-[#E8C166] hover:bg-[#E8C166]/10 hover:border-[#E8C166]'
+                : 'bg-[#FAF9F6] border-[#D97706]/35 text-[#0F1E3D] hover:bg-[#D97706]/10 hover:border-[#D97706]'
+            )}
+          >
+            <span>Open in Google Maps</span>
+            <ExternalLink
+              size={12}
+              className={isDark ? 'text-[#E8C166]' : 'text-[#D97706]'}
+            />
+          </a>
         </div>
       </div>
 
-      {/* Interactive SVG Map Canvas */}
+      {/* Interactive Map Canvas */}
       <div className="relative p-3 sm:p-4">
+        {mapMode === 'google' ? (
+          <div
+            className={cn(
+              'relative w-full overflow-hidden rounded-xl border',
+              isDark ? 'border-[#E8C166]/20 bg-[#0B1120]' : 'border-[#0F1E3D]/15 bg-[#FAF9F6]'
+            )}
+          >
+            <iframe
+              key={googleMapsEmbedUrl}
+              src={googleMapsEmbedUrl}
+              title={`Live Google Maps route from New Delhi to Mumbai Central via ${activeRoute.hubStationName}`}
+              className="h-[340px] sm:h-[380px] w-full rounded-xl border-0 block"
+              style={
+                isDark
+                  ? { filter: 'invert(90%) hue-rotate(180deg) contrast(95%)' }
+                  : undefined
+              }
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              allowFullScreen
+            />
+
+            {/* Slim Floating Hub-Switcher Bar */}
+            <div
+              className={cn(
+                'absolute bottom-3 left-1/2 -translate-x-1/2 z-10 max-w-[calc(100%-1.5rem)] flex items-center gap-1.5 rounded-full px-2 py-1.5 border backdrop-blur-md shadow-lg overflow-x-auto',
+                isDark
+                  ? 'bg-[#0B1120]/90 border-[#E8C166]/30'
+                  : 'bg-[#FAF9F6]/95 border-[#0F1E3D]/15'
+              )}
+            >
+              <span
+                className={cn(
+                  'hidden sm:inline-block pl-2 pr-1 text-[11px] font-semibold whitespace-nowrap',
+                  isDark ? 'text-slate-300' : 'text-[#0F1E3D]/70'
+                )}
+              >
+                Hub:
+              </span>
+              {routes.map((route) => {
+                const isActive = route.id === activeRoute.id;
+                return (
+                  <button
+                    key={route.id}
+                    type="button"
+                    onClick={() => onSelectRoute(route.id)}
+                    aria-pressed={isActive}
+                    className={cn(
+                      'inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold whitespace-nowrap transition-all cursor-pointer',
+                      isActive
+                        ? isDark
+                          ? 'bg-[#E8C166] text-[#0B1120] shadow-sm'
+                          : 'bg-[#0F1E3D] text-[#FAF9F6] shadow-sm ring-1 ring-[#D97706]/50'
+                        : isDark
+                          ? 'text-slate-200 hover:bg-white/10 hover:text-[#E8C166]'
+                          : 'text-[#0F1E3D]/80 hover:bg-[#0F1E3D]/10'
+                    )}
+                  >
+                    <span
+                      className={cn(
+                        'h-1.5 w-1.5 rounded-full',
+                        isActive
+                          ? isDark
+                            ? 'bg-[#0B1120]'
+                            : 'bg-[#D97706]'
+                          : isDark
+                            ? 'bg-[#E8C166]/60'
+                            : 'bg-[#D97706]/70'
+                      )}
+                    />
+                    <span>{route.hubStationName}</span>
+                    <span className="opacity-70 font-mono-num">({route.hubStationCode})</span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        ) : (
         <div
           className={cn(
             'relative w-full overflow-hidden rounded-xl border',
@@ -582,6 +759,7 @@ export const VisualRouteMap: React.FC<VisualRouteMapProps> = ({
             <span>Click any hub pin to compare routes</span>
           </div>
         </div>
+        )}
       </div>
     </section>
   );
