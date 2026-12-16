@@ -1,6 +1,6 @@
 'use client';
 
-import { Barcode, Clock, Ticket as TicketIcon, MapPin, User, AlertCircle, TrendingUp, Search, Download, Bell, Share, Utensils } from 'lucide-react';
+import { Barcode, Clock, Ticket as TicketIcon, MapPin, AlertCircle, TrendingUp } from 'lucide-react';
 import { MOCK_PNR_INFO } from '@/lib/mock-data';
 import { cn } from '@/lib/utils';
 import { PremiumNavbar } from '@/components/ui/PremiumNavbar';

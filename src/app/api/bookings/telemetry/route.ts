@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import {
   expireBookingLockForDemo,
+  getTatkalAuditSummary,
   getTatkalTelemetrySnapshot,
   resetBayDemoState,
   sweepExpiredLocks,
@@ -8,6 +9,10 @@ import {
 
 export async function GET(req: NextRequest) {
   const { searchParams } = new URL(req.url);
+  if (searchParams.get('audit') === '1') {
+    const audit = await getTatkalAuditSummary();
+    return NextResponse.json({ ok: true, audit });
+  }
   const train = searchParams.get('train') ?? '12952';
   const date = searchParams.get('date') ?? '2026-12-10';
   const snapshot = await getTatkalTelemetrySnapshot('user_rohan_1', train, date);

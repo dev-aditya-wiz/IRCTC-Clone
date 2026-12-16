@@ -10,6 +10,7 @@ import { IrctcLogo } from '@/components/IrctcLogo';
 import { HeroTrainScene } from '@/lib/three/HeroTrainScene';
 import { HomeSearchBar } from '@/components/home/HomeSearchBar';
 import { ServicesShowcase } from '@/components/home/ServicesShowcase';
+import { MobileHomeView } from '@/components/mobile/MobileHomeView';
 
 export default function HomePage() {
   const { theme } = useTheme();
@@ -35,8 +36,11 @@ export default function HomePage() {
   }, []);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[var(--bg-canvas)] text-[var(--text-primary)]">
-      <PremiumNavbar />
+    <>
+      <MobileHomeView />
+
+      <div className="hidden md:flex min-h-screen flex-col bg-[var(--bg-canvas)] text-[var(--text-primary)]">
+        <PremiumNavbar />
 
       {/* Asymmetric Hero + Overlapping Floating Search Bar */}
       <section ref={heroRef} className="relative pt-10 sm:pt-14 pb-10 sm:pb-14 overflow-hidden">
@@ -134,6 +138,7 @@ export default function HomePage() {
           </div>
         </div>
       </footer>
-    </div>
+      </div>
+    </>
   );
 }

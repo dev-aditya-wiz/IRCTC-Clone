@@ -1,8 +1,9 @@
 'use client';
 
+import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Bell, Search, Train, User, Ticket } from 'lucide-react';
+import { Search, Train, Ticket } from 'lucide-react';
 import { useTheme } from '@/context/ThemeContext';
 
 const NAV_ITEMS = [
@@ -81,7 +82,7 @@ export default function Navbar() {
             </span>
             <div className="relative">
               <button className="flex items-center gap-2 px-3 py-2 rounded-full border border-slate-100 dark:border-[#E8C166]/30 text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-[#131C31]/60">
-                <img src="/favicon.ico" alt="" className="h-6 w-6 rounded-full" />
+                <Image src="/favicon.ico" alt="" width={24} height={24} className="h-6 w-6 rounded-full" />
                 <span className="hidden sm:inline">Rohan Kapoor</span>
                 <span className="ml-1 h-2 w-2 rounded-full bg-emerald-500 dark:bg-emerald-400" />
               </button>

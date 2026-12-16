@@ -1553,3 +1553,68 @@ export async function resetBayDemoState(): Promise<TatkalTelemetrySnapshot> {
   appendLog('REDIS', 'STATE_RESET', 'Reset Coach B4 Bay 4 & FIFO WL queue to clean initial state.', 'info');
   return getTatkalTelemetrySnapshot();
 }
+
+export interface TatkalAuditSummary {
+  totalBookings: number;
+  confirmedBookings: number;
+  allocatedBerths: number;
+  duplicateBerths: number;
+  duplicateBerthKeys: string[];
+  confirmedPassengerIds: string[];
+  waitlistCount: number;
+  cancelledCount: number;
+  webhookEventsCount: number;
+}
+
+export async function getTatkalAuditSummary(): Promise<TatkalAuditSummary> {
+  const state = getMemoryState();
+  const seenBerths = new Map<string, number>();
+  const confirmedPassengerIds: string[] = [];
+  let confirmedBookings = 0;
+  let allocatedBerths = 0;
+  let waitlistCount = 0;
+  let cancelledCount = 0;
+
+  for (const bkg of state.bookings.values()) {
+    if (bkg.bookingStatus === 'CONFIRMED') {
+      confirmedBookings++;
+    }
+    for (const pax of bkg.passengers) {
+      if (pax.currentStatus === 'CAN') {
+        cancelledCount++;
+        continue;
+      }
+      if (pax.currentStatus === 'WL') {
+        waitlistCount++;
+        continue;
+      }
+      if (pax.currentStatus === 'CNF' && pax.coach && pax.berthNumber !== null) {
+        allocatedBerths++;
+        const berthKey = `${pax.coach}-${pax.berthNumber}`;
+        seenBerths.set(berthKey, (seenBerths.get(berthKey) ?? 0) + 1);
+        if (bkg.bookingStatus === 'CONFIRMED') {
+          confirmedPassengerIds.push(pax.id);
+        }
+      }
+    }
+  }
+
+  const duplicateBerthKeys: string[] = [];
+  for (const [key, count] of seenBerths.entries()) {
+    if (count > 1) {
+      duplicateBerthKeys.push(key);
+    }
+  }
+
+  return {
+    totalBookings: state.bookings.size,
+    confirmedBookings,
+    allocatedBerths,
+    duplicateBerths: duplicateBerthKeys.length,
+    duplicateBerthKeys,
+    confirmedPassengerIds,
+    waitlistCount,
+    cancelledCount,
+    webhookEventsCount: state.webhookEvents.size,
+  };
+}

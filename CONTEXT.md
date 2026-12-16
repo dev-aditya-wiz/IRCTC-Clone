@@ -43,6 +43,7 @@
 src/
 ├── app/
 │   ├── api/
+│   │   ├── assistant/        # Stage 8: Interactive IRCTC AI Assistant chat + rail-intent & optional Gemini engine
 │   │   ├── auth/             # Stage 1: Silent JWT + HttpOnly rotating refresh tokens
 │   │   ├── bookings/         # Stage 3: Tatkal lock (Redis NX + PG SKIP LOCKED), telemetry & checkout sim
 │   │   ├── passengers/       # Stage 3: Atomic cancellation + FIFO waitlist auto-promotion
@@ -50,37 +51,46 @@ src/
 │   │   ├── station-hub/      # Stage 7: Instant lounge/retiring/cloakroom PNR booking API
 │   │   ├── trains/search/    # Stage 2: PostgreSQL + Redis cached train & 7-day matrix API
 │   │   └── webhooks/payment/ # Stage 3: HMAC-verified idempotent webhook & auto-refund
-│   ├── globals.css           # Stage 0 dual-theme tokens, easings, utilities
-│   ├── layout.tsx            # Inter + Playfair Display + JetBrains Mono + ThemeProvider
-│   ├── page.tsx              # Stage 1: Home (/)
+│   ├── globals.css           # Stage 0 + Stage 8 dual-theme tokens, easings, mobile-native & reduced-motion rules
+│   ├── layout.tsx            # Inter + Playfair Display + JetBrains Mono + PWA Viewport + AiAssistant + MobileBottomNav
+│   ├── page.tsx              # Stage 1 & 8: Responsive Home (Desktop Hero + Mobile PWA Home)
 │   ├── search/page.tsx       # Stage 2: Search & 7-Day Matrix (/search)
-│   ├── booking/page.tsx      # Stage 3: 1-Click Tatkal Booking (/booking)
+│   ├── booking/page.tsx      # Stage 3 & 8: 1-Click Tatkal Booking + Mobile Swipe-to-Pay (/booking)
 │   ├── vacancy/page.tsx      # Stage 4: Live Chart Vacancy Explorer (/vacancy)
 │   ├── connecting-routes/    # Stage 5: Smart 1-Stop Connecting Routes
+│   ├── pass/[pnr]/           # Stage 8: Mobile Digital Boarding Pass + Offline QR & Share
 │   ├── pnr-command/[pnr]/    # Stage 6: Smart PNR Command Center
 │   ├── station-hub/          # Stage 7: IRCTC Station Hub
-│   └── mobile-demo/          # Stage 8: Mobile PWA & Swipe-to-Pay
+│   └── mobile-demo/          # Stage 8: Mobile PWA Showcase
 ├── components/
+│   ├── assistant/            # Stage 8: Vaul AiAssistantSheet + Web Speech API voice input + action cards
 │   ├── booking/              # Stage 3: CoachBerthSelector, TelemetryDrawer, AddPassengerModal, GoldenHourWindowBanner
 │   ├── connecting/           # Stage 5: VisualRouteMap (SVG India map), RecommendedJourneyCard, SmartAnalyticsSidebar
+│   ├── mobile/               # Stage 8: MobileHomeView, MobileBottomNav, MobileTatkalCheckout, SwipeToPaySlider
 │   ├── pnr/                  # Stage 6: CoachPositionWayfinding, ECateringSection, FoodIllustrations, BoardingPassModal
 │   ├── station-hub/          # Stage 7: StationConcourseIllustration, StationServiceIcon, InstantReserveModal, MyBookingsModal
 │   ├── vacancy/              # Stage 4: CoachBerthMap (72-berth horizontal map, List/Bay views) & BerthPopover
 │   └── IrctcLogo.tsx         # Scalable SVG emblem (Navy+Amber light / Gold dark)
 ├── context/
+│   ├── AiAssistantContext.tsx# Stage 8: Global Vaul AI Assistant sheet state
+│   ├── AuthContext.tsx       # Stage 1: Silent JWT & rotating refresh token context
 │   └── ThemeContext.tsx      # Dual-theme state synced to data-theme & .dark
 ├── lib/
+│   ├── assistant-types.ts    # Stage 8: Typed AI Assistant messages & rich action cards
 │   ├── db.ts                 # PostgreSQL connection pool
 │   ├── redis.ts              # Redis client + NX checkout gate + safe fallback
-│   ├── tatkal-engine.ts      # Stage 3: Race-condition-free Tatkal lock, webhook & FIFO WL engine
+│   ├── tatkal-engine.ts      # Stage 3 & 8: Race-condition-free Tatkal lock, webhook, FIFO WL & audit summary engine
 │   ├── types.ts              # Shared domain TypeScript interfaces
 │   ├── connecting-routes-data.ts # Stage 5: Typed 1-stop connecting route plans, hub coordinates & amenities
-│   ├── pnr-command-data.ts   # Stage 6: PNR command details, live timeline stops, rake schematic, Surat E-Catering & .ics pass
+│   ├── pnr-command-data.ts   # Stage 6 & 8: PNR command details, live timeline stops, rake schematic, Surat E-Catering & .ics pass
 │   ├── station-hub-data.ts   # Stage 7: Station Hub stations, lounges, retiring rooms, cloakroom & fare calculator
 │   └── vacancy-data.ts       # Stage 4: Deterministic segment vacancy & 9-bay 72-berth generator
 └── sql/
     ├── schema.sql            # Full PostgreSQL DDL (locks, webhooks, WL counters)
     └── seed.ts               # Idempotent TypeScript seed script
+
+tests/
+└── tatkal_load_test.js       # Stage 8: k6 200-VU Tatkal concurrency, 10% duplicate webhook & 3-cancel FIFO test
 ```
 
 ---
@@ -94,7 +104,7 @@ src/
 - [x] **Stage 5:** Smart 1-Stop Connecting Routes (`/connecting-routes`) Single-PNR Booking
 - [x] **Stage 6:** Smart PNR Command Center (`/pnr-command/[pnr]`) + FIFO Cancellation + E-Catering + Offline QR & `.ics` Pass
 - [x] **Stage 7:** IRCTC Station Hub (`/station-hub`) Lounge/Retiring/Cloakroom Booking
-- [ ] **Stage 8:** Mobile PWA Views + `k6` Tatkal Concurrency Load Test (`tatkal_load_test.js`) + Impeccable Final Audit
+- [x] **Stage 8:** Mobile PWA Views + Interactive IRCTC AI Chatbot (`vaul` + Web Speech API + `/api/assistant/chat`) + Digital Boarding Pass (`/pass/[pnr]`) + `SwipeToPaySlider` + `k6` Tatkal Concurrency Load Test (`tests/tatkal_load_test.js`) + Impeccable Final Audit
 
 ### Approved Upgrades
 - [x] **Upgrade 1:** `⌘K` Natural-Language Finder (`src/components/ui/CommandFinder.tsx`)

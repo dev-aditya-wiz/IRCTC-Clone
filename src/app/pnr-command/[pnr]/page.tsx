@@ -65,21 +65,24 @@ export default function PnrCommandPage() {
 
   const handleTabSelect = (tab: CommandTab) => {
     setActiveTab(tab);
+    const scrollBehavior: ScrollBehavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      ? 'auto'
+      : 'smooth';
     if (tab === 'coach' || tab === 'platform') {
       document.getElementById('coach-wayfinding-section')?.scrollIntoView({
-        behavior: 'smooth',
+        behavior: scrollBehavior,
         block: 'center',
       });
     } else if (tab === 'catering') {
       document.getElementById('ecatering-section')?.scrollIntoView({
-        behavior: 'smooth',
+        behavior: scrollBehavior,
         block: 'center',
       });
     } else if (tab === 'amenities') {
       router.push('/station-hub?station=ST');
     } else if (tab === 'tracking') {
       document.getElementById('live-timeline-section')?.scrollIntoView({
-        behavior: 'smooth',
+        behavior: scrollBehavior,
         block: 'start',
       });
     }
@@ -584,6 +587,19 @@ export default function PnrCommandPage() {
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
+              <Link
+                href={`/pass/${details.rawPnr}`}
+                className={cn(
+                  'inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-bold transition-colors',
+                  isDark
+                    ? 'bg-[#131C31] border-[#E8C166]/35 text-[#E8C166] hover:bg-[#E8C166]/15'
+                    : 'bg-white border-slate-200 text-[#0F1E3D] hover:bg-slate-50'
+                )}
+              >
+                <QrCode size={14} />
+                <span>Digital Boarding Pass</span>
+              </Link>
+
               <button
                 type="button"
                 onClick={() => setQrModalOpen(true)}
@@ -595,7 +611,7 @@ export default function PnrCommandPage() {
                 )}
               >
                 <QrCode size={14} />
-                <span>Offline QR Boarding Pass</span>
+                <span>Offline QR Modal</span>
               </button>
 
               <button

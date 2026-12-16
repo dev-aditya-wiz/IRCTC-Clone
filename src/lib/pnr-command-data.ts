@@ -49,6 +49,11 @@ export interface PnrCommandDetails {
   haltDuration: string;
   passengerName: string;
   journeyDateIso: string;
+  departureTime: string;
+  arrivalTime: string;
+  durationLabel: string;
+  distanceLabel: string;
+  departsInNote: string;
 }
 
 export function formatPnrDisplay(raw: string): string {
@@ -61,6 +66,39 @@ export function formatPnrDisplay(raw: string): string {
 
 export function getPnrCommandDetails(rawPnr: string): PnrCommandDetails {
   const cleaned = rawPnr.replace(/[^a-zA-Z0-9]/g, '') || '4829104821';
+
+  if (cleaned === '4238910452') {
+    return {
+      rawPnr: cleaned,
+      formattedPnr: formatPnrDisplay(cleaned),
+      status: 'CONFIRMED',
+      trainNumber: '12951',
+      trainName: 'Mumbai Rajdhani Express',
+      fromCode: 'MMCT',
+      fromName: 'Mumbai Central',
+      toCode: 'NDLS',
+      toName: 'New Delhi',
+      coach: 'B4',
+      berth: '31',
+      berthType: 'Lower Berth',
+      tierLabel: 'SL',
+      platform: 'Platform 4',
+      platformNote: 'at Mumbai Central (MMCT)',
+      nextHalt: 'Surat (ST)',
+      nextHaltEta: '19:42',
+      runningStatus: 'On Time',
+      speedKmh: 118,
+      haltDuration: '5 mins stop',
+      passengerName: 'Rahul Sharma',
+      journeyDateIso: '2026-12-16',
+      departureTime: '17:00',
+      arrivalTime: '08:30',
+      durationLabel: '15h 30m',
+      distanceLabel: '1,384 km',
+      departsInNote: 'Departs in 45m',
+    };
+  }
+
   return {
     rawPnr: cleaned,
     formattedPnr: formatPnrDisplay(cleaned),
@@ -84,6 +122,11 @@ export function getPnrCommandDetails(rawPnr: string): PnrCommandDetails {
     haltDuration: '5 mins stop',
     passengerName: 'Rohan Sharma',
     journeyDateIso: '2026-12-16',
+    departureTime: '16:55',
+    arrivalTime: '08:35',
+    durationLabel: '15h 40m',
+    distanceLabel: '1,384 km',
+    departsInNote: 'Next Surat in 42m',
   };
 }
 

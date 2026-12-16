@@ -29,6 +29,7 @@ import { AddPassengerModal } from '@/components/booking/AddPassengerModal';
 import { CoachBerthSelector } from '@/components/booking/CoachBerthSelector';
 import { GoldenHourWindowBanner } from '@/components/booking/GoldenHourWindowBanner';
 import { TelemetryDrawer } from '@/components/booking/TelemetryDrawer';
+import { MobileTatkalCheckout } from '@/components/mobile/MobileTatkalCheckout';
 import { useTheme } from '@/context/ThemeContext';
 import { useAuth } from '@/context/AuthContext';
 import { MOCK_TRAINS, SAVED_PASSENGERS, STATIONS } from '@/lib/mock-data';
@@ -340,10 +341,10 @@ function BookingPageContent() {
   };
 
   // Step 1: Lock seats atomically via POST /api/bookings/lock (Redis SET NX EX 480 + PG FOR UPDATE SKIP LOCKED)
-  const acquireBookingLock = async (): Promise<boolean> => {
+  const acquireBookingLock = async (): Promise<{ bookingId: string; lockToken: string } | null> => {
     if (selectedPassengers.length === 0) {
       toast.error('Select at least 1 passenger to continue.');
-      return false;
+      return null;
     }
 
     setIsLocking(true);
@@ -388,7 +389,7 @@ function BookingPageContent() {
       if (!res.ok || !data.ok) {
         toast.error(data.error || 'Failed to lock berths.');
         if (data.telemetry) setTelemetry(data.telemetry);
-        return false;
+        return null;
       }
 
       if (data.telemetry) {
@@ -409,10 +410,10 @@ function BookingPageContent() {
 
       setCurrentStep(4);
       toast.success(`Seats locked for 8 mins! PNR Hold ${data.pnr}`);
-      return true;
+      return { bookingId: data.bookingId, lockToken: data.lockToken };
     } catch {
       toast.error('Network error while acquiring seat lock.');
-      return false;
+      return null;
     } finally {
       setIsLocking(false);
     }
@@ -489,6 +490,21 @@ function BookingPageContent() {
     await acquireBookingLock();
   };
 
+  // 1-Tap Mobile Swipe-to-Pay: atomically locks berths AND captures Instant UPI webhook
+  const handleMobileSwipePay = async () => {
+    if (activeBooking && activeBooking.status === 'PENDING_LOCK') {
+      await executeInstantUpiPayment();
+      return;
+    }
+    const locked = await acquireBookingLock();
+    if (locked) {
+      await executeInstantUpiPayment({
+        bookingIdOverride: locked.bookingId,
+        lockTokenOverride: locked.lockToken,
+      });
+    }
+  };
+
   const handleCancelPassenger = async (passengerId: string) => {
     try {
       const res = await fetch(`/api/passengers/${encodeURIComponent(passengerId)}/cancel`, {
@@ -554,6 +570,12 @@ function BookingPageContent() {
     .slice(0, 2)
     .toUpperCase();
 
+  const availableSeatCount = useMemo(() => {
+    const bayAvail = baySeats.filter((s) => s.status === 'AVAILABLE').length;
+    const classAvail = trainInfo.classes.find((c) => c.code === classCode)?.count ?? 42;
+    return Math.max(bayAvail, classAvail);
+  }, [baySeats, trainInfo.classes, classCode]);
+
   return (
     <div
       className={cn(
@@ -563,6 +585,26 @@ function BookingPageContent() {
     >
       <Toaster richColors position="bottom-right" />
 
+      <MobileTatkalCheckout
+        isDark={isDark}
+        trainInfo={trainInfo}
+        classCode={classCode}
+        availableCount={availableSeatCount}
+        passengers={passengers}
+        onTogglePassenger={togglePassenger}
+        onOpenAddPassenger={() => setAddModalOpen(true)}
+        onOpenTelemetry={() => setTelemetryOpen(true)}
+        fareBreakdown={fareBreakdown}
+        formatInr={formatInr}
+        ttlSeconds={activeBooking?.ttlSeconds ?? 522}
+        lockKey={activeBooking?.lockToken ?? 'mobile_prelock'}
+        isLocking={isLocking}
+        isPaying={isPaying}
+        activeBooking={activeBooking}
+        onSwipeComplete={handleMobileSwipePay}
+      />
+
+      <div className="hidden md:flex md:flex-col md:flex-1">
       {/* =====================================================================
           TOP BAR matching Booking_page.png (Light & Luxury Dark Mode)
          ===================================================================== */}
@@ -1554,6 +1596,7 @@ function BookingPageContent() {
             </div>
           </aside>
         </div>
+      </div>
       </div>
 
       {/* Add Passenger Modal */}

@@ -1,9 +1,12 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter, Playfair_Display, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/context/ThemeContext";
 import { AuthProvider } from "@/context/AuthContext";
+import { AiAssistantProvider } from "@/context/AiAssistantContext";
 import { SearchProvider } from "@/lib/store/search-store.tsx";
+import { AiAssistantSheet } from "@/components/assistant/AiAssistantSheet";
+import { MobileBottomNav } from "@/components/mobile/MobileBottomNav";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -27,6 +30,23 @@ export const metadata: Metadata = {
   title: "IRCTC NextGen — Indian Railways Booking & Command Platform",
   description:
     "Race-condition-free Tatkal booking, live 72-berth chart vacancy, 1-stop connecting routes, PNR command center, e-catering, and station hospitality.",
+  manifest: "/manifest.json",
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: "default",
+    title: "IRCTC NextGen",
+  },
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  interactiveWidget: "resizes-content",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#FAF9F6" },
+    { media: "(prefers-color-scheme: dark)", color: "#0B1120" },
+  ],
 };
 
 const themeInitScript = `
@@ -61,7 +81,11 @@ export default function RootLayout({
         <ThemeProvider>
           <AuthProvider>
             <SearchProvider>
-              <main>{children}</main>
+              <AiAssistantProvider>
+                <main>{children}</main>
+                <AiAssistantSheet />
+                <MobileBottomNav />
+              </AiAssistantProvider>
             </SearchProvider>
           </AuthProvider>
         </ThemeProvider>

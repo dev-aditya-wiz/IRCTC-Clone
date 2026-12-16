@@ -1,7 +1,8 @@
 'use client';
 
 import React, { useEffect } from 'react';
-import { CalendarPlus, CheckCircle2, QrCode, ShieldCheck, X } from 'lucide-react';
+import Link from 'next/link';
+import { CalendarPlus, CheckCircle2, ExternalLink, QrCode, ShieldCheck, X } from 'lucide-react';
 import { QRCodeSVG } from 'qrcode.react';
 import type { PnrCommandDetails } from '@/lib/pnr-command-data';
 import { cn } from '@/lib/utils';
@@ -176,8 +177,21 @@ export const BoardingPassModal: React.FC<BoardingPassModalProps> = ({
               )}
             >
               <CalendarPlus size={15} />
-              <span>Download .ics Calendar Pass</span>
+              <span>Download .ics Pass</span>
             </button>
+            <Link
+              href={`/pass/${details.rawPnr}`}
+              onClick={onClose}
+              className={cn(
+                'inline-flex items-center justify-center gap-1.5 rounded-xl border px-3.5 py-2.5 text-xs font-semibold',
+                isDark
+                  ? 'border-[#E8C166]/30 text-[#E8C166] hover:bg-[#0B1120]'
+                  : 'border-slate-300 text-[#0F1E3D] hover:bg-slate-50'
+              )}
+            >
+              <ExternalLink size={14} />
+              <span>Full Pass</span>
+            </Link>
             <button
               type="button"
               onClick={onClose}
