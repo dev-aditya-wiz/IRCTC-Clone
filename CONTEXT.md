@@ -42,6 +42,9 @@
 ```text
 src/
 ├── app/
+│   ├── api/
+│   │   ├── auth/             # Stage 1: Silent JWT + HttpOnly rotating refresh tokens
+│   │   └── trains/search/    # Stage 2: PostgreSQL + Redis cached train & 7-day matrix API
 │   ├── globals.css           # Stage 0 dual-theme tokens, easings, utilities
 │   ├── layout.tsx            # Inter + Playfair Display + JetBrains Mono + ThemeProvider
 │   ├── page.tsx              # Stage 1: Home (/)
@@ -70,7 +73,7 @@ src/
 ## 4. Stage Plan & Progress
 - [x] **Stage 0:** Design Plan, `CONTEXT.md`, Dual-Theme Tokens, `schema.sql`, `seed.ts`
 - [x] **Stage 1:** Silent JWT + Refresh Token Auth, Home (`/`) Dual-Theme Hero + Floating Multi-Tab Search + `⌘K` Natural-Language Finder
-- [ ] **Stage 2:** Train Search & 7-Day Matrix (`/search`) + API
+- [x] **Stage 2:** Train Search & 7-Day Matrix (`/search`) + API (`/api/trains/search`)
 - [ ] **Stage 3:** 1-Click Tatkal Engine (`/booking`) + Redis/PG Locks + Idempotent Webhook + Live Lock/FIFO Telemetry Drawer
 - [ ] **Stage 4:** Live Chart Vacancy Explorer (`/vacancy`) 72-Berth SVG Map
 - [ ] **Stage 5:** Smart 1-Stop Connecting Routes (`/connecting-routes`) Single-PNR Booking

@@ -21,7 +21,7 @@ export interface Train {
   number: string;
   name: string;
   type: string; // Rajdhani, Vande Bharat, Shatabdi, Duronto, Express
-  typeTag: string; // RAJDHANI, VANDE BHARAT, SHATABDI
+  typeTag: string; // RAJDHANI, VANDE BHARAT, SHATABDI, DURONTO, EXPRESS
   runsOn: string; // e.g. "Runs Daily", "Except Wednesday"
   departureStationCode: string;
   departureStationName: string;
@@ -36,6 +36,26 @@ export interface Train {
   reviewsCount: number;
   amenities: string[];
   classes: TrainClassAvailability[];
+}
+
+export interface DateMatrixDay {
+  iso: string;
+  label: string;
+  status: 'AVL' | 'RAC' | 'WL';
+  count: number;
+  lowestFare: number;
+}
+
+export interface TrainSearchResponse {
+  from: string;
+  to: string;
+  date: string;
+  quota: string;
+  trains: Train[];
+  totalCount: number;
+  fastestDuration: string | null;
+  dateMatrix: DateMatrixDay[];
+  source: 'postgres' | 'cache' | 'catalog';
 }
 
 export interface Passenger {
