@@ -1,0 +1,84 @@
+# IRCTC NextGen — Engineering & Design Context
+
+## 1. Mission & Product Standards
+**IRCTC NextGen** is a production-grade railway booking, live chart vacancy, connecting-route, PNR command, and station hospitality platform built on **Next.js 16 (App Router, TypeScript)**, **Tailwind CSS v4**, **PostgreSQL**, and **Redis**.
+
+### Non-Negotiable Core Invariants
+1. **Zero Dark Patterns & Clutter:** No banner ads, no nagging pop-ups, and zero pre-checked "basket sneaking" add-ons (`insurance_opted` always defaults to `false`).
+2. **Zero Unexpected Logouts:** Silent JWT + `HttpOnly` rotating refresh tokens (`refresh_tokens` with `family_id` reuse detection) so sessions never expire mid-10:00 AM Tatkal checkout.
+3. **Race-Condition-Free Tatkal Seat Locking:**
+   - Redis user checkout gate (`SET NX EX 480`) prevents duplicate concurrent checkout tabs.
+   - PostgreSQL `SELECT ... FOR UPDATE SKIP LOCKED` reserves exact berths with an 8-minute `lock_expires_at` hold.
+   - Background expiry sweeper releases expired locks with a **30-second grace buffer** (`lock_expires_at + INTERVAL '30 seconds' < NOW()`).
+4. **Idempotent Payment Webhooks:**
+   - Signed server-to-server webhook handler deduplicated via `webhook_events (event_id PK)`.
+   - Confirms PNR even if the browser tab closed mid-payment, or triggers an automatic idempotent refund (`REFUND_INITIATED`) if seats expired before capture.
+5. **FIFO Waitlist Auto-Promotion:**
+   - `waitlist_counters` issues immutable, monotonically increasing WL numbers (`WL #1`, `WL #2`, ...).
+   - Atomic passenger cancellation (`POST /api/passengers/[id]/cancel`) releases the freed berth and immediately promotes the lowest active `wl_number` via `FOR UPDATE SKIP LOCKED`.
+
+---
+
+## 2. Dual-Theme Visual System (`data-theme="light" | "dark"`)
+- **Typography:**
+  - Display / Editorial Serif: `Playfair Display` (`--font-playfair`, `.font-display`) — luxury transit hero & editorial headings.
+  - Body / UI Sans: `Inter` (`--font-inter`, `--font-sans`) — clean, high-density booking & schedule legibility.
+  - Numeric / Telemetry Mono: `JetBrains Mono` (`--font-mono`) + `tabular-nums` (`.tabular-nums`) for PNRs, train numbers, timestamps, countdowns, and `₹` fares.
+- **Light Mode ("NextGen Clean" — Default):**
+  - Canvas `#FAF9F6` | Card `#FFFFFF` (`1px solid #E5E7EB`) | Primary Navy `#0F1E3D` | Action Blue `#2563EB`
+  - Status Tokens: Emerald `#10B981` (Available/Confirmed/On Time) | Amber `#D97706` (Tatkal/RAC/Partial) | Rose `#DC2626` (Waitlist/Sold Out) | Terracotta `#D96B27` (Station Hub)
+- **Dark Mode ("National Luxury Transit"):**
+  - Canvas `#0B1120` | Card `rgba(19, 28, 49, 0.85)` with `backdrop-filter: blur(16px)` and `1px solid rgba(232, 193, 102, 0.20)` brushed gold borders
+  - Brushed Gold `#E8C166` / Gold Gradient CTAs (`#F3D58D → #E8C166 → #D4A338`) across every page
+- **Motion & Accessibility Rules:**
+  - Emil Kowalski custom easings (`--ease-out`, `--ease-in-out`, `--ease-drawer`) for tactile popovers, berth chips, drawers, and mobile "Swipe to Pay".
+  - Zero non-essential animation on high-frequency 10 AM Tatkal inputs.
+  - GSAP for scroll reveals & pinned route timelines; `@designcodeio/threeui` / Three.js for one lightweight desktop hero atmospheric horizon shader (disabled on mobile/low-power).
+  - Full `prefers-reduced-motion: reduce` support and `:focus-visible` keyboard focus rings.
+
+---
+
+## 3. Directory & File Map (`./irctc-app/`)
+```text
+src/
+├── app/
+│   ├── globals.css           # Stage 0 dual-theme tokens, easings, utilities
+│   ├── layout.tsx            # Inter + Playfair Display + JetBrains Mono + ThemeProvider
+│   ├── page.tsx              # Stage 1: Home (/)
+│   ├── search/page.tsx       # Stage 2: Search & 7-Day Matrix (/search)
+│   ├── booking/page.tsx      # Stage 3: 1-Click Tatkal Booking (/booking)
+│   ├── vacancy/page.tsx      # Stage 4: Live Chart Vacancy Explorer (/vacancy)
+│   ├── connecting-routes/    # Stage 5: Smart 1-Stop Connecting Routes
+│   ├── pnr-command/[pnr]/    # Stage 6: Smart PNR Command Center
+│   ├── station-hub/          # Stage 7: IRCTC Station Hub
+│   └── mobile-demo/          # Stage 8: Mobile PWA & Swipe-to-Pay
+├── components/
+│   └── IrctcLogo.tsx         # Scalable SVG emblem (Navy+Amber light / Gold dark)
+├── context/
+│   └── ThemeContext.tsx      # Dual-theme state synced to data-theme & .dark
+├── lib/
+│   ├── db.ts                 # PostgreSQL connection pool
+│   ├── redis.ts              # Redis client + safe fallback
+│   └── types.ts              # Shared domain TypeScript interfaces
+└── sql/
+    ├── schema.sql            # Full PostgreSQL DDL (locks, webhooks, WL counters)
+    └── seed.ts               # Idempotent TypeScript seed script
+```
+
+---
+
+## 4. Stage Plan & Progress
+- [x] **Stage 0:** Design Plan, `CONTEXT.md`, Dual-Theme Tokens, `schema.sql`, `seed.ts`
+- [x] **Stage 1:** Silent JWT + Refresh Token Auth, Home (`/`) Dual-Theme Hero + Floating Multi-Tab Search + `⌘K` Natural-Language Finder
+- [ ] **Stage 2:** Train Search & 7-Day Matrix (`/search`) + API
+- [ ] **Stage 3:** 1-Click Tatkal Engine (`/booking`) + Redis/PG Locks + Idempotent Webhook + Live Lock/FIFO Telemetry Drawer
+- [ ] **Stage 4:** Live Chart Vacancy Explorer (`/vacancy`) 72-Berth SVG Map
+- [ ] **Stage 5:** Smart 1-Stop Connecting Routes (`/connecting-routes`) Single-PNR Booking
+- [ ] **Stage 6:** Smart PNR Command Center (`/pnr-command/[pnr]`) + FIFO Cancellation + E-Catering + Offline QR & `.ics` Pass
+- [ ] **Stage 7:** IRCTC Station Hub (`/station-hub`) Lounge/Retiring/Cloakroom Booking
+- [ ] **Stage 8:** Mobile PWA Views + `k6` Tatkal Concurrency Load Test (`tatkal_load_test.js`) + Impeccable Final Audit
+
+### Approved Upgrades
+- [x] **Upgrade 1:** `⌘K` Natural-Language Finder (`src/components/ui/CommandFinder.tsx`)
+- [ ] **Upgrade 2:** Live FIFO/Lock Telemetry Drawer (Stage 3 & 6)
+- [ ] **Upgrade 3:** Offline QR + `.ics` Boarding Pass (Stage 6 & 8)

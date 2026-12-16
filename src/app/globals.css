@@ -1,26 +1,262 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *));
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
+  --font-serif: var(--font-playfair), Georgia, serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+
+  /* Brand & Surface Palette */
+  --color-navy: #0F1E3D;
+  --color-action-blue: #2563EB;
+  --color-gold: #E8C166;
+  --color-gold-light: #F3D58D;
+  --color-gold-dark: #D4A338;
+  --color-canvas-light: #FAF9F6;
+  --color-canvas-dark: #0B1120;
+  --color-card-dark: #131C31;
+
+  /* Semantic Railway Status Colors */
+  --color-status-emerald: #10B981;
+  --color-status-amber: #D97706;
+  --color-status-rose: #DC2626;
+  --color-accent-terracotta: #D96B27;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ============================================================================
+   LIGHT MODE ("NextGen Clean" — Default)
+   ============================================================================ */
+:root,
+[data-theme="light"] {
+  --bg-canvas: #FAF9F6;
+  --bg-surface: #FFFFFF;
+  --bg-card: #FFFFFF;
+  --bg-card-hover: #F9FAFB;
+  --bg-subtle: #F3F4F6;
+  --border-card: #E5E7EB;
+  --border-strong: #CBD5E1;
+
+  --text-primary: #0F1E3D;
+  --text-secondary: #4B5563;
+  --text-muted: #6B7280;
+
+  --brand-primary: #0F1E3D;
+  --brand-action: #2563EB;
+  --accent-gold: #D97706;
+  --accent-gold-light: #F59E0B;
+  --accent-blue: #2563EB;
+  --accent-navy: #0F1E3D;
+  --accent-terracotta: #D96B27;
+
+  --status-confirmed: #10B981;
+  --status-confirmed-bg: #ECFDF5;
+  --status-tatkal: #D97706;
+  --status-tatkal-bg: #FFFBEB;
+  --status-waitlist: #DC2626;
+  --status-waitlist-bg: #FEF2F2;
+
+  --shadow-card: 0 4px 20px rgba(15, 30, 61, 0.05);
+  --shadow-card-hover: 0 10px 30px rgba(15, 30, 61, 0.10);
+  --focus-ring: #2563EB;
+
+  /* Emil Kowalski Motion Curves */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+/* ============================================================================
+   DARK MODE ("National Luxury Transit")
+   ============================================================================ */
+html.dark,
+[data-theme="dark"] {
+  --bg-canvas: #0B1120;
+  --bg-surface: #131C31;
+  --bg-card: rgba(19, 28, 49, 0.85);
+  --bg-card-hover: rgba(26, 37, 58, 0.92);
+  --bg-subtle: rgba(30, 41, 59, 0.7);
+  --border-card: rgba(232, 193, 102, 0.20);
+  --border-strong: rgba(232, 193, 102, 0.38);
+
+  --text-primary: #F8FAFC;
+  --text-secondary: #CBD5E1;
+  --text-muted: #94A3B8;
+
+  --brand-primary: #E8C166;
+  --brand-action: #E8C166;
+  --accent-gold: #E8C166;
+  --accent-gold-light: #F3D58D;
+  --accent-blue: #60A5FA;
+  --accent-navy: #E8C166;
+  --accent-terracotta: #EA7B3C;
+
+  --status-confirmed: #34D399;
+  --status-confirmed-bg: rgba(16, 185, 129, 0.14);
+  --status-tatkal: #F59E0B;
+  --status-tatkal-bg: rgba(217, 119, 6, 0.16);
+  --status-waitlist: #F87171;
+  --status-waitlist-bg: rgba(220, 38, 38, 0.16);
+
+  --shadow-card: 0 8px 32px rgba(0, 0, 0, 0.45);
+  --shadow-card-hover: 0 14px 44px rgba(0, 0, 0, 0.60);
+  --focus-ring: #E8C166;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+  transition: background-color 0.28s var(--ease-out), color 0.28s var(--ease-out);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: #2563EB;
+  color: #FFFFFF;
+}
+
+html.dark ::selection,
+[data-theme="dark"] ::selection {
+  background: #E8C166;
+  color: #0B1120;
+}
+
+/* Primary CTA Buttons */
+.gold-gradient-btn {
+  background: linear-gradient(135deg, #F3D58D 0%, #E8C166 50%, #D4A338 100%);
+  color: #0B1120;
+  font-weight: 700;
+  box-shadow: 0 4px 16px rgba(232, 193, 102, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  transition: transform 140ms var(--ease-out), box-shadow 180ms var(--ease-out), filter 180ms var(--ease-out);
+}
+.gold-gradient-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 26px rgba(232, 193, 102, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+.gold-gradient-btn:active {
+  transform: scale(0.98);
+}
+
+.navy-btn {
+  background: #0F1E3D;
+  color: #FFFFFF;
+  font-weight: 700;
+  transition: transform 140ms var(--ease-out), background-color 180ms var(--ease-out), box-shadow 180ms var(--ease-out);
+}
+.navy-btn:hover {
+  background: #1A2D54;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px rgba(15, 30, 61, 0.22);
+}
+.navy-btn:active {
+  transform: scale(0.98);
+}
+html.dark .navy-btn,
+[data-theme="dark"] .navy-btn {
+  background: linear-gradient(135deg, #F3D58D 0%, #E8C166 50%, #D4A338 100%);
+  color: #0B1120;
+}
+
+/* Surface Cards */
+.premium-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-card);
+  border-radius: 1.125rem;
+  box-shadow: var(--shadow-card);
+  transition: transform 200ms var(--ease-out), box-shadow 200ms var(--ease-out), border-color 200ms var(--ease-out);
+}
+.premium-card:hover {
+  box-shadow: var(--shadow-card-hover);
+}
+html.dark .premium-card,
+[data-theme="dark"] .premium-card {
+  backdrop-filter: blur(16px);
+}
+
+.glass-card {
+  background: rgba(19, 28, 49, 0.85);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(232, 193, 102, 0.20);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
+}
+
+/* Typography & Numeric Utilities */
+.font-display {
+  font-family: var(--font-playfair), Georgia, serif;
+}
+
+.font-mono-num,
+.tabular,
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.eyebrow {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes pulse-dot {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.55;
+    transform: scale(0.8);
+  }
+}
+.animate-pulse-dot {
+  animation: pulse-dot 1.8s ease-in-out infinite;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-fade-up {
+  animation: fade-up 0.55s var(--ease-out) both;
+}
+
+/* Accessible Keyboard Focus Ring */
+:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* Reduced Motion Respect */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

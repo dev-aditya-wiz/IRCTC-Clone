@@ -1,69 +1,139 @@
-import Image from "next/image";
+'use client';
 
-export default function Home() {
+import React, { useEffect, useRef } from 'react';
+import Link from 'next/link';
+import gsap from 'gsap';
+import { Sparkles } from 'lucide-react';
+import { useTheme } from '@/context/ThemeContext';
+import { PremiumNavbar } from '@/components/ui/PremiumNavbar';
+import { IrctcLogo } from '@/components/IrctcLogo';
+import { HeroTrainScene } from '@/lib/three/HeroTrainScene';
+import { HomeSearchBar } from '@/components/home/HomeSearchBar';
+import { ServicesShowcase } from '@/components/home/ServicesShowcase';
+
+export default function HomePage() {
+  const { theme } = useTheme();
+  const isDark = theme === 'dark';
+  const heroRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced || !heroRef.current) return;
+
+    const ctx = gsap.context(() => {
+      gsap.from('[data-hero-enter]', {
+        y: 18,
+        opacity: 0,
+        duration: 0.6,
+        stagger: 0.08,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity',
+      });
+    }, heroRef);
+
+    return () => ctx.revert();
+  }, []);
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+    <div className="min-h-screen flex flex-col bg-[var(--bg-canvas)] text-[var(--text-primary)]">
+      <PremiumNavbar />
+
+      {/* Asymmetric Hero + Overlapping Floating Search Bar */}
+      <section ref={heroRef} className="relative pt-10 sm:pt-14 pb-10 sm:pb-14 overflow-hidden">
+        <HeroTrainScene isDark={isDark} />
+
+        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="max-w-xl pt-4 sm:pt-8 pb-10 sm:pb-14">
+            <p
+              data-hero-enter
+              className={`inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.16em] mb-4 ${
+                isDark ? 'text-[#E8C166]' : 'text-[#D97706]'
+              }`}
             >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+              {isDark && <Sparkles size={13} />}
+              {isDark
+                ? 'The Luxury of Indian Railways'
+                : "India's National Railways · Next-Gen Travel"}
+            </p>
+
+            {isDark ? (
+              <h1
+                data-hero-enter
+                className="font-display text-4xl sm:text-5xl lg:text-[54px] font-bold tracking-[-0.02em] leading-[1.08] text-[#F8FAFC] mb-5"
+              >
+                Journey Across India
+                <br />
+                in Unrivaled Elegance
+              </h1>
+            ) : (
+              <h1
+                data-hero-enter
+                className="text-4xl sm:text-5xl lg:text-[54px] font-extrabold tracking-[-0.025em] leading-[1.08] text-[#0F1E3D] mb-5"
+              >
+                Journey Across India,
+                <br />
+                Reimagined.
+              </h1>
+            )}
+
+            <p
+              data-hero-enter
+              className={`text-sm sm:text-base leading-relaxed max-w-md ${
+                isDark ? 'text-slate-300' : 'text-slate-600'
+              }`}
             >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+              {isDark
+                ? 'Experience the timeless beauty, heritage, and modern innovation of Indian transit, meticulously redesigned.'
+                : 'Seamless booking, real-time live tracking, and premium Vande Bharat travel at your fingertips.'}
+            </p>
+          </div>
+
+          <div data-hero-enter>
+            <HomeSearchBar />
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </section>
+
+      {/* Bottom Services Section */}
+      <div className="flex-1">
+        <ServicesShowcase />
+      </div>
+
+      {/* Footer */}
+      <footer
+        className={`py-8 border-t ${
+          isDark
+            ? 'bg-[#0B1120] border-[#E8C166]/15 text-slate-400'
+            : 'bg-white border-[#E5E7EB] text-slate-600'
+        }`}
+      >
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+          <div className="flex items-center gap-3">
+            <IrctcLogo iconSize={28} layout="horizontal" variant="compact" />
+            <span className="opacity-75">· IRCTC NextGen Platform</span>
+          </div>
+          <div className="flex flex-wrap items-center gap-5 font-medium">
+            <Link href="/search" className="hover:underline">
+              Train Matrix
+            </Link>
+            <Link href="/booking" className="hover:underline">
+              1-Click Tatkal
+            </Link>
+            <Link href="/vacancy" className="hover:underline">
+              Live Vacancy
+            </Link>
+            <Link href="/connecting-routes" className="hover:underline">
+              Connecting Routes
+            </Link>
+            <Link href="/station-hub" className="hover:underline">
+              Station Hub
+            </Link>
+            <Link href="/mobile-demo" className="hover:underline">
+              Mobile PWA
+            </Link>
+          </div>
         </div>
-      </main>
+      </footer>
     </div>
   );
 }
