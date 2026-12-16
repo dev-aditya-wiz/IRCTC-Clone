@@ -62,6 +62,7 @@ src/
 ├── components/
 │   ├── booking/              # Stage 3: CoachBerthSelector, TelemetryDrawer, AddPassengerModal, GoldenHourWindowBanner
 │   ├── connecting/           # Stage 5: VisualRouteMap (SVG India map), RecommendedJourneyCard, SmartAnalyticsSidebar
+│   ├── pnr/                  # Stage 6: CoachPositionWayfinding, ECateringSection, FoodIllustrations, BoardingPassModal
 │   ├── vacancy/              # Stage 4: CoachBerthMap (72-berth horizontal map, List/Bay views) & BerthPopover
 │   └── IrctcLogo.tsx         # Scalable SVG emblem (Navy+Amber light / Gold dark)
 ├── context/
@@ -72,6 +73,7 @@ src/
 │   ├── tatkal-engine.ts      # Stage 3: Race-condition-free Tatkal lock, webhook & FIFO WL engine
 │   ├── types.ts              # Shared domain TypeScript interfaces
 │   ├── connecting-routes-data.ts # Stage 5: Typed 1-stop connecting route plans, hub coordinates & amenities
+│   ├── pnr-command-data.ts   # Stage 6: PNR command details, live timeline stops, rake schematic, Surat E-Catering & .ics pass
 │   └── vacancy-data.ts       # Stage 4: Deterministic segment vacancy & 9-bay 72-berth generator
 └── sql/
     ├── schema.sql            # Full PostgreSQL DDL (locks, webhooks, WL counters)
@@ -87,11 +89,11 @@ src/
 - [x] **Stage 3:** 1-Click Tatkal Engine (`/booking`) + Redis/PG Locks + Idempotent Webhook + Live Lock/FIFO Telemetry Drawer
 - [x] **Stage 4:** Live Chart Vacancy Explorer (`/vacancy`) 72-Berth SVG Map
 - [x] **Stage 5:** Smart 1-Stop Connecting Routes (`/connecting-routes`) Single-PNR Booking
-- [ ] **Stage 6:** Smart PNR Command Center (`/pnr-command/[pnr]`) + FIFO Cancellation + E-Catering + Offline QR & `.ics` Pass
+- [x] **Stage 6:** Smart PNR Command Center (`/pnr-command/[pnr]`) + FIFO Cancellation + E-Catering + Offline QR & `.ics` Pass
 - [ ] **Stage 7:** IRCTC Station Hub (`/station-hub`) Lounge/Retiring/Cloakroom Booking
 - [ ] **Stage 8:** Mobile PWA Views + `k6` Tatkal Concurrency Load Test (`tatkal_load_test.js`) + Impeccable Final Audit
 
 ### Approved Upgrades
 - [x] **Upgrade 1:** `⌘K` Natural-Language Finder (`src/components/ui/CommandFinder.tsx`)
 - [x] **Upgrade 2:** Live FIFO/Lock Telemetry Drawer (Stage 3 & 6)
-- [ ] **Upgrade 3:** Offline QR + `.ics` Boarding Pass (Stage 6 & 8)
+- [x] **Upgrade 3:** Offline QR + `.ics` Boarding Pass (Stage 6 & 8)
