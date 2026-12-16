@@ -46,6 +46,7 @@ src/
 │   │   ├── auth/             # Stage 1: Silent JWT + HttpOnly rotating refresh tokens
 │   │   ├── bookings/         # Stage 3: Tatkal lock (Redis NX + PG SKIP LOCKED), telemetry & checkout sim
 │   │   ├── passengers/       # Stage 3: Atomic cancellation + FIFO waitlist auto-promotion
+│   │   ├── routes/connecting/# Stage 5: Intersecting train_stops 1-stop planner (45–180m buffer)
 │   │   ├── trains/search/    # Stage 2: PostgreSQL + Redis cached train & 7-day matrix API
 │   │   └── webhooks/payment/ # Stage 3: HMAC-verified idempotent webhook & auto-refund
 │   ├── globals.css           # Stage 0 dual-theme tokens, easings, utilities
@@ -60,6 +61,7 @@ src/
 │   └── mobile-demo/          # Stage 8: Mobile PWA & Swipe-to-Pay
 ├── components/
 │   ├── booking/              # Stage 3: CoachBerthSelector, TelemetryDrawer, AddPassengerModal, GoldenHourWindowBanner
+│   ├── connecting/           # Stage 5: VisualRouteMap (SVG India map), RecommendedJourneyCard, SmartAnalyticsSidebar
 │   ├── vacancy/              # Stage 4: CoachBerthMap (72-berth horizontal map, List/Bay views) & BerthPopover
 │   └── IrctcLogo.tsx         # Scalable SVG emblem (Navy+Amber light / Gold dark)
 ├── context/
@@ -69,6 +71,7 @@ src/
 │   ├── redis.ts              # Redis client + NX checkout gate + safe fallback
 │   ├── tatkal-engine.ts      # Stage 3: Race-condition-free Tatkal lock, webhook & FIFO WL engine
 │   ├── types.ts              # Shared domain TypeScript interfaces
+│   ├── connecting-routes-data.ts # Stage 5: Typed 1-stop connecting route plans, hub coordinates & amenities
 │   └── vacancy-data.ts       # Stage 4: Deterministic segment vacancy & 9-bay 72-berth generator
 └── sql/
     ├── schema.sql            # Full PostgreSQL DDL (locks, webhooks, WL counters)
@@ -83,7 +86,7 @@ src/
 - [x] **Stage 2:** Train Search & 7-Day Matrix (`/search`) + API (`/api/trains/search`)
 - [x] **Stage 3:** 1-Click Tatkal Engine (`/booking`) + Redis/PG Locks + Idempotent Webhook + Live Lock/FIFO Telemetry Drawer
 - [x] **Stage 4:** Live Chart Vacancy Explorer (`/vacancy`) 72-Berth SVG Map
-- [ ] **Stage 5:** Smart 1-Stop Connecting Routes (`/connecting-routes`) Single-PNR Booking
+- [x] **Stage 5:** Smart 1-Stop Connecting Routes (`/connecting-routes`) Single-PNR Booking
 - [ ] **Stage 6:** Smart PNR Command Center (`/pnr-command/[pnr]`) + FIFO Cancellation + E-Catering + Offline QR & `.ics` Pass
 - [ ] **Stage 7:** IRCTC Station Hub (`/station-hub`) Lounge/Retiring/Cloakroom Booking
 - [ ] **Stage 8:** Mobile PWA Views + `k6` Tatkal Concurrency Load Test (`tatkal_load_test.js`) + Impeccable Final Audit
