@@ -60,6 +60,7 @@ src/
 │   └── mobile-demo/          # Stage 8: Mobile PWA & Swipe-to-Pay
 ├── components/
 │   ├── booking/              # Stage 3: CoachBerthSelector, TelemetryDrawer, AddPassengerModal, GoldenHourWindowBanner
+│   ├── vacancy/              # Stage 4: CoachBerthMap (72-berth horizontal map, List/Bay views) & BerthPopover
 │   └── IrctcLogo.tsx         # Scalable SVG emblem (Navy+Amber light / Gold dark)
 ├── context/
 │   └── ThemeContext.tsx      # Dual-theme state synced to data-theme & .dark
@@ -67,7 +68,8 @@ src/
 │   ├── db.ts                 # PostgreSQL connection pool
 │   ├── redis.ts              # Redis client + NX checkout gate + safe fallback
 │   ├── tatkal-engine.ts      # Stage 3: Race-condition-free Tatkal lock, webhook & FIFO WL engine
-│   └── types.ts              # Shared domain TypeScript interfaces
+│   ├── types.ts              # Shared domain TypeScript interfaces
+│   └── vacancy-data.ts       # Stage 4: Deterministic segment vacancy & 9-bay 72-berth generator
 └── sql/
     ├── schema.sql            # Full PostgreSQL DDL (locks, webhooks, WL counters)
     └── seed.ts               # Idempotent TypeScript seed script
@@ -80,7 +82,7 @@ src/
 - [x] **Stage 1:** Silent JWT + Refresh Token Auth, Home (`/`) Dual-Theme Hero + Floating Multi-Tab Search + `⌘K` Natural-Language Finder
 - [x] **Stage 2:** Train Search & 7-Day Matrix (`/search`) + API (`/api/trains/search`)
 - [x] **Stage 3:** 1-Click Tatkal Engine (`/booking`) + Redis/PG Locks + Idempotent Webhook + Live Lock/FIFO Telemetry Drawer
-- [ ] **Stage 4:** Live Chart Vacancy Explorer (`/vacancy`) 72-Berth SVG Map
+- [x] **Stage 4:** Live Chart Vacancy Explorer (`/vacancy`) 72-Berth SVG Map
 - [ ] **Stage 5:** Smart 1-Stop Connecting Routes (`/connecting-routes`) Single-PNR Booking
 - [ ] **Stage 6:** Smart PNR Command Center (`/pnr-command/[pnr]`) + FIFO Cancellation + E-Catering + Offline QR & `.ics` Pass
 - [ ] **Stage 7:** IRCTC Station Hub (`/station-hub`) Lounge/Retiring/Cloakroom Booking
