@@ -1,267 +1,511 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
+import * as THREE from 'three';
+import gsap from 'gsap';
 
 interface StationConcourseIllustrationProps {
   isDark: boolean;
   stationCode: string;
 }
 
+function createBokehTexture(): THREE.CanvasTexture {
+  const size = 128;
+  const canvas = document.createElement('canvas');
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext('2d');
+  if (ctx) {
+    const grad = ctx.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
+    grad.addColorStop(0, 'rgba(255, 247, 224, 0.95)');
+    grad.addColorStop(0.55, 'rgba(232, 193, 102, 0.35)');
+    grad.addColorStop(0.82, 'rgba(232, 193, 102, 0.18)');
+    grad.addColorStop(1, 'rgba(232, 193, 102, 0)');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, size, size);
+  }
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+function createLightShaftTexture(): THREE.CanvasTexture {
+  const width = 128;
+  const height = 256;
+  const canvas = document.createElement('canvas');
+  canvas.width = width;
+  canvas.height = height;
+  const ctx = canvas.getContext('2d');
+  if (ctx) {
+    const vert = ctx.createLinearGradient(0, 0, 0, height);
+    vert.addColorStop(0, 'rgba(255, 245, 214, 0.85)');
+    vert.addColorStop(0.55, 'rgba(247, 210, 150, 0.25)');
+    vert.addColorStop(1, 'rgba(247, 210, 150, 0)');
+    ctx.fillStyle = vert;
+    ctx.fillRect(0, 0, width, height);
+
+    ctx.globalCompositeOperation = 'destination-in';
+    const horiz = ctx.createLinearGradient(0, 0, width, 0);
+    horiz.addColorStop(0, 'rgba(0,0,0,0)');
+    horiz.addColorStop(0.5, 'rgba(0,0,0,1)');
+    horiz.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = horiz;
+    ctx.fillRect(0, 0, width, height);
+  }
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+function seededValue(seed: number): number {
+  const x = Math.sin(seed * 19.31 + 41.17) * 43758.5453;
+  return x - Math.floor(x);
+}
+
 /**
- * Architectural heritage railway concourse & executive lounge SVG illustration
- * positioned on the right side of the hero and smoothly fading into the left copy area.
+ * Warm architectural hospitality concourse scene using Three.js + GSAP:
+ * vaulted station glass arches, golden-hour volumetric light shafts, soft bokeh
+ * reflections, and a blurred high-speed train gliding past the tall concourse windows.
+ * Supports optional `public/videos/lounge-hero.mp4`.
  */
 export function StationConcourseIllustration({
   isDark,
   stationCode,
 }: StationConcourseIllustrationProps) {
-  const skyStart = isDark ? '#15223B' : '#FFF7E8';
-  const skyEnd = isDark ? '#0E172A' : '#F4E4CE';
-  const archStroke = isDark ? '#E8C166' : '#8C6239';
-  const archFill = isDark ? '#1B2945' : '#EFE2D1';
-  const wallFill = isDark ? '#131F36' : '#F6ECDF';
-  const floorFill = isDark ? '#0F182B' : '#EADCCF';
-  const floorHighlight = isDark ? '#192642' : '#F7EFE5';
-  const sofaFill = isDark ? '#9A5B2C' : '#C98A5B';
-  const sofaDark = isDark ? '#6D3E1C' : '#A86D42';
-  const accentGold = isDark ? '#E8C166' : '#D96B27';
-  const navyInk = isDark ? '#F8FAFC' : '#1E293B';
-  const plantLeaf = isDark ? '#2F7A5D' : '#6F9A6E';
-  const plantPot = isDark ? '#334155' : '#C7B8A5';
+  const containerRef = useRef<HTMLDivElement | null>(null);
+  const themeRef = useRef(isDark);
+  const [hasVideo, setHasVideo] = useState(false);
+  const [videoFailed, setVideoFailed] = useState(false);
+  const [webglReady, setWebglReady] = useState(true);
+
+  themeRef.current = isDark;
+
+  useEffect(() => {
+    let active = true;
+    fetch('/api/media/check?file=lounge-hero.mp4')
+      .then((res) => (res.ok ? res.json() : { exists: false }))
+      .then((data: { exists?: boolean }) => {
+        if (active && data.exists) {
+          setHasVideo(true);
+        }
+      })
+      .catch(() => {
+        // Keep Three.js architectural scene
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  useEffect(() => {
+    if (hasVideo && !videoFailed) return;
+    const container = containerRef.current;
+    if (!container) return;
+
+    const motionMq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let reducedMotion = motionMq.matches;
+
+    let renderer: THREE.WebGLRenderer;
+    try {
+      renderer = new THREE.WebGLRenderer({
+        antialias: true,
+        alpha: true,
+        powerPreference: 'high-performance',
+      });
+    } catch {
+      setWebglReady(false);
+      return;
+    }
+
+    const width = container.clientWidth || 860;
+    const height = container.clientHeight || 390;
+
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(width, height, false);
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.06;
+    renderer.setClearColor(0x000000, 0);
+    renderer.domElement.style.width = '100%';
+    renderer.domElement.style.height = '100%';
+    renderer.domElement.style.display = 'block';
+    container.appendChild(renderer.domElement);
+
+    const scene = new THREE.Scene();
+    scene.fog = new THREE.FogExp2(themeRef.current ? 0x0b1120 : 0xf6ece1, 0.032);
+
+    const camera = new THREE.PerspectiveCamera(38, width / height, 0.1, 100);
+    camera.position.set(-3.2, 1.35, 11.4);
+    camera.lookAt(1.6, 1.2, -4);
+
+    // Warm architectural lighting
+    const hemiLight = new THREE.HemisphereLight(
+      themeRef.current ? 0x293b63 : 0xfff5df,
+      themeRef.current ? 0x0b1120 : 0xdcc8b2,
+      themeRef.current ? 1.1 : 1.5
+    );
+    scene.add(hemiLight);
+
+    const sunSpot = new THREE.DirectionalLight(0xfde6b8, themeRef.current ? 1.4 : 2.3);
+    sunSpot.position.set(6, 9, 4);
+    scene.add(sunSpot);
+
+    const warmPendantLight = new THREE.PointLight(0xe8c166, 35, 16, 2);
+    warmPendantLight.position.set(2.5, 3.8, 1.5);
+    scene.add(warmPendantLight);
+
+    // Polished Travertine / Obsidian Concourse Floor
+    const floorMat = new THREE.MeshStandardMaterial({
+      color: themeRef.current ? 0x10182b : 0xeadccf,
+      roughness: 0.22,
+      metalness: 0.28,
+    });
+    const floor = new THREE.Mesh(new THREE.PlaneGeometry(42, 28), floorMat);
+    floor.rotation.x = -Math.PI / 2;
+    floor.position.set(1, -1.35, -4);
+    scene.add(floor);
+
+    // Vaulted Heritage Station Glass Arches (Colonnade receding into depth)
+    const archGroup = new THREE.Group();
+    archGroup.position.set(1.5, -1.35, -1.5);
+    scene.add(archGroup);
+
+    const ribMat = new THREE.MeshStandardMaterial({
+      color: themeRef.current ? 0xe8c166 : 0x8f6b47,
+      roughness: 0.32,
+      metalness: 0.72,
+    });
+
+    const glassMat = new THREE.MeshPhysicalMaterial({
+      color: themeRef.current ? 0x1d2c4d : 0xfff8eb,
+      roughness: 0.18,
+      metalness: 0.08,
+      clearcoat: 0.9,
+      transparent: true,
+      opacity: themeRef.current ? 0.34 : 0.42,
+    });
+
+    const archGeo = new THREE.TorusGeometry(4.2, 0.11, 12, 40, Math.PI);
+    const columnGeo = new THREE.CylinderGeometry(0.11, 0.14, 3.0, 12);
+
+    for (let i = 0; i < 5; i++) {
+      const zOffset = -i * 2.35;
+      const arch = new THREE.Mesh(archGeo, ribMat);
+      arch.position.set(0.6, 2.7, zOffset);
+      archGroup.add(arch);
+
+      const leftCol = new THREE.Mesh(columnGeo, ribMat);
+      leftCol.position.set(-3.6, 1.35, zOffset);
+      archGroup.add(leftCol);
+
+      const rightCol = new THREE.Mesh(columnGeo, ribMat);
+      rightCol.position.set(4.8, 1.35, zOffset);
+      archGroup.add(rightCol);
+    }
+
+    // Back Arched Glass Clerestory Wall
+    const glassWall = new THREE.Mesh(new THREE.PlaneGeometry(14, 8.5), glassMat);
+    glassWall.position.set(1.8, 2.4, -10.5);
+    scene.add(glassWall);
+
+    // Mullion ribs across the tall glass wall
+    const mullionGeo = new THREE.BoxGeometry(0.06, 8.5, 0.08);
+    for (let mx = -3.2; mx <= 7.2; mx += 1.75) {
+      const mullion = new THREE.Mesh(mullionGeo, ribMat);
+      mullion.position.set(mx, 2.4, -10.42);
+      scene.add(mullion);
+    }
+    const transomGeo = new THREE.BoxGeometry(14, 0.06, 0.08);
+    for (const ty of [0.6, 2.8]) {
+      const transom = new THREE.Mesh(transomGeo, ribMat);
+      transom.position.set(1.8, ty, -10.42);
+      scene.add(transom);
+    }
+
+    // Blurred High-Speed Train Gliding Past Outside the Tall Concourse Windows
+    const outerTrainGroup = new THREE.Group();
+    outerTrainGroup.position.set(14, -0.35, -13.2);
+    scene.add(outerTrainGroup);
+
+    const outerBodyMat = new THREE.MeshStandardMaterial({
+      color: themeRef.current ? 0x64748b : 0xf8fafc,
+      roughness: 0.4,
+      metalness: 0.6,
+      transparent: true,
+      opacity: themeRef.current ? 0.65 : 0.78,
+    });
+    const outerWindowMat = new THREE.MeshBasicMaterial({
+      color: themeRef.current ? 0xfbbf24 : 0xffe49e,
+      transparent: true,
+      opacity: themeRef.current ? 0.85 : 0.72,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+    });
+
+    const outerCoachGeo = new THREE.BoxGeometry(4.4, 1.15, 0.6);
+    const outerStripGeo = new THREE.BoxGeometry(4.1, 0.28, 0.62);
+    for (let c = 0; c < 4; c++) {
+      const coach = new THREE.Mesh(outerCoachGeo, outerBodyMat);
+      coach.position.set(c * 4.65, 0.58, 0);
+      outerTrainGroup.add(coach);
+
+      const glowStrip = new THREE.Mesh(outerStripGeo, outerWindowMat);
+      glowStrip.position.set(c * 4.65, 0.72, 0.05);
+      outerTrainGroup.add(glowStrip);
+    }
+
+    // Warm Volumetric Sunlight / Golden-Hour Light Shafts
+    const shaftTex = createLightShaftTexture();
+    const shaftMat = new THREE.MeshBasicMaterial({
+      map: shaftTex,
+      color: themeRef.current ? 0xf3d58d : 0xffe8b6,
+      transparent: true,
+      opacity: themeRef.current ? 0.28 : 0.48,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+      side: THREE.DoubleSide,
+    });
+
+    const shafts: THREE.Mesh[] = [];
+    const shaftConfigs = [
+      { x: 0.4, y: 2.2, z: -4.2, w: 3.1, h: 9.2, rz: -0.44 },
+      { x: 2.9, y: 2.4, z: -6.0, w: 3.6, h: 9.8, rz: -0.42 },
+      { x: 5.2, y: 2.3, z: -3.2, w: 2.5, h: 8.8, rz: -0.45 },
+    ];
+    for (const cfg of shaftConfigs) {
+      const shaft = new THREE.Mesh(new THREE.PlaneGeometry(cfg.w, cfg.h), shaftMat);
+      shaft.position.set(cfg.x, cfg.y, cfg.z);
+      shaft.rotation.z = cfg.rz;
+      shaft.rotation.y = -0.22;
+      scene.add(shaft);
+      shafts.push(shaft);
+    }
+
+    // Soft Bokeh Light Reflections floating in the golden-hour air
+    const bokehCount = 42;
+    const bokehPos = new Float32Array(bokehCount * 3);
+    const bokehDrifts: number[] = [];
+    for (let i = 0; i < bokehCount; i++) {
+      bokehPos[i * 3] = -2.2 + seededValue(i * 4 + 1) * 10.5;
+      bokehPos[i * 3 + 1] = -0.8 + seededValue(i * 4 + 2) * 5.2;
+      bokehPos[i * 3 + 2] = -8.5 + seededValue(i * 4 + 3) * 8.0;
+      bokehDrifts.push(0.08 + seededValue(i * 4 + 4) * 0.14);
+    }
+    const bokehGeo = new THREE.BufferGeometry();
+    bokehGeo.setAttribute('position', new THREE.Float32BufferAttribute(bokehPos, 3));
+    const bokehTex = createBokehTexture();
+    const bokehMat = new THREE.PointsMaterial({
+      map: bokehTex,
+      color: themeRef.current ? 0xf3d58d : 0xf59e0b,
+      size: 0.65,
+      transparent: true,
+      opacity: themeRef.current ? 0.68 : 0.48,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+    });
+    const bokehPoints = new THREE.Points(bokehGeo, bokehMat);
+    scene.add(bokehPoints);
+
+    // Mouse Parallax
+    const pointer = { x: 0, y: 0 };
+    const camOffset = { x: 0, y: 0 };
+    const onPointerMove = (e: PointerEvent) => {
+      if (reducedMotion) return;
+      const rect = container.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      pointer.x = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+      pointer.y = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+    };
+    window.addEventListener('pointermove', onPointerMove, { passive: true });
+
+    // GSAP Architectural Motion: Blurred train gliding past tall windows + subtle light shaft breathing
+    const gsapCtx = gsap.context(() => {
+      if (reducedMotion) {
+        outerTrainGroup.position.x = -1.5;
+        return;
+      }
+
+      gsap.fromTo(
+        outerTrainGroup.position,
+        { x: 16 },
+        {
+          x: -24,
+          duration: 7.5,
+          ease: 'power1.inOut',
+          repeat: -1,
+          repeatDelay: 2.2,
+        }
+      );
+
+      gsap.to(shaftMat, {
+        opacity: themeRef.current ? 0.35 : 0.56,
+        duration: 3.4,
+        repeat: -1,
+        yoyo: true,
+        ease: 'sine.inOut',
+      });
+    });
+
+    const handleResize = () => {
+      if (!container) return;
+      const w = container.clientWidth || 860;
+      const h = container.clientHeight || 390;
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h, false);
+    };
+    window.addEventListener('resize', handleResize);
+    const resizeObserver = new ResizeObserver(handleResize);
+    resizeObserver.observe(container);
+
+    let lastDark = themeRef.current;
+    const syncThemeColors = (dark: boolean) => {
+      if (scene.fog instanceof THREE.FogExp2) {
+        scene.fog.color.setHex(dark ? 0x0b1120 : 0xf6ece1);
+      }
+      hemiLight.color.setHex(dark ? 0x293b63 : 0xfff5df);
+      hemiLight.groundColor.setHex(dark ? 0x0b1120 : 0xdcc8b2);
+      hemiLight.intensity = dark ? 1.1 : 1.5;
+      sunSpot.intensity = dark ? 1.4 : 2.3;
+      floorMat.color.setHex(dark ? 0x10182b : 0xeadccf);
+      ribMat.color.setHex(dark ? 0xe8c166 : 0x8f6b47);
+      glassMat.color.setHex(dark ? 0x1d2c4d : 0xfff8eb);
+      glassMat.opacity = dark ? 0.34 : 0.42;
+      outerBodyMat.color.setHex(dark ? 0x64748b : 0xf8fafc);
+      outerBodyMat.opacity = dark ? 0.65 : 0.78;
+      outerWindowMat.color.setHex(dark ? 0xfbbf24 : 0xffe49e);
+      shaftMat.color.setHex(dark ? 0xf3d58d : 0xffe8b6);
+      shaftMat.opacity = dark ? 0.28 : 0.48;
+      bokehMat.color.setHex(dark ? 0xf3d58d : 0xf59e0b);
+      bokehMat.opacity = dark ? 0.68 : 0.48;
+    };
+
+    const timer = new THREE.Timer();
+    timer.connect(document);
+
+    const renderFrame = () => {
+      timer.update();
+      const dt = Math.min(timer.getDelta(), 0.05);
+
+      if (lastDark !== themeRef.current) {
+        lastDark = themeRef.current;
+        syncThemeColors(lastDark);
+      }
+
+      if (!reducedMotion) {
+        camOffset.x += (pointer.x * 0.38 - camOffset.x) * 0.05;
+        camOffset.y += (-pointer.y * 0.15 - camOffset.y) * 0.05;
+        camera.position.set(-3.2 + camOffset.x, 1.35 + camOffset.y, 11.4);
+        camera.lookAt(1.6 + camOffset.x * 0.25, 1.2 + camOffset.y * 0.25, -4);
+
+        const posAttr = bokehGeo.attributes.position;
+        const arr = posAttr.array;
+        for (let i = 0; i < bokehCount; i++) {
+          arr[i * 3 + 1] += bokehDrifts[i] * dt;
+          if (arr[i * 3 + 1] > 4.6) {
+            arr[i * 3 + 1] = -0.8;
+          }
+        }
+        posAttr.needsUpdate = true;
+      }
+
+      renderer.render(scene, camera);
+    };
+
+    if (reducedMotion) {
+      renderFrame();
+    } else {
+      renderer.setAnimationLoop(renderFrame);
+    }
+
+    const onMotionPrefChange = (e: MediaQueryListEvent) => {
+      reducedMotion = e.matches;
+      if (reducedMotion) {
+        renderer.setAnimationLoop(null);
+        renderFrame();
+      } else {
+        renderer.setAnimationLoop(renderFrame);
+      }
+    };
+    motionMq.addEventListener('change', onMotionPrefChange);
+
+    return () => {
+      motionMq.removeEventListener('change', onMotionPrefChange);
+      window.removeEventListener('pointermove', onPointerMove);
+      window.removeEventListener('resize', handleResize);
+      resizeObserver.disconnect();
+      gsapCtx.revert();
+      timer.dispose();
+      renderer.setAnimationLoop(null);
+
+      scene.traverse((obj) => {
+        if ('geometry' in obj && obj.geometry instanceof THREE.BufferGeometry) {
+          obj.geometry.dispose();
+        }
+        if ('material' in obj && obj.material) {
+          const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
+          for (const m of mats) {
+            for (const val of Object.values(m)) {
+              if (val instanceof THREE.Texture) {
+                val.dispose();
+              }
+            }
+            m.dispose();
+          }
+        }
+      });
+
+      renderer.dispose();
+      if (renderer.domElement.parentNode === container) {
+        container.removeChild(renderer.domElement);
+      }
+    };
+  }, [hasVideo, videoFailed]);
 
   return (
     <div
       aria-hidden="true"
+      data-station-concourse={stationCode}
       className="pointer-events-none select-none relative h-full w-full overflow-hidden"
     >
-      <svg
-        viewBox="0 0 860 390"
-        preserveAspectRatio="xMidYMid slice"
-        className="h-full w-full"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <defs>
-          <linearGradient id="concourseSky" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor={skyStart} />
-            <stop offset="100%" stopColor={skyEnd} />
-          </linearGradient>
+      {/* Warm architectural base gradient */}
+      <div
+        className={`absolute inset-0 transition-colors duration-500 ${
+          isDark
+            ? 'bg-gradient-to-br from-[#0E172A] via-[#131D36] to-[#0B1120]'
+            : 'bg-gradient-to-br from-[#FAF9F6] via-[#F7EFE4] to-[#EEDBC3]'
+        }`}
+      />
 
-          <linearGradient id="sunBeam" x1="25%" y1="0%" x2="70%" y2="100%">
-            <stop
-              offset="0%"
-              stopColor={isDark ? '#E8C166' : '#FFFDF5'}
-              stopOpacity={isDark ? '0.18' : '0.68'}
-            />
-            <stop
-              offset="100%"
-              stopColor={isDark ? '#E8C166' : '#F7DEC0'}
-              stopOpacity="0"
-            />
-          </linearGradient>
-
-          <linearGradient id="floorSheen" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor={floorFill} />
-            <stop offset="48%" stopColor={floorHighlight} />
-            <stop offset="100%" stopColor={floorFill} />
-          </linearGradient>
-
-          <linearGradient id="leftHeroFade" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop
-              offset="0%"
-              stopColor={isDark ? '#0B1120' : '#F6ECE1'}
-              stopOpacity="1"
-            />
-            <stop
-              offset="22%"
-              stopColor={isDark ? '#0B1120' : '#F6ECE1'}
-              stopOpacity="0.82"
-            />
-            <stop
-              offset="46%"
-              stopColor={isDark ? '#0B1120' : '#F6ECE1'}
-              stopOpacity="0"
-            />
-          </linearGradient>
-        </defs>
-
-        {/* Backdrop sky/clerestory light */}
-        <rect x="0" y="0" width="860" height="390" fill="url(#concourseSky)" />
-
-        {/* Grand sunlit arched concourse back window */}
-        <path
-          d="M 190 250 V 140 A 140 120 0 0 1 470 140 V 250 Z"
-          fill={isDark ? '#1D2D4C' : '#FFFBF2'}
-          stroke={archStroke}
-          strokeWidth="2.5"
-          opacity="0.9"
+      {/* Optional Local Video Background (`public/videos/lounge-hero.mp4`) */}
+      {hasVideo && !videoFailed ? (
+        <video
+          autoPlay
+          muted
+          loop
+          playsInline
+          onError={() => setVideoFailed(true)}
+          className="absolute inset-0 h-full w-full object-cover opacity-85"
+          src="/videos/lounge-hero.mp4"
         />
+      ) : (
+        webglReady && <div ref={containerRef} className="absolute inset-0 h-full w-full" />
+      )}
 
-        {/* Back window radial mullions */}
-        <g stroke={archStroke} strokeWidth="1.2" opacity={isDark ? 0.35 : 0.45}>
-          <line x1="330" y1="20" x2="330" y2="250" />
-          <line x1="250" y1="55" x2="250" y2="250" />
-          <line x1="410" y1="55" x2="410" y2="250" />
-          <line x1="190" y1="145" x2="470" y2="145" />
-          <line x1="190" y1="195" x2="470" y2="195" />
-          <path d="M 215 140 A 115 95 0 0 1 445 140" fill="none" />
-        </g>
-
-        {/* Diagonal sunlit shafts */}
-        <polygon points="220,40 430,40 620,330 280,330" fill="url(#sunBeam)" />
-        <polygon points="90,85 200,85 340,330 140,330" fill="url(#sunBeam)" />
-
-        {/* Left Clerestory Arched Windows */}
-        <g opacity={isDark ? 0.55 : 0.8}>
-          <path
-            d="M 45 255 V 130 A 45 55 0 0 1 135 130 V 255 Z"
-            fill={isDark ? '#1A2844' : '#FFFDF8'}
-            stroke={archStroke}
-            strokeWidth="2"
-          />
-          <line x1="90" y1="75" x2="90" y2="255" stroke={archStroke} strokeWidth="1.2" opacity="0.5" />
-          <line x1="45" y1="150" x2="135" y2="150" stroke={archStroke} strokeWidth="1.2" opacity="0.5" />
-        </g>
-
-        {/* Vaulted Ribbed Roof Arches (Heritage Steel & Timber) */}
-        <g fill="none" stroke={archStroke} opacity={isDark ? 0.65 : 0.78}>
-          <path d="M 100 220 Q 350 -65 650 185" strokeWidth="5" />
-          <path d="M 160 225 Q 375 -20 625 190" strokeWidth="3.5" />
-          <path d="M 225 232 Q 405 22 595 195" strokeWidth="2.5" />
-          <path d="M 290 238 Q 430 62 565 200" strokeWidth="2" />
-          {/* Cross lattice purlins */}
-          <line x1="160" y1="115" x2="565" y2="95" strokeWidth="1.5" opacity="0.55" />
-          <line x1="215" y1="68" x2="520" y2="55" strokeWidth="1.5" opacity="0.55" />
-          <line x1="280" y1="32" x2="475" y2="28" strokeWidth="1.5" opacity="0.55" />
-        </g>
-
-        {/* Right Concourse Architectural Wing (Ticket & Cafe Pavilion) */}
-        <rect x="520" y="55" width="340" height="225" fill={wallFill} />
-        {/* Upper arcade arches on right wall */}
-        <g stroke={archStroke} strokeWidth="2.5" fill={archFill}>
-          <path d="M 545 145 V 95 A 38 35 0 0 1 621 95 V 145 Z" />
-          <path d="M 642 145 V 95 A 38 35 0 0 1 718 95 V 145 Z" />
-          <path d="M 739 145 V 95 A 38 35 0 0 1 815 95 V 145 Z" />
-        </g>
-
-        {/* Heritage Station Wall Clock */}
-        <g transform="translate(765, 58)">
-          <circle cx="0" cy="0" r="24" fill={isDark ? '#1E293B' : '#FFFFFF'} stroke={archStroke} strokeWidth="4" />
-          <circle cx="0" cy="0" r="19" fill="none" stroke={archStroke} strokeWidth="0.9" opacity="0.5" />
-          <line x1="0" y1="0" x2="0" y2="-11" stroke={navyInk} strokeWidth="2.2" strokeLinecap="round" />
-          <line x1="0" y1="0" x2="9" y2="5" stroke={accentGold} strokeWidth="2" strokeLinecap="round" />
-          <circle cx="0" cy="0" r="2.2" fill={accentGold} />
-        </g>
-
-        {/* Digital Departure & Lounge Board */}
-        <g transform="translate(650, 122)">
-          <rect x="0" y="0" width="160" height="44" rx="4" fill={isDark ? '#0B1120' : '#1E293B'} stroke={archStroke} strokeWidth="1.5" />
-          <text x="12" y="17" fill="#E8C166" fontSize="9" fontWeight="700" fontFamily="monospace">
-            {stationCode} • CONCOURSE 1
-          </text>
-          <rect x="12" y="24" width="76" height="4" rx="2" fill="#34D399" opacity="0.85" />
-          <rect x="96" y="24" width="50" height="4" rx="2" fill="#94A3B8" opacity="0.7" />
-          <rect x="12" y="33" width="110" height="3.5" rx="1.7" fill="#CBD5E1" opacity="0.55" />
-        </g>
-
-        {/* Cafe / Concierge Hospitality Counter on right */}
-        <g transform="translate(665, 198)">
-          <rect x="0" y="22" width="175" height="62" rx="4" fill={isDark ? '#1D2944' : '#DFCBB6'} stroke={archStroke} strokeWidth="1.5" />
-          <rect x="-4" y="18" width="183" height="8" rx="3" fill={isDark ? '#2B3B5E' : '#C9AF95'} />
-          {/* Espresso & hospitality machine */}
-          <rect x="28" y="0" width="32" height="18" rx="3" fill={isDark ? '#475569' : '#64748B'} />
-          <rect x="82" y="6" width="22" height="12" rx="2" fill={accentGold} opacity="0.85" />
-          {/* Pendant warm lamps */}
-          <line x1="45" y1="-40" x2="45" y2="-16" stroke={archStroke} strokeWidth="1.2" />
-          <path d="M 35 -16 H 55 L 51 -8 H 39 Z" fill={accentGold} opacity="0.9" />
-          <line x1="125" y1="-40" x2="125" y2="-16" stroke={archStroke} strokeWidth="1.2" />
-          <path d="M 115 -16 H 135 L 131 -8 H 119 Z" fill={accentGold} opacity="0.9" />
-        </g>
-
-        {/* Concourse Floor */}
-        <polygon points="0,255 860,255 860,390 0,390" fill="url(#floorSheen)" />
-        {/* Floor perspective tile lines */}
-        <g stroke={archStroke} strokeWidth="0.9" opacity={isDark ? 0.16 : 0.22}>
-          <line x1="0" y1="285" x2="860" y2="285" />
-          <line x1="0" y1="322" x2="860" y2="322" />
-          <line x1="0" y1="365" x2="860" y2="365" />
-          <line x1="340" y1="255" x2="140" y2="390" />
-          <line x1="430" y1="255" x2="430" y2="390" />
-          <line x1="520" y1="255" x2="740" y2="390" />
-        </g>
-
-        {/* Automated RFID Lounge Entry Turnstiles */}
-        <g transform="translate(532, 232)">
-          {[0, 34, 68].map((x) => (
-            <g key={x} transform={`translate(${x}, 0)`}>
-              <rect x="0" y="0" width="14" height="32" rx="3" fill={isDark ? '#334155' : '#94A3B8'} />
-              <rect x="3" y="4" width="8" height="4" rx="1" fill="#10B981" />
-            </g>
-          ))}
-        </g>
-
-        {/* Potted Indoor Lounge Palms */}
-        <g transform="translate(155, 195)">
-          <rect x="10" y="54" width="24" height="22" rx="3" fill={plantPot} />
-          <path d="M22 54 Q8 30 2 18 Q16 26 22 54 Z" fill={plantLeaf} />
-          <path d="M22 54 Q22 22 24 8 Q28 24 22 54 Z" fill={plantLeaf} />
-          <path d="M22 54 Q38 30 44 20 Q30 28 22 54 Z" fill={plantLeaf} />
-        </g>
-        <g transform="translate(610, 200)">
-          <rect x="8" y="48" width="20" height="18" rx="3" fill={plantPot} />
-          <path d="M18 48 Q6 28 3 16 Q14 24 18 48 Z" fill={plantLeaf} />
-          <path d="M18 48 Q20 20 20 10 Q24 22 18 48 Z" fill={plantLeaf} />
-          <path d="M18 48 Q32 28 36 18 Q26 26 18 48 Z" fill={plantLeaf} />
-        </g>
-
-        {/* Executive Lounge Seating Nook (Left-Center) */}
-        <g transform="translate(215, 245)">
-          {/* Back lounge sofa */}
-          <rect x="52" y="18" width="98" height="34" rx="8" fill={sofaFill} />
-          <rect x="48" y="34" width="106" height="22" rx="6" fill={sofaDark} />
-          {/* Seated passenger reading tablet */}
-          <circle cx="116" cy="14" r="7.5" fill={isDark ? '#E2E8F0' : '#334155'} />
-          <path d="M 103 24 Q 116 20 129 24 L 132 46 H 100 Z" fill={isDark ? '#38BDF8' : '#1E3A8A'} />
-          <rect x="102" y="34" width="16" height="10" rx="2" fill="#F8FAFC" opacity="0.9" />
-
-          {/* Foreground tan leather armchair */}
-          <rect x="0" y="30" width="46" height="38" rx="8" fill={sofaFill} />
-          <rect x="-4" y="44" width="12" height="26" rx="4" fill={sofaDark} />
-          <rect x="38" y="44" width="12" height="26" rx="4" fill={sofaDark} />
-
-          {/* Round lounge coffee table */}
-          <ellipse cx="76" cy="64" rx="22" ry="6" fill={isDark ? '#475569' : '#B99878'} />
-          <rect x="74" y="68" width="4" height="14" fill={isDark ? '#334155' : '#8C6D4F'} />
-          <ellipse cx="76" cy="82" rx="12" ry="3" fill={isDark ? '#334155' : '#8C6D4F'} />
-          {/* Coffee cup on table */}
-          <rect x="72" y="57" width="8" height="6" rx="1.5" fill="#FFFFFF" />
-        </g>
-
-        {/* Strolling Travelers with Rolling Luggage */}
-        <g transform="translate(465, 224)">
-          {/* Traveler 1 (Navy blazer + terracotta trolley) */}
-          <circle cx="22" cy="12" r="7" fill={isDark ? '#F1F5F9' : '#1E293B'} />
-          <path d="M 11 22 Q 22 18 33 22 L 36 52 H 8 Z" fill={isDark ? '#3B82F6' : '#1E3A5F'} />
-          <rect x="13" y="52" width="7" height="28" rx="2" fill={isDark ? '#94A3B8' : '#0F172A'} />
-          <rect x="24" y="52" width="7" height="28" rx="2" fill={isDark ? '#94A3B8' : '#0F172A'} />
-          {/* Rolling suitcase */}
-          <rect x="-10" y="48" width="19" height="28" rx="3" fill={accentGold} />
-          <line x1="-1" y1="36" x2="-1" y2="48" stroke={navyInk} strokeWidth="2" />
-          <circle cx="-6" cy="78" r="2.5" fill={navyInk} />
-          <circle cx="5" cy="78" r="2.5" fill={navyInk} />
-        </g>
-
-        <g transform="translate(715, 232)">
-          {/* Traveler 2 at cafe counter */}
-          <circle cx="14" cy="11" r="6.5" fill={isDark ? '#F1F5F9' : '#334155'} />
-          <path d="M 4 20 Q 14 17 24 20 L 26 48 H 2 Z" fill={isDark ? '#D97706' : '#8B6F4E'} />
-          <rect x="6" y="48" width="6" height="26" rx="2" fill={isDark ? '#64748B' : '#1E293B'} />
-          <rect x="16" y="48" width="6" height="26" rx="2" fill={isDark ? '#64748B' : '#1E293B'} />
-          <rect x="26" y="47" width="16" height="24" rx="3" fill="#D96B27" />
-        </g>
-
-        {/* Smooth horizontal fade into the left hero text region */}
-        <rect x="0" y="0" width="860" height="390" fill="url(#leftHeroFade)" />
-      </svg>
+      {/* Smooth horizontal & bottom fade into #FAF9F6 / #0B1120 */}
+      <div
+        className={`absolute inset-0 ${
+          isDark
+            ? 'bg-gradient-to-r from-[#0B1120] via-[#0B1120]/75 via-38% to-transparent'
+            : 'bg-gradient-to-r from-[#F6ECE1] via-[#F6ECE1]/78 via-38% to-transparent'
+        }`}
+      />
+      <div
+        className={`absolute inset-x-0 bottom-0 h-16 ${
+          isDark
+            ? 'bg-gradient-to-t from-[#0B1120] to-transparent'
+            : 'bg-gradient-to-t from-[#FAF9F6]/90 to-transparent'
+        }`}
+      />
     </div>
   );
 }

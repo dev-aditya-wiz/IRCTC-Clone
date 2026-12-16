@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useMemo } from 'react';
+import React, { Suspense, useMemo } from 'react';
 import Link from 'next/link';
 import { useParams, useRouter } from 'next/navigation';
 import {
@@ -20,7 +20,7 @@ import { useTheme } from '@/context/ThemeContext';
 import { buildBoardingPassIcs, getPnrCommandDetails } from '@/lib/pnr-command-data';
 import { cn } from '@/lib/utils';
 
-export default function DigitalBoardingPassPage() {
+function DigitalBoardingPassContent() {
   const params = useParams<{ pnr: string }>();
   const router = useRouter();
   const { theme } = useTheme();
@@ -354,7 +354,7 @@ export default function DigitalBoardingPassPage() {
               type="button"
               onClick={handleDownloadIcs}
               className={cn(
-                'flex-1 inline-flex items-center justify-center gap-2 rounded-xl border py-2.5 text-xs font-bold cursor-pointer',
+                'flex-1 inline-flex items-center justify-center gap-2 rounded-xl border py-2.5 text-xs font-bold cursor-pointer whitespace-nowrap',
                 isDark
                   ? 'border-[#E8C166]/30 bg-[#131C31] text-[#E8C166] hover:bg-[#131C31]/80'
                   : 'border-slate-200 bg-white text-[#0F1E3D] hover:bg-slate-50'
@@ -366,7 +366,7 @@ export default function DigitalBoardingPassPage() {
             <Link
               href={`/pnr-command/${details.rawPnr}`}
               className={cn(
-                'inline-flex items-center justify-center gap-1.5 rounded-xl px-4 py-2.5 text-xs font-bold',
+                'inline-flex items-center justify-center gap-1.5 rounded-xl px-4 py-2.5 text-xs font-bold whitespace-nowrap shrink-0',
                 isDark ? 'gold-gradient-btn' : 'navy-btn'
               )}
             >
@@ -377,5 +377,19 @@ export default function DigitalBoardingPassPage() {
         </div>
       </div>
     </div>
+  );
+}
+
+export default function DigitalBoardingPassPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="min-h-screen flex items-center justify-center text-sm font-medium opacity-75">
+          Loading Digital Boarding Pass...
+        </div>
+      }
+    >
+      <DigitalBoardingPassContent />
+    </Suspense>
   );
 }

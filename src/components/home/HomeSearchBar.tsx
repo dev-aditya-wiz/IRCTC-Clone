@@ -67,8 +67,8 @@ export function HomeSearchBar() {
 
   const formatWeekday = (iso: string) => {
     try {
-      const d = new Date(`${iso}T00:00:00`);
-      return d.toLocaleDateString('en-IN', { weekday: 'long' });
+      const d = new Date(`${iso}T00:00:00Z`);
+      return d.toLocaleDateString('en-IN', { weekday: 'long', timeZone: 'UTC' });
     } catch {
       return '';
     }
@@ -149,12 +149,12 @@ export function HomeSearchBar() {
       >
         <form onSubmit={handleSubmit} className="p-4 sm:p-5">
           {activeTab === 'book' && (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-2.5 items-stretch">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 xl:grid-cols-[minmax(0,2.25fr)_minmax(145px,0.9fr)_minmax(155px,0.95fr)_minmax(155px,1fr)_auto] gap-2.5 items-stretch">
               {/* FROM + SWAP + TO */}
-              <div className="md:col-span-2 lg:col-span-5 grid grid-cols-1 sm:grid-cols-[1fr_auto_1fr] gap-2 items-center">
+              <div className="md:col-span-2 lg:col-span-6 xl:col-span-1 grid grid-cols-1 sm:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] gap-2 items-stretch">
                 {/* FROM */}
                 <div
-                  className={`rounded-xl border px-3.5 py-2.5 transition-colors ${
+                  className={`rounded-xl border px-3.5 py-2.5 flex flex-col justify-center transition-colors ${
                     isDark
                       ? 'bg-[#0B1120]/80 border-[#E8C166]/20 focus-within:border-[#E8C166]/60'
                       : 'bg-white border-slate-200 focus-within:border-[#2563EB]'
@@ -191,22 +191,24 @@ export function HomeSearchBar() {
                 </div>
 
                 {/* SWAP */}
-                <button
-                  type="button"
-                  onClick={swapStations}
-                  aria-label="Swap origin and destination stations"
-                  className={`mx-auto flex h-9 w-9 items-center justify-center rounded-full border transition-transform duration-200 hover:scale-105 active:scale-95 cursor-pointer ${
-                    isDark
-                      ? 'bg-gradient-to-br from-[#F3D58D] to-[#D4A338] text-[#0B1120] border-transparent shadow-md'
-                      : 'bg-white text-[#D97706] border-slate-200 shadow-xs hover:border-[#D97706]/50'
-                  }`}
-                >
-                  <ArrowLeftRight size={14} />
-                </button>
+                <div className="flex items-center justify-center">
+                  <button
+                    type="button"
+                    onClick={swapStations}
+                    aria-label="Swap origin and destination stations"
+                    className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full border transition-transform duration-200 hover:scale-105 active:scale-95 cursor-pointer ${
+                      isDark
+                        ? 'bg-gradient-to-br from-[#F3D58D] to-[#D4A338] text-[#0B1120] border-transparent shadow-md'
+                        : 'bg-white text-[#D97706] border-slate-200 shadow-xs hover:border-[#D97706]/50'
+                    }`}
+                  >
+                    <ArrowLeftRight size={14} />
+                  </button>
+                </div>
 
                 {/* TO */}
                 <div
-                  className={`rounded-xl border px-3.5 py-2.5 transition-colors ${
+                  className={`rounded-xl border px-3.5 py-2.5 flex flex-col justify-center transition-colors ${
                     isDark
                       ? 'bg-[#0B1120]/80 border-[#E8C166]/20 focus-within:border-[#E8C166]/60'
                       : 'bg-white border-slate-200 focus-within:border-[#2563EB]'
@@ -245,7 +247,7 @@ export function HomeSearchBar() {
 
               {/* DATE */}
               <div
-                className={`lg:col-span-2 rounded-xl border px-3.5 py-2.5 transition-colors ${
+                className={`lg:col-span-3 xl:col-span-1 rounded-xl border px-3.5 py-2.5 flex flex-col justify-center transition-colors ${
                   isDark
                     ? 'bg-[#0B1120]/80 border-[#E8C166]/20 focus-within:border-[#E8C166]/60'
                     : 'bg-white border-slate-200 focus-within:border-[#2563EB]'
@@ -273,7 +275,7 @@ export function HomeSearchBar() {
 
               {/* CLASS */}
               <div
-                className={`lg:col-span-2 rounded-xl border px-3.5 py-2.5 transition-colors ${
+                className={`lg:col-span-3 xl:col-span-1 rounded-xl border px-3.5 py-2.5 flex flex-col justify-center transition-colors ${
                   isDark
                     ? 'bg-[#0B1120]/80 border-[#E8C166]/20 focus-within:border-[#E8C166]/60'
                     : 'bg-white border-slate-200 focus-within:border-[#2563EB]'
@@ -309,75 +311,74 @@ export function HomeSearchBar() {
                 </span>
               </div>
 
-              {/* QUOTA MORPH SWITCH + SUBMIT CTA */}
-              <div className="md:col-span-2 lg:col-span-3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1.05fr_1fr] gap-2.5">
-                <div
-                  className={`rounded-xl border px-3.5 py-2.5 flex items-center justify-between gap-2 transition-colors duration-200 ${
-                    isTatkal
-                      ? isDark
-                        ? 'bg-[#E8C166]/12 border-[#E8C166]/55'
-                        : 'bg-amber-50/90 border-[#D97706]/50'
-                      : isDark
-                        ? 'bg-[#0B1120]/80 border-[#E8C166]/20'
-                        : 'bg-white border-slate-200'
-                  }`}
-                >
-                  <div className="min-w-0">
-                    <span className="block text-[10px] font-bold uppercase tracking-[0.12em] text-[var(--text-muted)]">
-                      Quota
-                    </span>
-                    <span
-                      className={`block text-[14px] font-bold truncate ${
-                        isTatkal
-                          ? isDark
-                            ? 'text-[#E8C166]'
-                            : 'text-[#B45309]'
-                          : ''
-                      }`}
-                    >
-                      {quota}
-                    </span>
-                    <span className="block text-[10px] text-[var(--text-muted)] truncate tabular-nums">
-                      {isTatkal ? '10:00 AM AC Lock' : 'General / Tatkal'}
-                    </span>
-                  </div>
-                  <button
-                    type="button"
-                    role="switch"
-                    aria-checked={isTatkal}
-                    aria-label="Toggle Tatkal quota"
-                    onClick={() => setQuota(isTatkal ? 'General' : 'Tatkal')}
-                    className={`relative h-6 w-11 shrink-0 rounded-full transition-colors duration-200 cursor-pointer ${
+              {/* QUOTA MORPH SWITCH */}
+              <div
+                className={`lg:col-span-6 xl:col-span-1 rounded-xl border px-3.5 py-2.5 flex items-center justify-between gap-2.5 transition-colors duration-200 ${
+                  isTatkal
+                    ? isDark
+                      ? 'bg-[#E8C166]/12 border-[#E8C166]/55'
+                      : 'bg-amber-50/90 border-[#D97706]/50'
+                    : isDark
+                      ? 'bg-[#0B1120]/80 border-[#E8C166]/20'
+                      : 'bg-white border-slate-200'
+                }`}
+              >
+                <div className="min-w-0">
+                  <span className="block text-[10px] font-bold uppercase tracking-[0.12em] text-[var(--text-muted)]">
+                    Quota
+                  </span>
+                  <span
+                    className={`block text-[14px] font-bold truncate ${
                       isTatkal
-                        ? 'bg-[#D97706]'
-                        : isDark
-                          ? 'bg-slate-700'
-                          : 'bg-slate-200'
+                        ? isDark
+                          ? 'text-[#E8C166]'
+                          : 'text-[#B45309]'
+                        : ''
                     }`}
                   >
-                    <span
-                      className={`absolute top-0.5 h-5 w-5 rounded-full bg-white shadow transition-transform duration-200 ${
-                        isTatkal ? 'translate-x-[22px]' : 'translate-x-0.5'
-                      }`}
-                    />
-                  </button>
+                    {quota}
+                  </span>
+                  <span className="block text-[10px] text-[var(--text-muted)] truncate tabular-nums">
+                    {isTatkal ? '10:00 AM AC Lock' : 'General / Tatkal'}
+                  </span>
                 </div>
-
                 <button
-                  type="submit"
-                  className={`rounded-xl px-5 py-3 text-[14px] font-bold inline-flex items-center justify-center gap-2 cursor-pointer ${
-                    isDark
-                      ? 'gold-gradient-btn'
-                      : isTatkal
-                        ? 'bg-[#D97706] hover:bg-[#B45309] text-white transition-colors'
-                        : 'navy-btn'
+                  type="button"
+                  role="switch"
+                  aria-checked={isTatkal}
+                  aria-label="Toggle Tatkal quota"
+                  onClick={() => setQuota(isTatkal ? 'General' : 'Tatkal')}
+                  className={`relative h-6 w-11 shrink-0 rounded-full transition-colors duration-200 cursor-pointer ${
+                    isTatkal
+                      ? 'bg-[#D97706]'
+                      : isDark
+                        ? 'bg-slate-700'
+                        : 'bg-slate-200'
                   }`}
                 >
-                  <Search size={16} />
-                  <span>Search Trains</span>
-                  {isDark && <ArrowRight size={15} />}
+                  <span
+                    className={`absolute top-0.5 h-5 w-5 rounded-full bg-white shadow transition-transform duration-200 ${
+                      isTatkal ? 'translate-x-[22px]' : 'translate-x-0.5'
+                    }`}
+                  />
                 </button>
               </div>
+
+              {/* SUBMIT CTA */}
+              <button
+                type="submit"
+                className={`md:col-span-2 lg:col-span-6 xl:col-span-1 rounded-xl px-6 py-3.5 min-h-[56px] text-[14px] font-bold inline-flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap shrink-0 ${
+                  isDark
+                    ? 'gold-gradient-btn'
+                    : isTatkal
+                      ? 'bg-[#D97706] hover:bg-[#B45309] text-white transition-colors'
+                      : 'navy-btn'
+                }`}
+              >
+                <Search size={16} className="shrink-0" />
+                <span>Search Trains</span>
+                {isDark && <ArrowRight size={15} className="shrink-0" />}
+              </button>
             </div>
           )}
 

@@ -73,7 +73,6 @@ function ConnectingRoutesContent() {
 
   useEffect(() => {
     let cancelled = false;
-    const controller = new AbortController();
 
     async function loadConnectingRoutes() {
       try {
@@ -84,9 +83,7 @@ function ConnectingRoutesContent() {
           minBuffer: '45',
           maxBuffer: '180',
         });
-        const res = await fetch(`/api/routes/connecting?${qs.toString()}`, {
-          signal: controller.signal,
-        });
+        const res = await fetch(`/api/routes/connecting?${qs.toString()}`);
         if (!res.ok) return;
         const json = (await res.json()) as ConnectingRoutesApiResponse;
         if (!cancelled && Array.isArray(json.routes) && json.routes.length > 0) {
@@ -97,14 +94,13 @@ function ConnectingRoutesContent() {
           setDataSource(json.source);
         }
       } catch {
-        // Keep preloaded typed routes on abort or offline fallback
+        // Keep preloaded typed routes on offline fallback
       }
     }
 
-    loadConnectingRoutes();
+    void loadConnectingRoutes();
     return () => {
       cancelled = true;
-      controller.abort();
     };
   }, [fromCode, toCode, journeyDate]);
 
@@ -221,12 +217,12 @@ function ConnectingRoutesContent() {
           <div className="flex items-center gap-2 sm:gap-4">
             <nav
               aria-label="Route planner sub navigation"
-              className="hidden lg:flex items-center gap-4 text-[12.5px]"
+              className="hidden lg:flex items-center gap-4 text-[13px] shrink-0"
             >
               <Link
                 href={directSearchHref}
                 className={cn(
-                  'font-medium transition-colors whitespace-nowrap',
+                  'font-medium transition-colors whitespace-nowrap shrink-0',
                   isDark
                     ? 'text-slate-300 hover:text-[#E8C166]'
                     : 'text-slate-600 hover:text-[#0F1E3D]'
@@ -239,7 +235,7 @@ function ConnectingRoutesContent() {
                 type="button"
                 onClick={() => setActiveTab('connections')}
                 className={cn(
-                  'pb-0.5 transition-colors whitespace-nowrap cursor-pointer border-b-2',
+                  'pb-0.5 transition-colors whitespace-nowrap shrink-0 cursor-pointer border-b-2',
                   activeTab === 'connections'
                     ? isDark
                       ? 'text-[#E8C166] font-bold border-[#E8C166]'
@@ -259,7 +255,7 @@ function ConnectingRoutesContent() {
                   setShowSmartConnections(true);
                 }}
                 className={cn(
-                  'pb-0.5 transition-colors whitespace-nowrap cursor-pointer border-b-2',
+                  'pb-0.5 transition-colors whitespace-nowrap shrink-0 cursor-pointer border-b-2',
                   activeTab === 'nearby'
                     ? isDark
                       ? 'text-[#E8C166] font-bold border-[#E8C166]'
@@ -276,7 +272,7 @@ function ConnectingRoutesContent() {
                 type="button"
                 onClick={handleStationGuideClick}
                 className={cn(
-                  'pb-0.5 transition-colors whitespace-nowrap cursor-pointer border-b-2',
+                  'pb-0.5 transition-colors whitespace-nowrap shrink-0 cursor-pointer border-b-2',
                   activeTab === 'guide'
                     ? isDark
                       ? 'text-[#E8C166] font-bold border-[#E8C166]'

@@ -1,11 +1,10 @@
 'use client';
 
-import React, { useMemo, useState } from 'react';
+import React, { Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useParams, useRouter } from 'next/navigation';
 import {
   Activity,
-  Bell,
   Building2,
   CalendarPlus,
   Check,
@@ -15,16 +14,13 @@ import {
   Navigation,
   QrCode,
   Radio,
-  Search,
   Sun,
   TrainFront,
-  User,
   UtensilsCrossed,
 } from 'lucide-react';
 import { Toaster, toast } from 'sonner';
 
-import { IrctcLogo } from '@/components/IrctcLogo';
-import ThemeToggle from '@/components/ui/ThemeToggle';
+import { PremiumNavbar } from '@/components/ui/PremiumNavbar';
 import { BoardingPassModal } from '@/components/pnr/BoardingPassModal';
 import { CoachPositionWayfinding } from '@/components/pnr/CoachPositionWayfinding';
 import { ECateringSection } from '@/components/pnr/ECateringSection';
@@ -38,7 +34,10 @@ import { cn } from '@/lib/utils';
 
 type CommandTab = 'tracking' | 'coach' | 'catering' | 'amenities' | 'platform';
 
-export default function PnrCommandPage() {
+const HERO_RAILWAY_BACKDROP =
+  'https://images.unsplash.com/photo-1474487548417-781cb71495f3?auto=format&fit=crop&w=1800&q=80';
+
+function PnrCommandContent() {
   const params = useParams<{ pnr: string }>();
   const router = useRouter();
   const { theme } = useTheme();
@@ -47,20 +46,28 @@ export default function PnrCommandPage() {
   const rawPnrParam = typeof params?.pnr === 'string' ? params.pnr : '4829104821';
   const details = useMemo(() => getPnrCommandDetails(rawPnrParam), [rawPnrParam]);
 
-  const [searchInput, setSearchInput] = useState<string>('');
   const [activeTab, setActiveTab] = useState<CommandTab>('tracking');
   const [qrModalOpen, setQrModalOpen] = useState<boolean>(false);
+  const [heroImgError, setHeroImgError] = useState<boolean>(false);
+  const [passingBtn, setPassingBtn] = useState<{ id: 'pass' | 'ics'; key: number } | null>(null);
+  const passTimerRef = useRef<number | null>(null);
 
-  const handleUniversalSearch = (e: React.FormEvent) => {
-    e.preventDefault();
-    const cleaned = searchInput.trim();
-    if (!cleaned) return;
-    const digitsOnly = cleaned.replace(/[-\s]/g, '');
-    if (/^\d{10}$/.test(digitsOnly)) {
-      router.push(`/pnr-command/${digitsOnly}`);
-      return;
+  useEffect(() => {
+    return () => {
+      if (passTimerRef.current !== null) {
+        window.clearTimeout(passTimerRef.current);
+      }
+    };
+  }, []);
+
+  const triggerTrainPass = (id: 'pass' | 'ics') => {
+    setPassingBtn({ id, key: Date.now() });
+    if (passTimerRef.current !== null) {
+      window.clearTimeout(passTimerRef.current);
     }
-    router.push(`/search?q=${encodeURIComponent(cleaned)}`);
+    passTimerRef.current = window.setTimeout(() => {
+      setPassingBtn(null);
+    }, 560);
   };
 
   const handleTabSelect = (tab: CommandTab) => {
@@ -89,6 +96,7 @@ export default function PnrCommandPage() {
   };
 
   const handleDownloadIcs = () => {
+    triggerTrainPass('ics');
     const icsBody = buildBoardingPassIcs(details);
     const blob = new Blob([icsBody], { type: 'text/calendar;charset=utf-8' });
     const url = URL.createObjectURL(blob);
@@ -109,11 +117,11 @@ export default function PnrCommandPage() {
     label: string;
     icon: React.ReactNode;
   }> = [
-    { id: 'tracking', label: 'Live Tracking', icon: <Navigation size={15} /> },
-    { id: 'coach', label: 'Coach Layout', icon: <LayoutGrid size={15} /> },
-    { id: 'catering', label: 'E-Catering', icon: <UtensilsCrossed size={15} /> },
-    { id: 'amenities', label: 'Station Amenities', icon: <Building2 size={15} /> },
-    { id: 'platform', label: 'Platform Map', icon: <MapIcon size={15} /> },
+    { id: 'tracking', label: 'Live Tracking', icon: <Navigation size={14} /> },
+    { id: 'coach', label: 'Coach Layout', icon: <LayoutGrid size={14} /> },
+    { id: 'catering', label: 'E-Catering', icon: <UtensilsCrossed size={14} /> },
+    { id: 'amenities', label: 'Station Amenities', icon: <Building2 size={14} /> },
+    { id: 'platform', label: 'Platform Map', icon: <MapIcon size={14} /> },
   ];
 
   return (
@@ -126,89 +134,25 @@ export default function PnrCommandPage() {
       <Toaster richColors position="top-right" theme={isDark ? 'dark' : 'light'} />
 
       {/* =====================================================================
-          TOP HEADER BAR (Matches Food_Service.png + Dual-Theme Support)
+          UNIFIED HOMEPAGE SHELL
          ===================================================================== */}
-      <header
+      <PremiumNavbar />
+
+      {/* =====================================================================
+          SLIM STICKY SECONDARY SUB-BAR (Command Tabs + Surat Weather Pill)
+         ===================================================================== */}
+      <div
         className={cn(
-          'sticky top-0 z-40 border-b backdrop-blur-xl transition-colors',
+          'sticky top-16 z-30 border-b backdrop-blur-xl transition-colors',
           isDark
             ? 'bg-[#0B1120]/90 border-[#E8C166]/20'
-            : 'bg-white/95 border-[#E5E7EB]'
+            : 'bg-[#FAF9F6]/92 border-[#E5E7EB]'
         )}
       >
-        <div className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
-          {/* Left: IRCTC LIVE | Smart PNR Command Center */}
-          <div className="flex items-center gap-2.5 shrink-0">
-            <Link
-              href="/"
-              aria-label="IRCTC Home"
-              className="flex items-center gap-2.5"
-            >
-              <IrctcLogo iconSize={32} showText={false} />
-              <div>
-                <div className="flex items-center gap-1.5">
-                  <span
-                    className={cn(
-                      'font-extrabold text-[15px] tracking-tight',
-                      isDark ? 'text-[#F8FAFC]' : 'text-[#0F1E3D]'
-                    )}
-                  >
-                    IRCTC
-                  </span>
-                  <span
-                    className={cn(
-                      'inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[9.5px] font-bold uppercase tracking-wider border',
-                      isDark
-                        ? 'bg-[#E8C166]/15 border-[#E8C166]/35 text-[#E8C166]'
-                        : 'bg-indigo-50 border-indigo-200 text-indigo-700'
-                    )}
-                  >
-                    <Activity size={10} className="animate-pulse-dot" />
-                    LIVE
-                  </span>
-                </div>
-                <p
-                  className={cn(
-                    'text-[10.5px] font-medium leading-none mt-0.5',
-                    isDark ? 'text-slate-400' : 'text-slate-500'
-                  )}
-                >
-                  Smart PNR Command Center
-                </p>
-              </div>
-            </Link>
-          </div>
-
-          {/* Universal PNR / Train Search Bar */}
-          <form
-            onSubmit={handleUniversalSearch}
-            className="hidden md:flex flex-1 max-w-[260px] lg:max-w-xs"
-          >
-            <div className="relative w-full">
-              <Search
-                size={14}
-                className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none"
-              />
-              <input
-                type="search"
-                value={searchInput}
-                onChange={(e) => setSearchInput(e.target.value)}
-                placeholder="Search Train, PNR, or Station..."
-                aria-label="Search Train, PNR, or Station"
-                className={cn(
-                  'w-full rounded-lg border pl-8.5 pr-3 py-1.5 text-xs font-medium transition-colors focus:outline-none',
-                  isDark
-                    ? 'bg-[#131C31] border-[#E8C166]/20 text-slate-100 placeholder:text-slate-500 focus:border-[#E8C166]'
-                    : 'bg-[#F8FAFC] border-slate-200 text-slate-800 placeholder:text-slate-400 focus:border-[#4F46E5] focus:bg-white'
-                )}
-              />
-            </div>
-          </form>
-
-          {/* Center: 5 Icon Navigation Tabs */}
+        <div className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8 h-12 flex items-center justify-between gap-4">
           <nav
             aria-label="PNR Command Center tabs"
-            className="hidden xl:flex items-center gap-1 h-full"
+            className="flex items-center gap-1 sm:gap-2 h-full overflow-x-auto no-scrollbar"
           >
             {NAV_TABS.map((tab) => {
               const isActive = activeTab === tab.id;
@@ -218,417 +162,432 @@ export default function PnrCommandPage() {
                   type="button"
                   onClick={() => handleTabSelect(tab.id)}
                   className={cn(
-                    'h-full px-3 flex flex-col items-center justify-center gap-1 border-b-2 text-[11px] transition-colors cursor-pointer whitespace-nowrap',
+                    'relative h-full px-2.5 sm:px-3.5 flex items-center gap-1.5 text-xs whitespace-nowrap transition-colors cursor-pointer shrink-0',
                     isActive
                       ? isDark
-                        ? 'border-[#E8C166] text-[#E8C166] font-bold bg-[#E8C166]/5'
-                        : 'border-[#4F46E5] text-[#4F46E5] font-bold bg-indigo-50/50'
+                        ? 'text-[#E8C166] font-bold'
+                        : 'text-[#0F1E3D] font-bold'
                       : isDark
-                        ? 'border-transparent text-slate-300 hover:text-[#E8C166] font-medium'
-                        : 'border-transparent text-slate-600 hover:text-[#0F1E3D] font-medium'
+                        ? 'text-slate-300 hover:text-[#E8C166] font-medium'
+                        : 'text-slate-600 hover:text-[#0F1E3D] font-medium'
                   )}
                 >
-                  {tab.icon}
+                  <span
+                    className={cn(
+                      'transition-colors',
+                      isActive && (isDark ? 'text-[#E8C166]' : 'text-[#D97706]')
+                    )}
+                  >
+                    {tab.icon}
+                  </span>
                   <span>{tab.label}</span>
+                  {/* Animated Rail-Track Underline */}
+                  <span
+                    aria-hidden="true"
+                    className={cn(
+                      'absolute bottom-0 left-2 right-2 h-[2.5px] rounded-full transition-all duration-300 ease-[var(--ease-out)] origin-center',
+                      isActive
+                        ? isDark
+                          ? 'bg-[#E8C166] scale-x-100 opacity-100 shadow-[0_0_8px_rgba(232,193,102,0.5)]'
+                          : 'bg-[#D97706] scale-x-100 opacity-100'
+                        : 'scale-x-0 opacity-0'
+                    )}
+                  />
                 </button>
               );
             })}
           </nav>
 
-          {/* Right: Bell + Weather Pill + ThemeToggle + User Pill */}
-          <div className="flex items-center gap-2 shrink-0">
-            <button
-              type="button"
-              aria-label="Live journey alerts"
-              onClick={() =>
-                toast.info(`Train ${details.trainNumber} is running On Time at ${details.speedKmh} km/h`, {
-                  description: `Next Halt: ${details.nextHalt} at ${details.nextHaltEta} (${details.platform})`,
-                })
-              }
-              className={cn(
-                'relative flex h-8 w-8 items-center justify-center rounded-full border transition-colors cursor-pointer',
-                isDark
-                  ? 'border-[#E8C166]/25 bg-[#131C31] text-slate-300 hover:text-[#E8C166]'
-                  : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
-              )}
-            >
-              <Bell size={14} />
-              <span className="absolute top-1.5 right-1.5 h-1.5 w-1.5 rounded-full bg-rose-500" />
-            </button>
-
-            {/* Weather Pill */}
-            <div
-              className={cn(
-                'hidden sm:flex items-center gap-2 rounded-lg border px-2.5 py-1 text-left',
-                isDark
-                  ? 'bg-[#131C31]/90 border-[#E8C166]/20'
-                  : 'bg-[#FAF9F6] border-slate-200'
-              )}
-            >
-              <Sun
-                size={15}
-                className={isDark ? 'text-[#E8C166]' : 'text-amber-500'}
-              />
-              <div className="leading-none">
-                <p
-                  className={cn(
-                    'text-[11px] font-bold font-mono-num tabular-nums',
-                    isDark ? 'text-[#F8FAFC]' : 'text-[#0F1E3D]'
-                  )}
-                >
-                  Surat • 28°C
-                </p>
-                <p className={cn('text-[9.5px] mt-0.5', isDark ? 'text-slate-400' : 'text-slate-500')}>
-                  Sunny
-                </p>
-              </div>
-            </div>
-
-            <ThemeToggle />
-
-            {/* User Pill */}
-            <div
-              className={cn(
-                'hidden lg:flex items-center gap-2 rounded-full border pl-1.5 pr-3 py-1',
-                isDark
-                  ? 'bg-[#131C31] border-[#E8C166]/25'
-                  : 'bg-white border-slate-200'
-              )}
-            >
+          {/* Surat • 28°C Weather Pill */}
+          <div
+            className={cn(
+              'hidden sm:flex items-center gap-2 rounded-full border px-3 py-1 text-left whitespace-nowrap shrink-0',
+              isDark
+                ? 'bg-[#131C31]/90 border-[#E8C166]/25'
+                : 'bg-white border-slate-200 shadow-2xs'
+            )}
+          >
+            <Sun
+              size={14}
+              className={cn('shrink-0', isDark ? 'text-[#E8C166]' : 'text-[#D97706]')}
+            />
+            <div className="flex items-center gap-1.5 leading-none whitespace-nowrap">
               <span
                 className={cn(
-                  'flex h-6 w-6 items-center justify-center rounded-full',
-                  isDark
-                    ? 'bg-[#E8C166]/20 text-[#E8C166]'
-                    : 'bg-[#0F1E3D] text-white'
+                  'text-[11px] font-bold font-mono-num tabular-nums',
+                  isDark ? 'text-[#F8FAFC]' : 'text-[#0F1E3D]'
                 )}
               >
-                <User size={12} />
+                Surat • 28°C
               </span>
-              <div className="leading-none">
-                <p
-                  className={cn(
-                    'text-[11px] font-bold',
-                    isDark ? 'text-[#F8FAFC]' : 'text-[#0F1E3D]'
-                  )}
-                >
-                  {details.passengerName}
-                </p>
-                <p
-                  className={cn(
-                    'text-[9.5px] mt-0.5 font-mono-num tabular-nums',
-                    isDark ? 'text-[#E8C166]' : 'text-slate-500'
-                  )}
-                >
-                  Coach {details.coach} • Berth {details.berth}
-                </p>
-              </div>
+              <span className={cn('text-[10px]', isDark ? 'text-slate-400' : 'text-slate-500')}>
+                Sunny
+              </span>
             </div>
           </div>
         </div>
-      </header>
+      </div>
 
       {/* =====================================================================
-          MAIN WORKSPACE
+          ATMOSPHERIC SCENIC RAILWAY HERO BAND
          ===================================================================== */}
-      <div className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8 py-5 space-y-5">
-        {/* Mobile Tab Strip */}
-        <div className="flex xl:hidden items-center gap-2 overflow-x-auto no-scrollbar pb-1">
-          {NAV_TABS.map((tab) => {
-            const isActive = activeTab === tab.id;
-            return (
-              <button
-                key={tab.id}
-                type="button"
-                onClick={() => handleTabSelect(tab.id)}
-                className={cn(
-                  'inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold whitespace-nowrap cursor-pointer',
-                  isActive
-                    ? isDark
-                      ? 'border-[#E8C166] bg-[#E8C166]/15 text-[#E8C166]'
-                      : 'border-[#4F46E5] bg-[#4F46E5] text-white'
-                    : isDark
-                      ? 'border-[#E8C166]/20 bg-[#131C31] text-slate-300'
-                      : 'border-slate-200 bg-white text-slate-700'
-                )}
-              >
-                {tab.icon}
-                <span>{tab.label}</span>
-              </button>
-            );
-          })}
-        </div>
+      <div className="relative overflow-hidden">
+        {/* Scenic Railway Backdrop + Fallback */}
+        {!heroImgError ? (
+          <img
+            src={HERO_RAILWAY_BACKDROP}
+            alt="Scenic sunrise railway corridor"
+            loading="lazy"
+            onError={() => setHeroImgError(true)}
+            className={cn(
+              'pointer-events-none select-none absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-500',
+              isDark ? 'opacity-25' : 'opacity-20'
+            )}
+          />
+        ) : (
+          <div
+            aria-hidden="true"
+            className={cn(
+              'pointer-events-none absolute inset-0',
+              isDark
+                ? 'bg-gradient-to-br from-[#131C31] via-[#0B1120] to-[#1A2742]'
+                : 'bg-gradient-to-br from-[#F3E8D2]/50 via-[#FAF9F6] to-[#E2E8F0]/45'
+            )}
+          >
+            <svg
+              viewBox="0 0 1200 260"
+              className="h-full w-full opacity-15"
+              preserveAspectRatio="none"
+            >
+              <path
+                d="M0 210 Q 420 140 1200 180"
+                fill="none"
+                stroke={isDark ? '#E8C166' : '#0F1E3D'}
+                strokeWidth="2"
+                strokeDasharray="10 8"
+              />
+              <path
+                d="M0 226 Q 420 156 1200 196"
+                fill="none"
+                stroke={isDark ? '#E8C166' : '#D97706'}
+                strokeWidth="1.5"
+              />
+            </svg>
+          </div>
+        )}
+
+        {/* Smooth Vertical Scrim Blending into var(--bg-canvas) */}
+        <div
+          aria-hidden="true"
+          className={cn(
+            'pointer-events-none absolute inset-0',
+            isDark
+              ? 'bg-gradient-to-b from-[#0B1120]/50 via-[#0B1120]/80 to-[#0B1120]'
+              : 'bg-gradient-to-b from-[#FAF9F6]/55 via-[#FAF9F6]/82 to-[#FAF9F6]'
+          )}
+        />
 
         {/* ===================================================================
             6-COLUMN HERO PNR SUMMARY CARD + OFFLINE QR / .ICS BOARDING PASS
            =================================================================== */}
-        <section
-          aria-label="PNR Hero Summary"
-          className={cn(
-            'premium-card overflow-hidden transition-all',
-            isDark
-              ? 'bg-[#131C31]/85 border-[#E8C166]/20'
-              : 'bg-white border-[#E5E7EB]'
-          )}
-        >
-          <div className="p-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1.8fr_auto_1fr_1fr_0.9fr_1.4fr] gap-4 lg:gap-5 items-center">
-            {/* Col 1: PNR + Status + Train */}
-            <div className="min-w-0">
-              <div className="flex flex-wrap items-center gap-2.5">
-                <h1
+        <div className="relative z-10 mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8 pt-6 pb-3">
+          <section
+            aria-label="PNR Hero Summary"
+            style={{ animationDelay: '0ms' }}
+            className={cn(
+              'premium-card animate-fade-up overflow-hidden transition-all',
+              isDark
+                ? 'bg-[#131C31]/88 border-[#E8C166]/25'
+                : 'bg-white/95 border-[#E5E7EB] backdrop-blur-md'
+            )}
+          >
+            <div className="p-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1.8fr_auto_1fr_1fr_0.9fr_1.4fr] gap-4 lg:gap-5 items-center">
+              {/* Col 1: PNR + Status + Train */}
+              <div className="min-w-0">
+                <p
                   className={cn(
-                    'text-xl sm:text-[22px] font-extrabold tracking-tight font-mono-num tabular-nums',
-                    isDark ? 'text-[#F8FAFC]' : 'text-[#0F1E3D]'
+                    'eyebrow mb-1',
+                    isDark ? 'text-[#E8C166]' : 'text-[#D97706]'
                   )}
                 >
-                  PNR {details.formattedPnr}
-                </h1>
-                <span
+                  LIVE JOURNEY MANIFEST • {details.passengerName}
+                </p>
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <h1
+                    className={cn(
+                      'font-display text-2xl sm:text-[26px] font-bold tracking-tight tabular-nums leading-tight',
+                      isDark ? 'text-[#F8FAFC]' : 'text-[#0F1E3D]'
+                    )}
+                  >
+                    PNR {details.formattedPnr}
+                  </h1>
+                  <span
+                    className={cn(
+                      'inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-bold tracking-wide',
+                      isDark
+                        ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/35'
+                        : 'bg-[#10B981] text-white'
+                    )}
+                  >
+                    <Check size={11} strokeWidth={3} />
+                    {details.status}
+                  </span>
+                </div>
+                <p
                   className={cn(
-                    'inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-bold tracking-wide',
-                    isDark
-                      ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/35'
-                      : 'bg-[#10B981] text-white'
+                    'mt-1 text-[13.5px] font-bold truncate tabular-nums',
+                    isDark ? 'text-slate-100' : 'text-[#0F1E3D]'
                   )}
                 >
-                  <Check size={11} strokeWidth={3} />
-                  {details.status}
-                </span>
+                  {details.trainNumber} • {details.trainName}
+                </p>
+                <p className={cn('text-xs mt-0.5', isDark ? 'text-slate-400' : 'text-slate-500')}>
+                  {details.fromName} → {details.toName}
+                </p>
               </div>
-              <p
-                className={cn(
-                  'mt-1 text-[13.5px] font-bold truncate',
-                  isDark ? 'text-slate-100' : 'text-[#0F1E3D]'
-                )}
-              >
-                {details.trainNumber} • {details.trainName}
-              </p>
-              <p className={cn('text-xs mt-0.5', isDark ? 'text-slate-400' : 'text-slate-500')}>
-                {details.fromName} → {details.toName}
-              </p>
-            </div>
 
-            {/* Col 2: COACH Badge */}
-            <div
-              className={cn(
-                'flex lg:flex-col items-center lg:items-center gap-2.5 lg:gap-1 lg:border-l lg:pl-5',
-                isDark ? 'lg:border-[#E8C166]/15' : 'lg:border-slate-200'
-              )}
-            >
-              <span
+              {/* Col 2: COACH Badge */}
+              <div
                 className={cn(
-                  'text-[10px] font-bold uppercase tracking-wider',
-                  isDark ? 'text-slate-400' : 'text-slate-500'
+                  'flex lg:flex-col items-center lg:items-center gap-2.5 lg:gap-1.5 lg:border-l lg:pl-5',
+                  isDark ? 'lg:border-[#E8C166]/15' : 'lg:border-slate-200'
                 )}
               >
-                COACH
-              </span>
-              <span
-                className={cn(
-                  'inline-flex h-10 w-11 items-center justify-center rounded-lg text-base font-extrabold font-mono-num shadow-xs',
-                  isDark
-                    ? 'bg-gradient-to-br from-[#F3D58D] to-[#D4A338] text-[#0B1120]'
-                    : 'bg-[#4F46E5] text-white'
-                )}
-              >
-                {details.coach}
-              </span>
-            </div>
-
-            {/* Col 3: BERTH */}
-            <div className="min-w-0">
-              <span
-                className={cn(
-                  'block text-[10px] font-bold uppercase tracking-wider',
-                  isDark ? 'text-slate-400' : 'text-slate-500'
-                )}
-              >
-                BERTH
-              </span>
-              <p
-                className={cn(
-                  'mt-0.5 text-[14.5px] font-bold font-mono-num tabular-nums',
-                  isDark ? 'text-[#F8FAFC]' : 'text-[#0F1E3D]'
-                )}
-              >
-                {details.berth} • {details.berthType}
-              </p>
-              <p className={cn('text-[11px] mt-0.5', isDark ? 'text-slate-400' : 'text-slate-500')}>
-                {details.tierLabel}
-              </p>
-            </div>
-
-            {/* Col 4: PLATFORM */}
-            <div className="min-w-0">
-              <span
-                className={cn(
-                  'block text-[10px] font-bold uppercase tracking-wider',
-                  isDark ? 'text-slate-400' : 'text-slate-500'
-                )}
-              >
-                PLATFORM
-              </span>
-              <p
-                className={cn(
-                  'mt-0.5 text-[14.5px] font-bold',
-                  isDark ? 'text-[#F8FAFC]' : 'text-[#0F1E3D]'
-                )}
-              >
-                {details.platform}
-              </p>
-              <p className={cn('text-[11px] mt-0.5', isDark ? 'text-slate-400' : 'text-slate-500')}>
-                {details.platformNote}
-              </p>
-            </div>
-
-            {/* Col 5: NEXT HALT */}
-            <div className="min-w-0">
-              <span
-                className={cn(
-                  'block text-[10px] font-bold uppercase tracking-wider',
-                  isDark ? 'text-slate-400' : 'text-slate-500'
-                )}
-              >
-                NEXT HALT
-              </span>
-              <p
-                className={cn(
-                  'mt-0.5 text-[14.5px] font-bold',
-                  isDark ? 'text-[#F8FAFC]' : 'text-[#0F1E3D]'
-                )}
-              >
-                {details.nextHalt}
-              </p>
-              <p
-                className={cn(
-                  'text-[11px] mt-0.5 font-mono-num tabular-nums',
-                  isDark ? 'text-[#E8C166]' : 'text-slate-500'
-                )}
-              >
-                ETA {details.nextHaltEta}
-              </p>
-            </div>
-
-            {/* Col 6: STATUS & HALT TIME */}
-            <div
-              className={cn(
-                'grid grid-cols-2 gap-3 lg:border-l lg:pl-5',
-                isDark ? 'lg:border-[#E8C166]/15' : 'lg:border-slate-200'
-              )}
-            >
-              <div>
                 <span
                   className={cn(
-                    'block text-[10px] font-bold uppercase tracking-wider',
+                    'eyebrow !text-[10px]',
                     isDark ? 'text-slate-400' : 'text-slate-500'
                   )}
                 >
-                  STATUS
+                  COACH
+                </span>
+                <span
+                  className={cn(
+                    'inline-flex h-10 w-11 items-center justify-center rounded-lg text-base font-extrabold font-mono-num tabular-nums shadow-xs',
+                    isDark
+                      ? 'bg-gradient-to-br from-[#F3D58D] to-[#D4A338] text-[#0B1120]'
+                      : 'bg-[#0F1E3D] text-white ring-1 ring-[#D97706]/50'
+                  )}
+                >
+                  {details.coach}
+                </span>
+              </div>
+
+              {/* Col 3: BERTH */}
+              <div className="min-w-0">
+                <span
+                  className={cn(
+                    'eyebrow !text-[10px] block',
+                    isDark ? 'text-slate-400' : 'text-slate-500'
+                  )}
+                >
+                  BERTH
                 </span>
                 <p
                   className={cn(
-                    'mt-0.5 inline-flex items-center gap-1.5 text-[14px] font-bold',
-                    isDark ? 'text-emerald-300' : 'text-[#059669]'
+                    'mt-0.5 text-[14.5px] font-bold font-mono-num tabular-nums',
+                    isDark ? 'text-[#F8FAFC]' : 'text-[#0F1E3D]'
                   )}
                 >
-                  <span className="h-2 w-2 rounded-full bg-[#10B981] animate-pulse-dot" />
-                  {details.runningStatus}
+                  {details.berth} • {details.berthType}
+                </p>
+                <p className={cn('text-[11px] mt-0.5', isDark ? 'text-slate-400' : 'text-slate-500')}>
+                  {details.tierLabel}
+                </p>
+              </div>
+
+              {/* Col 4: PLATFORM */}
+              <div className="min-w-0">
+                <span
+                  className={cn(
+                    'eyebrow !text-[10px] block',
+                    isDark ? 'text-slate-400' : 'text-slate-500'
+                  )}
+                >
+                  PLATFORM
+                </span>
+                <p
+                  className={cn(
+                    'mt-0.5 text-[14.5px] font-bold tabular-nums',
+                    isDark ? 'text-[#F8FAFC]' : 'text-[#0F1E3D]'
+                  )}
+                >
+                  {details.platform}
+                </p>
+                <p className={cn('text-[11px] mt-0.5', isDark ? 'text-slate-400' : 'text-slate-500')}>
+                  {details.platformNote}
+                </p>
+              </div>
+
+              {/* Col 5: NEXT HALT */}
+              <div className="min-w-0">
+                <span
+                  className={cn(
+                    'eyebrow !text-[10px] block',
+                    isDark ? 'text-slate-400' : 'text-slate-500'
+                  )}
+                >
+                  NEXT HALT
+                </span>
+                <p
+                  className={cn(
+                    'mt-0.5 text-[14.5px] font-bold',
+                    isDark ? 'text-[#F8FAFC]' : 'text-[#0F1E3D]'
+                  )}
+                >
+                  {details.nextHalt}
                 </p>
                 <p
                   className={cn(
                     'text-[11px] mt-0.5 font-mono-num tabular-nums',
-                    isDark ? 'text-slate-400' : 'text-slate-500'
+                    isDark ? 'text-[#E8C166]' : 'text-[#D97706] font-semibold'
                   )}
                 >
-                  • Running {details.speedKmh} km/h
+                  ETA {details.nextHaltEta}
                 </p>
               </div>
 
-              <div>
+              {/* Col 6: STATUS & HALT TIME */}
+              <div
+                className={cn(
+                  'grid grid-cols-2 gap-3 lg:border-l lg:pl-5',
+                  isDark ? 'lg:border-[#E8C166]/15' : 'lg:border-slate-200'
+                )}
+              >
+                <div>
+                  <span
+                    className={cn(
+                      'eyebrow !text-[10px] block',
+                      isDark ? 'text-slate-400' : 'text-slate-500'
+                    )}
+                  >
+                    STATUS
+                  </span>
+                  <p
+                    className={cn(
+                      'mt-0.5 inline-flex items-center gap-1.5 text-[14px] font-bold',
+                      isDark ? 'text-emerald-300' : 'text-[#059669]'
+                    )}
+                  >
+                    <span className="h-2 w-2 rounded-full bg-[#10B981] animate-pulse-dot" />
+                    {details.runningStatus}
+                  </p>
+                  <p
+                    className={cn(
+                      'text-[11px] mt-0.5 font-mono-num tabular-nums',
+                      isDark ? 'text-slate-400' : 'text-slate-500'
+                    )}
+                  >
+                    • Running {details.speedKmh} km/h
+                  </p>
+                </div>
+
+                <div>
+                  <span
+                    className={cn(
+                      'eyebrow !text-[10px] block',
+                      isDark ? 'text-slate-400' : 'text-slate-500'
+                    )}
+                  >
+                    HALT TIME
+                  </span>
+                  <p
+                    className={cn(
+                      'mt-0.5 text-[14px] font-bold font-mono-num tabular-nums',
+                      isDark ? 'text-[#F8FAFC]' : 'text-[#0F1E3D]'
+                    )}
+                  >
+                    {details.haltDuration}
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* Offline QR + .ics Calendar Boarding Pass Strip */}
+            <div
+              className={cn(
+                'px-5 py-2.5 border-t flex flex-wrap items-center justify-between gap-3 text-xs',
+                isDark
+                  ? 'bg-[#0B1120]/55 border-[#E8C166]/15'
+                  : 'bg-[#FAF9F6] border-slate-100'
+              )}
+            >
+              <div className="flex items-center gap-2">
                 <span
                   className={cn(
-                    'block text-[10px] font-bold uppercase tracking-wider',
-                    isDark ? 'text-slate-400' : 'text-slate-500'
+                    'inline-flex h-2 w-2 rounded-full',
+                    isDark ? 'bg-[#E8C166]' : 'bg-[#10B981]'
                   )}
-                >
-                  HALT TIME
+                />
+                <span className={isDark ? 'text-slate-300' : 'text-slate-600'}>
+                  Offline Boarding Pass ready for low-signal corridors &amp; TTE verification
                 </span>
-                <p
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2">
+                <Link
+                  href={`/pass/${details.rawPnr}`}
+                  onClick={() => triggerTrainPass('pass')}
                   className={cn(
-                    'mt-0.5 text-[14px] font-bold font-mono-num tabular-nums',
-                    isDark ? 'text-[#F8FAFC]' : 'text-[#0F1E3D]'
+                    'rail-track-btn inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-bold',
+                    isDark
+                      ? 'bg-[#131C31] border-[#E8C166]/35 text-[#E8C166] hover:bg-[#E8C166]/15'
+                      : 'bg-white border-slate-200 text-[#0F1E3D] hover:bg-[#FAF9F6]'
                   )}
                 >
-                  {details.haltDuration}
-                </p>
+                  {passingBtn?.id === 'pass' && (
+                    <span key={passingBtn.key} className="rail-train-runner" aria-hidden="true">
+                      <TrainFront size={12} className={isDark ? 'text-[#E8C166]' : 'text-[#D97706]'} />
+                    </span>
+                  )}
+                  <span className="relative z-10 inline-flex items-center gap-1.5">
+                    <QrCode size={14} />
+                    <span>Digital Boarding Pass</span>
+                  </span>
+                </Link>
+
+                <button
+                  type="button"
+                  onClick={() => setQrModalOpen(true)}
+                  className={cn(
+                    'inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-bold transition-colors cursor-pointer',
+                    isDark
+                      ? 'bg-[#131C31] border-[#E8C166]/35 text-[#E8C166] hover:bg-[#E8C166]/15'
+                      : 'bg-white border-slate-200 text-[#0F1E3D] hover:bg-slate-50'
+                  )}
+                >
+                  <QrCode size={14} />
+                  <span>Offline QR Modal</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={handleDownloadIcs}
+                  className={cn(
+                    'rail-track-btn inline-flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-bold cursor-pointer',
+                    isDark ? 'gold-gradient-btn' : 'navy-btn'
+                  )}
+                >
+                  {passingBtn?.id === 'ics' && (
+                    <span key={passingBtn.key} className="rail-train-runner" aria-hidden="true">
+                      <TrainFront size={12} className={isDark ? 'text-[#0B1120]' : 'text-[#F3D58D]'} />
+                    </span>
+                  )}
+                  <span className="relative z-10 inline-flex items-center gap-1.5">
+                    <CalendarPlus size={14} />
+                    <span>Download .ics Calendar Pass</span>
+                  </span>
+                </button>
               </div>
             </div>
-          </div>
+          </section>
+        </div>
+      </div>
 
-          {/* Offline QR + .ics Calendar Boarding Pass Strip */}
-          <div
-            className={cn(
-              'px-5 py-2.5 border-t flex flex-wrap items-center justify-between gap-3 text-xs',
-              isDark
-                ? 'bg-[#0B1120]/55 border-[#E8C166]/15'
-                : 'bg-[#FAF9F6] border-slate-100'
-            )}
-          >
-            <div className="flex items-center gap-2">
-              <span
-                className={cn(
-                  'inline-flex h-2 w-2 rounded-full',
-                  isDark ? 'bg-[#E8C166]' : 'bg-emerald-500'
-                )}
-              />
-              <span className={isDark ? 'text-slate-300' : 'text-slate-600'}>
-                Offline Boarding Pass ready for low-signal corridors &amp; TTE verification
-              </span>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-2">
-              <Link
-                href={`/pass/${details.rawPnr}`}
-                className={cn(
-                  'inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-bold transition-colors',
-                  isDark
-                    ? 'bg-[#131C31] border-[#E8C166]/35 text-[#E8C166] hover:bg-[#E8C166]/15'
-                    : 'bg-white border-slate-200 text-[#0F1E3D] hover:bg-slate-50'
-                )}
-              >
-                <QrCode size={14} />
-                <span>Digital Boarding Pass</span>
-              </Link>
-
-              <button
-                type="button"
-                onClick={() => setQrModalOpen(true)}
-                className={cn(
-                  'inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-bold transition-colors cursor-pointer',
-                  isDark
-                    ? 'bg-[#131C31] border-[#E8C166]/35 text-[#E8C166] hover:bg-[#E8C166]/15'
-                    : 'bg-white border-slate-200 text-[#0F1E3D] hover:bg-slate-50'
-                )}
-              >
-                <QrCode size={14} />
-                <span>Offline QR Modal</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={handleDownloadIcs}
-                className={cn(
-                  'inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold transition-all cursor-pointer active:scale-[0.98]',
-                  isDark ? 'gold-gradient-btn' : 'navy-btn'
-                )}
-              >
-                <CalendarPlus size={14} />
-                <span>Download .ics Calendar Pass</span>
-              </button>
-            </div>
-          </div>
-        </section>
-
+      {/* =====================================================================
+          MAIN WORKSPACE
+         ===================================================================== */}
+      <div className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8 pt-2 pb-8 space-y-5">
         {/* ===================================================================
             2-COLUMN DASHBOARD (Live Route Timeline | Coach + E-Catering)
            =================================================================== */}
@@ -637,23 +596,32 @@ export default function PnrCommandPage() {
           <section
             id="live-timeline-section"
             aria-label="Live Route Timeline"
+            style={{ animationDelay: '80ms' }}
             className={cn(
-              'premium-card p-5 transition-all',
+              'premium-card animate-fade-up p-5 transition-all',
               isDark
                 ? 'bg-[#131C31]/85 border-[#E8C166]/20'
                 : 'bg-white border-[#E5E7EB]'
             )}
           >
             <div>
+              <p
+                className={cn(
+                  'eyebrow',
+                  isDark ? 'text-[#E8C166]' : 'text-[#D97706]'
+                )}
+              >
+                TELEMETRY • GPS CORRIDOR
+              </p>
               <h2
                 className={cn(
-                  'text-[13px] font-extrabold tracking-wider uppercase',
+                  'font-display text-lg font-bold tracking-tight mt-0.5',
                   isDark ? 'text-[#F8FAFC]' : 'text-[#0F1E3D]'
                 )}
               >
-                LIVE ROUTE TIMELINE
+                Live Route Timeline
               </h2>
-              <p className={cn('text-xs mt-0.5', isDark ? 'text-slate-300' : 'text-slate-600')}>
+              <p className={cn('text-xs mt-0.5 tabular-nums', isDark ? 'text-slate-300' : 'text-slate-600')}>
                 {details.trainNumber} Mumbai Rajdhani • Running {details.runningStatus}
               </p>
             </div>
@@ -664,17 +632,17 @@ export default function PnrCommandPage() {
                 'mt-3.5 rounded-xl border p-3 flex items-start gap-2.5',
                 isDark
                   ? 'bg-[#0B1120]/70 border-[#E8C166]/25'
-                  : 'bg-[#F8FAFC] border-slate-200/90'
+                  : 'bg-[#FAF9F6] border-slate-200/90'
               )}
             >
               <Activity
                 size={16}
-                className={cn('mt-0.5 shrink-0', isDark ? 'text-emerald-400' : 'text-emerald-600')}
+                className={cn('mt-0.5 shrink-0', isDark ? 'text-emerald-400' : 'text-[#10B981]')}
               />
               <div className="min-w-0">
                 <p className={cn('text-xs font-bold leading-snug', isDark ? 'text-[#F8FAFC]' : 'text-[#0F1E3D]')}>
                   Crossed Vadodara Jn •{' '}
-                  <span className={isDark ? 'text-emerald-300' : 'text-emerald-600'}>
+                  <span className={isDark ? 'text-emerald-300' : 'text-[#059669]'}>
                     On Time
                   </span>{' '}
                   • Next Halt Surat in 42 mins
@@ -700,34 +668,47 @@ export default function PnrCommandPage() {
 
                 return (
                   <div key={stop.id} className="relative pl-8 pb-4 last:pb-0">
-                    {/* Vertical Track Line */}
+                    {/* Vertical Track Line (Animated Dashed Flow on Active Segment) */}
                     {!isLast && (
                       <span
                         aria-hidden="true"
                         className={cn(
                           'absolute left-[11px] top-4 bottom-0 w-[2px]',
-                          isPassed || isCurrent
+                          isCurrent
                             ? isDark
-                              ? 'bg-emerald-500/45'
-                              : 'bg-emerald-300'
-                            : isDark
-                              ? 'bg-slate-700'
-                              : 'bg-slate-200'
+                              ? 'rail-track-flow text-emerald-400'
+                              : 'rail-track-flow text-[#10B981]'
+                            : isPassed
+                              ? isDark
+                                ? 'bg-emerald-500/45'
+                                : 'bg-emerald-300'
+                              : isDark
+                                ? 'bg-slate-700'
+                                : 'bg-slate-200'
                         )}
                       />
                     )}
 
                     {/* Node Marker */}
                     {isCurrent ? (
-                      <span
-                        className={cn(
-                          'absolute left-0 top-0.5 flex h-6 w-6 items-center justify-center rounded-full border-2 shadow-sm',
-                          isDark
-                            ? 'bg-emerald-500/20 border-emerald-400 text-emerald-300'
-                            : 'bg-emerald-50 border-emerald-500 text-emerald-600'
-                        )}
-                      >
-                        <TrainFront size={12} />
+                      <span className="absolute left-0 top-0.5 flex h-6 w-6 items-center justify-center">
+                        <span
+                          aria-hidden="true"
+                          className={cn(
+                            'absolute inset-0 rounded-full animate-radar-ripple',
+                            isDark ? 'bg-emerald-400/45' : 'bg-[#10B981]/40'
+                          )}
+                        />
+                        <span
+                          className={cn(
+                            'relative flex h-6 w-6 items-center justify-center rounded-full border-2 shadow-sm',
+                            isDark
+                              ? 'bg-[#0B1120] border-emerald-400 text-emerald-300'
+                              : 'bg-emerald-50 border-[#10B981] text-emerald-700'
+                          )}
+                        >
+                          <TrainFront size={12} />
+                        </span>
                       </span>
                     ) : isNextHalt ? (
                       <span
@@ -738,7 +719,7 @@ export default function PnrCommandPage() {
                             : 'bg-white border-emerald-600'
                         )}
                       >
-                        <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+                        <span className="h-1.5 w-1.5 rounded-full bg-[#10B981]" />
                       </span>
                     ) : (
                       <span
@@ -801,7 +782,7 @@ export default function PnrCommandPage() {
                         <div className="text-right shrink-0">
                           <span
                             className={cn(
-                              'inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10.5px] font-bold font-mono-num',
+                              'inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10.5px] font-bold font-mono-num tabular-nums',
                               isDark
                                 ? 'bg-emerald-500/20 text-emerald-300'
                                 : 'bg-emerald-100 text-emerald-800'
@@ -853,18 +834,25 @@ export default function PnrCommandPage() {
                           <span
                             aria-label="Live GPS Signal"
                             className={cn(
-                              'inline-flex h-7 w-7 items-center justify-center rounded-full shrink-0',
+                              'relative inline-flex h-7 w-7 items-center justify-center rounded-full shrink-0',
                               isDark
                                 ? 'bg-emerald-500/20 text-emerald-300'
-                                : 'bg-emerald-50 text-emerald-600'
+                                : 'bg-emerald-50 text-[#10B981]'
                             )}
                           >
-                            <Radio size={14} className="animate-pulse-dot" />
+                            <span
+                              aria-hidden="true"
+                              className={cn(
+                                'absolute inset-0 rounded-full animate-radar-ripple',
+                                isDark ? 'bg-emerald-400/35' : 'bg-[#10B981]/30'
+                              )}
+                            />
+                            <Radio size={14} className="relative animate-pulse-dot" />
                           </span>
                         ) : (
                           <span
                             className={cn(
-                              'text-[11px] font-medium shrink-0 text-right',
+                              'text-[11px] font-medium shrink-0 text-right tabular-nums',
                               isDark ? 'text-slate-400' : 'text-slate-500'
                             )}
                           >
@@ -896,5 +884,19 @@ export default function PnrCommandPage() {
         isDark={isDark}
       />
     </div>
+  );
+}
+
+export default function PnrCommandPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="min-h-screen flex items-center justify-center text-sm font-medium opacity-75">
+          Loading IRCTC Smart PNR Command Center...
+        </div>
+      }
+    >
+      <PnrCommandContent />
+    </Suspense>
   );
 }

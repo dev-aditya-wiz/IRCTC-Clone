@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { Suspense } from "react";
 import { Inter, Playfair_Display, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/context/ThemeContext";
@@ -83,8 +84,10 @@ export default function RootLayout({
             <SearchProvider>
               <AiAssistantProvider>
                 <main>{children}</main>
-                <AiAssistantSheet />
-                <MobileBottomNav />
+                <Suspense fallback={null}>
+                  <AiAssistantSheet />
+                  <MobileBottomNav />
+                </Suspense>
               </AiAssistantProvider>
             </SearchProvider>
           </AuthProvider>

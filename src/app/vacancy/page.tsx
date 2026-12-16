@@ -271,14 +271,14 @@ export default function VacancyPage() {
           </form>
 
           {/* Right: Nav Links + Theme Toggle + User Icons */}
-          <div className="flex items-center gap-2 sm:gap-5">
-            <nav aria-label="Vacancy navigation" className="hidden lg:flex items-center gap-5">
+          <div className="flex items-center gap-2 sm:gap-5 shrink-0">
+            <nav aria-label="Vacancy navigation" className="hidden lg:flex items-center gap-4 xl:gap-5">
               {TOP_NAV_LINKS.map((item) => (
                 <Link
                   key={item.label}
                   href={item.href}
                   className={cn(
-                    'text-[13px] transition-colors whitespace-nowrap',
+                    'text-[13px] transition-colors whitespace-nowrap shrink-0',
                     item.active
                       ? isDark
                         ? 'text-[#E8C166] font-bold'

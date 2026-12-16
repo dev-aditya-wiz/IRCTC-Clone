@@ -195,15 +195,15 @@ function StationHubContent() {
           {/* Left Brand Lockup */}
           <Link
             href="/"
-            className="flex items-center gap-2.5 shrink-0 group"
+            className="flex items-center gap-2.5 shrink-0 whitespace-nowrap group"
             aria-label="IRCTC Station Hub — Back to Home"
           >
             <IrctcLogo iconSize={34} showText={false} />
-            <div className="flex flex-col">
+            <div className="flex flex-col whitespace-nowrap">
               <div className="flex items-center gap-1.5">
                 <span
                   className={cn(
-                    'text-[13.5px] sm:text-[14.5px] font-extrabold tracking-tight leading-none',
+                    'text-[13.5px] sm:text-[14.5px] font-extrabold tracking-tight leading-none whitespace-nowrap',
                     isDark ? 'text-[#F8FAFC]' : 'text-[#0F1E3D]'
                   )}
                 >
@@ -220,7 +220,7 @@ function StationHubContent() {
               </div>
               <span
                 className={cn(
-                  'text-[10px] font-medium tracking-wide leading-tight mt-0.5',
+                  'text-[10px] font-medium tracking-wide leading-tight mt-0.5 whitespace-nowrap',
                   isDark ? 'text-[#E8C166]' : 'text-slate-500'
                 )}
               >
@@ -232,13 +232,13 @@ function StationHubContent() {
           {/* Center Navigation Links */}
           <nav
             aria-label="Station Hub navigation"
-            className="hidden lg:flex items-center gap-1 xl:gap-2"
+            className="hidden lg:flex items-center gap-2.5 xl:gap-4"
           >
             <button
               type="button"
               onClick={() => scrollToServices('LOUNGE')}
               className={cn(
-                'px-2.5 py-1.5 rounded-lg text-[13px] font-medium transition-colors cursor-pointer',
+                'inline-flex items-center px-2 py-1.5 rounded-lg text-[13px] font-medium transition-colors cursor-pointer whitespace-nowrap shrink-0',
                 highlightedCategory === 'LOUNGE'
                   ? isDark
                     ? 'text-[#E8C166] bg-white/5'
@@ -254,7 +254,7 @@ function StationHubContent() {
               type="button"
               onClick={() => scrollToServices('RETIRING_ROOM')}
               className={cn(
-                'px-2.5 py-1.5 rounded-lg text-[13px] font-medium transition-colors cursor-pointer',
+                'inline-flex items-center px-2 py-1.5 rounded-lg text-[13px] font-medium transition-colors cursor-pointer whitespace-nowrap shrink-0',
                 highlightedCategory === 'RETIRING_ROOM'
                   ? isDark
                     ? 'text-[#E8C166] bg-white/5'
@@ -270,7 +270,7 @@ function StationHubContent() {
               type="button"
               onClick={() => scrollToServices('CLOAKROOM')}
               className={cn(
-                'px-2.5 py-1.5 rounded-lg text-[13px] font-medium transition-colors cursor-pointer',
+                'hidden xl:inline-flex items-center px-2 py-1.5 rounded-lg text-[13px] font-medium transition-colors cursor-pointer whitespace-nowrap shrink-0',
                 highlightedCategory === 'CLOAKROOM'
                   ? isDark
                     ? 'text-[#E8C166] bg-white/5'
@@ -286,7 +286,7 @@ function StationHubContent() {
               type="button"
               onClick={() => scrollToServices(null)}
               className={cn(
-                'px-2.5 py-1.5 rounded-lg text-[13px] font-medium transition-colors cursor-pointer',
+                'hidden 2xl:inline-flex items-center px-2 py-1.5 rounded-lg text-[13px] font-medium transition-colors cursor-pointer whitespace-nowrap shrink-0',
                 isDark
                   ? 'text-slate-300 hover:text-white hover:bg-white/5'
                   : 'text-slate-600 hover:text-[#0F1E3D] hover:bg-slate-50'
@@ -298,7 +298,7 @@ function StationHubContent() {
               type="button"
               onClick={() => setMyBookingsOpen(true)}
               className={cn(
-                'inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[13px] font-medium transition-colors cursor-pointer',
+                'inline-flex items-center gap-1.5 px-2 py-1.5 rounded-lg text-[13px] font-medium transition-colors cursor-pointer whitespace-nowrap shrink-0',
                 isDark
                   ? 'text-slate-300 hover:text-white hover:bg-white/5'
                   : 'text-slate-600 hover:text-[#0F1E3D] hover:bg-slate-50'
@@ -308,7 +308,7 @@ function StationHubContent() {
               {bookings.length > 0 && (
                 <span
                   className={cn(
-                    'inline-flex h-4 min-w-4 items-center justify-center rounded-full px-1 text-[10px] font-bold tabular-nums',
+                    'inline-flex h-4 min-w-4 items-center justify-center rounded-full px-1 text-[10px] font-bold tabular-nums shrink-0',
                     isDark
                       ? 'bg-[#E8C166] text-[#0B1120]'
                       : 'bg-[#D96B27] text-white'
@@ -321,7 +321,7 @@ function StationHubContent() {
             <Link
               href="/pnr-command/4829104821"
               className={cn(
-                'px-2.5 py-1.5 rounded-lg text-[13px] font-medium transition-colors',
+                'hidden 2xl:inline-flex items-center px-2 py-1.5 rounded-lg text-[13px] font-medium transition-colors whitespace-nowrap shrink-0',
                 isDark
                   ? 'text-slate-300 hover:text-[#E8C166] hover:bg-white/5'
                   : 'text-slate-600 hover:text-[#0F1E3D] hover:bg-slate-50'
@@ -332,13 +332,13 @@ function StationHubContent() {
           </nav>
 
           {/* Right Controls */}
-          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+          <div className="flex items-center gap-2 shrink-0">
             <button
               type="button"
               onClick={() => setFinderOpen(true)}
               aria-label="Open Quick Find command palette"
               className={cn(
-                'p-2 rounded-full transition-colors cursor-pointer',
+                'p-2 rounded-full transition-colors cursor-pointer shrink-0',
                 isDark
                   ? 'text-slate-300 hover:bg-white/10 hover:text-[#E8C166]'
                   : 'text-slate-600 hover:bg-slate-100 hover:text-[#0F1E3D]'
@@ -349,45 +349,48 @@ function StationHubContent() {
 
             <span
               className={cn(
-                'hidden sm:inline-flex items-center gap-1 text-xs font-semibold px-1.5 py-1',
+                'hidden xl:inline-flex items-center gap-1 text-xs font-semibold px-1.5 py-1 whitespace-nowrap shrink-0',
                 isDark ? 'text-slate-300' : 'text-slate-600'
               )}
             >
-              <Globe size={14} />
-              EN
+              <Globe size={14} className="shrink-0" />
+              <span>EN</span>
             </span>
 
             <a
               href="tel:139"
               className={cn(
-                'hidden md:inline-flex items-center gap-1.5 rounded-lg px-2 py-1 text-xs transition-colors',
+                'hidden md:inline-flex items-center gap-1.5 rounded-lg px-2 py-1 text-xs transition-colors whitespace-nowrap shrink-0',
                 isDark
                   ? 'text-slate-300 hover:text-[#E8C166]'
                   : 'text-slate-600 hover:text-[#0F1E3D]'
               )}
             >
-              <PhoneCall size={14} className={isDark ? 'text-[#E8C166]' : 'text-[#0F1E3D]'} />
-              <span className="leading-tight">
-                <span className="block text-[9px] uppercase tracking-wider opacity-70">
-                  Helpdesk
-                </span>
-                <span className="font-bold font-mono tabular-nums text-[12px]">139</span>
+              <PhoneCall size={14} className={cn('shrink-0', isDark ? 'text-[#E8C166]' : 'text-[#0F1E3D]')} />
+              <span>Helpdesk</span>
+              <span
+                className={cn(
+                  'rounded px-1.5 py-0.5 font-bold font-mono tabular-nums text-[11px]',
+                  isDark ? 'bg-[#131C31] text-[#E8C166]' : 'bg-slate-100 text-[#0F1E3D]'
+                )}
+              >
+                139
               </span>
             </a>
 
             <ThemeToggle />
 
             {user ? (
-              <div className="hidden sm:flex items-center gap-1.5">
+              <div className="hidden sm:flex items-center gap-1.5 shrink-0">
                 <span
                   className={cn(
-                    'inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold',
+                    'inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold whitespace-nowrap shrink-0',
                     isDark
                       ? 'border-[#E8C166]/35 bg-[#131C31] text-[#E8C166]'
                       : 'border-slate-200 bg-[#FAF9F6] text-[#0F1E3D]'
                   )}
                 >
-                  <ShieldCheck size={13} className="text-emerald-500" />
+                  <ShieldCheck size={13} className="text-emerald-500 shrink-0" />
                   <span className="max-w-[90px] truncate">{user.fullName.split(' ')[0]}</span>
                 </span>
                 <button
@@ -395,7 +398,7 @@ function StationHubContent() {
                   onClick={() => void logout()}
                   aria-label="Sign out"
                   className={cn(
-                    'p-1.5 rounded-full border cursor-pointer transition-colors',
+                    'p-1.5 rounded-full border cursor-pointer transition-colors shrink-0',
                     isDark
                       ? 'border-white/15 text-slate-300 hover:bg-white/10'
                       : 'border-slate-200 text-slate-500 hover:bg-slate-100'
@@ -408,22 +411,23 @@ function StationHubContent() {
               <Link
                 href="/login"
                 className={cn(
-                  'hidden sm:inline-flex items-center justify-center rounded-lg px-4 py-2 text-xs font-bold shadow-sm transition-all active:scale-[0.98]',
+                  'hidden sm:inline-flex items-center justify-center rounded-lg px-3.5 py-2 text-xs font-bold shadow-sm transition-all active:scale-[0.98] whitespace-nowrap shrink-0',
                   isDark
                     ? 'gold-gradient-btn'
                     : 'bg-[#D96B27] text-white hover:bg-[#C25B1D]'
                 )}
               >
-                Sign In / Register
+                <span>Sign In</span>
+                <span className="hidden 2xl:inline">&nbsp;/ Register</span>
               </Link>
             )}
 
             <button
               type="button"
               onClick={() => setMobileMenuOpen((prev) => !prev)}
-              aria-label="Toggle mobile menu"
+              aria-label="Toggle navigation menu"
               className={cn(
-                'lg:hidden p-2 rounded-lg border cursor-pointer',
+                '2xl:hidden p-2 rounded-lg border cursor-pointer shrink-0',
                 isDark
                   ? 'border-white/15 text-slate-200'
                   : 'border-slate-200 text-[#0F1E3D]'
@@ -434,35 +438,42 @@ function StationHubContent() {
           </div>
         </div>
 
-        {/* Mobile Drawer */}
+        {/* Mobile / Overflow Drawer */}
         {mobileMenuOpen && (
           <div
             className={cn(
-              'lg:hidden border-t px-4 py-3 space-y-2',
+              '2xl:hidden border-t px-4 py-3 space-y-2',
               isDark ? 'bg-[#0B1120] border-[#E8C166]/20' : 'bg-white border-slate-200'
             )}
           >
-            <div className="grid grid-cols-2 gap-2 text-xs font-semibold">
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs font-semibold">
               <button
                 type="button"
                 onClick={() => scrollToServices('LOUNGE')}
-                className="text-left px-3 py-2 rounded-lg bg-[var(--bg-subtle)]"
+                className="text-left px-3 py-2 rounded-lg bg-[var(--bg-subtle)] whitespace-nowrap"
               >
                 Executive Lounges
               </button>
               <button
                 type="button"
                 onClick={() => scrollToServices('RETIRING_ROOM')}
-                className="text-left px-3 py-2 rounded-lg bg-[var(--bg-subtle)]"
+                className="text-left px-3 py-2 rounded-lg bg-[var(--bg-subtle)] whitespace-nowrap"
               >
                 Retiring Rooms
               </button>
               <button
                 type="button"
                 onClick={() => scrollToServices('CLOAKROOM')}
-                className="text-left px-3 py-2 rounded-lg bg-[var(--bg-subtle)]"
+                className="text-left px-3 py-2 rounded-lg bg-[var(--bg-subtle)] whitespace-nowrap"
               >
                 Cloakroom &amp; Assist
+              </button>
+              <button
+                type="button"
+                onClick={() => scrollToServices(null)}
+                className="text-left px-3 py-2 rounded-lg bg-[var(--bg-subtle)] whitespace-nowrap"
+              >
+                Station Amenities
               </button>
               <button
                 type="button"
@@ -470,24 +481,15 @@ function StationHubContent() {
                   setMyBookingsOpen(true);
                   setMobileMenuOpen(false);
                 }}
-                className="text-left px-3 py-2 rounded-lg bg-[var(--bg-subtle)]"
+                className="text-left px-3 py-2 rounded-lg bg-[var(--bg-subtle)] whitespace-nowrap"
               >
                 My Bookings ({bookings.length})
               </button>
               <Link
                 href="/pnr-command/4829104821"
-                className="text-left px-3 py-2 rounded-lg bg-[var(--bg-subtle)]"
+                className="text-left px-3 py-2 rounded-lg bg-[var(--bg-subtle)] whitespace-nowrap"
               >
                 PNR Status
-              </Link>
-              <Link
-                href="/login"
-                className={cn(
-                  'text-center px-3 py-2 rounded-lg font-bold',
-                  isDark ? 'gold-gradient-btn' : 'bg-[#D96B27] text-white'
-                )}
-              >
-                Sign In / Register
               </Link>
             </div>
           </div>
@@ -505,8 +507,8 @@ function StationHubContent() {
             : 'bg-gradient-to-r from-[#F7EFE6] via-[#F6ECE1] to-[#EFE0CE]'
         )}
       >
-        {/* Right-aligned Architectural Railway Concourse Illustration */}
-        <div className="absolute inset-y-0 right-0 w-full md:w-[66%] lg:w-[60%] opacity-40 md:opacity-100">
+        {/* Full-bleed Architectural Railway Concourse Scene */}
+        <div className="absolute inset-0 opacity-45 md:opacity-100">
           <StationConcourseIllustration isDark={isDark} stationCode={selectedStation.code} />
         </div>
 
@@ -516,8 +518,8 @@ function StationHubContent() {
           className={cn(
             'absolute inset-0 pointer-events-none',
             isDark
-              ? 'bg-gradient-to-r from-[#0B1120] via-[#0B1120]/88 to-transparent'
-              : 'bg-gradient-to-r from-[#F6ECE1] via-[#F6ECE1]/90 to-transparent md:w-[62%]'
+              ? 'bg-gradient-to-r from-[#0B1120] via-[#0B1120]/82 via-35% to-transparent'
+              : 'bg-gradient-to-r from-[#F6ECE1] via-[#F6ECE1]/85 via-35% to-transparent'
           )}
         />
 
@@ -549,7 +551,7 @@ function StationHubContent() {
       {/* ================================================================
           FLOATING SEARCH BAR
          ================================================================ */}
-      <div className="relative z-20 mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8 -mt-12 sm:-mt-14">
+      <div className="relative z-20 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 -mt-12 sm:-mt-14">
         <form
           onSubmit={handleSearchSubmit}
           className={cn(
@@ -559,17 +561,17 @@ function StationHubContent() {
               : 'bg-white border-[#E5E7EB] shadow-[0_14px_40px_rgba(15,30,61,0.08)]'
           )}
         >
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-4 items-center">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 xl:flex xl:items-center gap-4 xl:gap-5">
             {/* Station Selector */}
             <div
               className={cn(
-                'lg:col-span-3 lg:pr-4 lg:border-r',
-                isDark ? 'lg:border-white/10' : 'lg:border-slate-200'
+                'lg:col-span-4 xl:flex-1 xl:min-w-[180px] xl:pr-4 xl:border-r',
+                isDark ? 'xl:border-white/10' : 'xl:border-slate-200'
               )}
             >
               <label
                 htmlFor="station-hub-select"
-                className="block text-[10px] font-bold uppercase tracking-[0.14em] text-[var(--text-muted)] mb-1"
+                className="block text-[10px] font-bold uppercase tracking-[0.14em] text-[var(--text-muted)] mb-1 whitespace-nowrap"
               >
                 Station
               </label>
@@ -586,7 +588,7 @@ function StationHubContent() {
                   value={stationCode}
                   onChange={(e) => setStationCode(e.target.value as StationCode)}
                   className={cn(
-                    'w-full appearance-none bg-transparent pr-6 text-sm font-semibold focus:outline-none cursor-pointer',
+                    'w-full appearance-none bg-transparent pr-6 text-sm font-semibold focus:outline-none cursor-pointer truncate',
                     isDark ? 'text-white' : 'text-[#0F1E3D]'
                   )}
                 >
@@ -610,13 +612,13 @@ function StationHubContent() {
             {/* Check-in Time Picker */}
             <div
               className={cn(
-                'lg:col-span-2 lg:pr-4 lg:border-r',
-                isDark ? 'lg:border-white/10' : 'lg:border-slate-200'
+                'lg:col-span-4 shrink-0 min-w-[185px] xl:pr-4 xl:border-r',
+                isDark ? 'xl:border-white/10' : 'xl:border-slate-200'
               )}
             >
               <label
                 htmlFor="station-hub-checkin"
-                className="block text-[10px] font-bold uppercase tracking-[0.14em] text-[var(--text-muted)] mb-1"
+                className="block text-[10px] font-bold uppercase tracking-[0.14em] text-[var(--text-muted)] mb-1 whitespace-nowrap"
               >
                 Check-in Time
               </label>
@@ -633,7 +635,7 @@ function StationHubContent() {
                   value={checkInTime}
                   onChange={(e) => setCheckInTime(e.target.value)}
                   className={cn(
-                    'w-full appearance-none bg-transparent pr-5 text-sm font-semibold focus:outline-none cursor-pointer',
+                    'min-w-[165px] w-full appearance-none bg-transparent pr-6 text-sm font-semibold focus:outline-none cursor-pointer whitespace-nowrap',
                     isDark ? 'text-white' : 'text-[#0F1E3D]'
                   )}
                 >
@@ -657,14 +659,18 @@ function StationHubContent() {
             {/* Interactive Duration Chips via .map() */}
             <div
               className={cn(
-                'lg:col-span-3 lg:pr-4 lg:border-r',
-                isDark ? 'lg:border-white/10' : 'lg:border-slate-200'
+                'lg:col-span-7 shrink-0 xl:pr-4 xl:border-r',
+                isDark ? 'xl:border-white/10' : 'xl:border-slate-200'
               )}
             >
-              <span className="block text-[10px] font-bold uppercase tracking-[0.14em] text-[var(--text-muted)] mb-1.5">
+              <span className="block text-[10px] font-bold uppercase tracking-[0.14em] text-[var(--text-muted)] mb-1.5 whitespace-nowrap">
                 Duration
               </span>
-              <div className="flex flex-wrap items-center gap-1.5" role="radiogroup" aria-label="Stay duration">
+              <div
+                className="flex flex-nowrap items-center gap-1.5 overflow-x-auto no-scrollbar"
+                role="radiogroup"
+                aria-label="Stay duration"
+              >
                 {DURATION_OPTIONS.map((opt) => {
                   const selected = durationHours === opt.hours;
                   return (
@@ -675,7 +681,7 @@ function StationHubContent() {
                       aria-checked={selected}
                       onClick={() => setDurationHours(opt.hours)}
                       className={cn(
-                        'rounded-full px-2.5 py-1 text-xs font-semibold transition-all cursor-pointer tabular-nums border',
+                        'rounded-full px-2.5 py-1 text-xs font-semibold transition-all cursor-pointer tabular-nums border whitespace-nowrap shrink-0',
                         selected
                           ? isDark
                             ? 'border-[#E8C166] bg-[#E8C166]/15 text-[#E8C166]'
@@ -693,10 +699,10 @@ function StationHubContent() {
             </div>
 
             {/* Guests Selector */}
-            <div className="lg:col-span-2">
+            <div className="lg:col-span-4 shrink-0 min-w-[115px]">
               <label
                 htmlFor="station-hub-guests"
-                className="block text-[10px] font-bold uppercase tracking-[0.14em] text-[var(--text-muted)] mb-1"
+                className="block text-[10px] font-bold uppercase tracking-[0.14em] text-[var(--text-muted)] mb-1 whitespace-nowrap"
               >
                 Guests
               </label>
@@ -713,7 +719,7 @@ function StationHubContent() {
                   value={guestsCount}
                   onChange={(e) => setGuestsCount(Number(e.target.value))}
                   className={cn(
-                    'w-full appearance-none bg-transparent pr-5 text-sm font-semibold focus:outline-none cursor-pointer',
+                    'w-full appearance-none bg-transparent pr-6 text-sm font-semibold focus:outline-none cursor-pointer whitespace-nowrap',
                     isDark ? 'text-white' : 'text-[#0F1E3D]'
                   )}
                 >
@@ -735,11 +741,11 @@ function StationHubContent() {
             </div>
 
             {/* Search CTA */}
-            <div className="lg:col-span-2">
+            <div className="md:col-span-2 lg:col-span-5 xl:col-span-auto shrink-0">
               <button
                 type="submit"
                 className={cn(
-                  'w-full inline-flex items-center justify-center gap-1.5 rounded-xl px-4 py-3 text-xs sm:text-[13px] font-bold transition-all cursor-pointer active:scale-[0.98]',
+                  'w-full xl:w-auto inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3.5 text-[13px] font-bold transition-all cursor-pointer active:scale-[0.98] whitespace-nowrap shrink-0',
                   isDark
                     ? 'bg-[#D96B27] text-white hover:bg-[#EA7B3C] shadow-[0_6px_20px_rgba(217,107,39,0.35)]'
                     : 'bg-[#D96B27] text-white hover:bg-[#C25B1D] shadow-sm'
@@ -759,7 +765,7 @@ function StationHubContent() {
       <section
         id="available-services"
         ref={servicesSectionRef}
-        className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8 pt-10 pb-14 flex-1"
+        className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 pt-10 pb-14 flex-1"
       >
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-7">
           <div>
@@ -938,7 +944,7 @@ function StationHubContent() {
             : 'border-[#E5E7EB] bg-[#FAF9F6] text-slate-500'
         )}
       >
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
           <p className="text-center sm:text-left font-medium">
             IRCTC Verified Partners • 24/7 Assistance • Full Refund Policy • Secure PNR Booking
           </p>

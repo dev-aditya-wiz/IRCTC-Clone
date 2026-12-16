@@ -144,8 +144,12 @@ export function MobileHomeView() {
 
   const formattedDate = (() => {
     try {
-      const d = new Date(`${dateStr}T00:00:00`);
-      return `Tomorrow, ${d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}`;
+      const d = new Date(`${dateStr}T00:00:00Z`);
+      return `Tomorrow, ${d.toLocaleDateString('en-IN', {
+        day: 'numeric',
+        month: 'short',
+        timeZone: 'UTC',
+      })}`;
     } catch {
       return 'Tomorrow, 10 Dec';
     }

@@ -596,7 +596,7 @@ function SearchPageContent() {
       {/* Sticky Route Summary Sub-Bar matching Train_Info.png */}
       <div
         className={cn(
-          'sticky top-16 z-30 border-b backdrop-blur-xl transition-colors',
+          'sticky top-16 dark:top-[109px] z-30 border-b backdrop-blur-xl transition-colors',
           isDark
             ? 'bg-[#0D1528]/95 border-[#E8C166]/20'
             : 'bg-white/95 border-[#E5E7EB]'
