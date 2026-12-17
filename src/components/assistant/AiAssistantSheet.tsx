@@ -631,10 +631,10 @@ export function AiAssistantSheet() {
                         isUser
                           ? isDark
                             ? 'bg-[#E8C166] text-[#0B1120] font-semibold rounded-br-sm'
-                            : 'bg-[#0F1E3D] text-white rounded-br-sm'
+                            : 'bg-[#0F1E3D] text-white font-semibold rounded-br-sm'
                           : isDark
                             ? 'bg-[#0B1120]/80 border border-[#E8C166]/20 text-slate-100 rounded-bl-sm'
-                            : 'bg-slate-100 text-[#0F1E3D] rounded-bl-sm'
+                            : 'bg-slate-100 border border-transparent text-[#0F1E3D] rounded-bl-sm'
                       )}
                     >
                       <p>{msg.content}</p>

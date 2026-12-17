@@ -1,6 +1,6 @@
 'use client';
 
-import React, { Suspense, useState } from 'react';
+import React, { Suspense, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import {
@@ -10,76 +10,144 @@ import {
   User,
   LogOut,
   ShieldCheck,
-  Bell,
   ChevronDown,
   ArrowLeft,
+  Check,
+  Globe,
 } from 'lucide-react';
 import { useTheme } from '@/context/ThemeContext';
 import { useAuth } from '@/context/AuthContext';
+import {
+  LANGUAGE_OPTIONS,
+  TRANSLATIONS,
+  useLanguage,
+  type LanguageCode,
+  type TranslationDictionary,
+} from '@/context/LanguageContext';
 import { IrctcLogo } from '@/components/IrctcLogo';
 import ThemeToggle from '@/components/ui/ThemeToggle';
 import { CommandFinder } from '@/components/ui/CommandFinder';
 
-const LIGHT_NAV_LINKS = [
-  { label: 'Trains', href: '/', minBp: 'lg' },
-  { label: 'PNR Status', href: '/pnr-command/4829104821', minBp: 'lg' },
-  { label: 'Live Track', href: '/vacancy', minBp: 'lg' },
-  { label: 'Connecting', href: '/connecting-routes', minBp: 'xl' },
-  { label: 'Meals', href: '/station-hub', minBp: '2xl' },
-  { label: 'Mobile PWA', href: '/mobile-demo', minBp: '2xl' },
-] as const;
+type NavLabelKey =
+  | 'trains'
+  | 'pnrStatus'
+  | 'liveTrack'
+  | 'myTrips'
+  | 'connecting'
+  | 'meals'
+  | 'mobilePwa';
 
-const DARK_NAV_LINKS = [
-  { label: 'Book Journey', href: '/', minBp: 'lg' },
-  { label: 'Luxury Trains', href: '/search', minBp: 'lg' },
-  { label: 'Live Tracking', href: '/pnr-command/4829104821', minBp: 'lg' },
-  { label: 'E-Catering', href: '/vacancy', minBp: 'xl' },
-  { label: 'Station Hub', href: '/station-hub', minBp: '2xl' },
-  { label: 'Connecting', href: '/connecting-routes', minBp: '2xl' },
-] as const;
+const NAV_LINKS: ReadonlyArray<{
+  labelKey: NavLabelKey;
+  href: string;
+  minBp: 'lg' | 'xl' | '2xl';
+}> = [
+  { labelKey: 'trains', href: '/', minBp: 'lg' },
+  { labelKey: 'pnrStatus', href: '/pnr-command/4829104821', minBp: 'lg' },
+  { labelKey: 'liveTrack', href: '/vacancy', minBp: 'lg' },
+  { labelKey: 'myTrips', href: '/trips', minBp: 'lg' },
+  { labelKey: 'connecting', href: '/connecting-routes', minBp: 'xl' },
+  { labelKey: 'meals', href: '/station-hub', minBp: '2xl' },
+  { labelKey: 'mobilePwa', href: '/mobile-demo', minBp: '2xl' },
+];
+
+const WIDEST_LABELS: Record<keyof TranslationDictionary, string> = Object.keys(
+  TRANSLATIONS.en
+).reduce(
+  (acc, key) => {
+    const k = key as keyof TranslationDictionary;
+    const candidates = [TRANSLATIONS.en[k], TRANSLATIONS.hi[k], TRANSLATIONS.gu[k]];
+    acc[k] = candidates.reduce((a, b) => (b.length > a.length ? b : a), '');
+    return acc;
+  },
+  {} as Record<keyof TranslationDictionary, string>
+);
+
+function StableTranslatedText({
+  labelKey,
+  value,
+}: {
+  labelKey: keyof TranslationDictionary;
+  value: string;
+}) {
+  return (
+    <span className="inline-grid items-center justify-items-start">
+      <span className="col-start-1 row-start-1 whitespace-nowrap">{value}</span>
+      <span
+        aria-hidden="true"
+        className="col-start-1 row-start-1 invisible h-0 overflow-hidden whitespace-nowrap font-semibold pointer-events-none select-none"
+      >
+        {WIDEST_LABELS[labelKey]}
+      </span>
+    </span>
+  );
+}
 
 function PremiumNavbarInner() {
   const { theme } = useTheme();
   const { user, logout, isRefreshing } = useAuth();
+  const { language, setLanguage, t } = useLanguage();
   const isDark = theme === 'dark';
   const pathname = usePathname();
 
   const [mobileOpen, setMobileOpen] = useState(false);
   const [finderOpen, setFinderOpen] = useState(false);
+  const [langMenuOpen, setLangMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const langDropdownRef = useRef<HTMLDivElement>(null);
 
-  const navLinks = isDark ? DARK_NAV_LINKS : LIGHT_NAV_LINKS;
+  useEffect(() => {
+    const onScroll = () => {
+      setScrolled(window.scrollY > 12);
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  useEffect(() => {
+    if (!langMenuOpen) return;
+    const onPointerDown = (e: MouseEvent) => {
+      if (langDropdownRef.current && !langDropdownRef.current.contains(e.target as Node)) {
+        setLangMenuOpen(false);
+      }
+    };
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setLangMenuOpen(false);
+    };
+    window.addEventListener('mousedown', onPointerDown);
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      window.removeEventListener('mousedown', onPointerDown);
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [langMenuOpen]);
+
   const showBack = pathname !== '/';
+  const currentLangOption =
+    LANGUAGE_OPTIONS.find((opt) => opt.code === language) ?? LANGUAGE_OPTIONS[0];
+
+  const handleLanguageSelect = (code: LanguageCode) => {
+    setLanguage(code);
+    setLangMenuOpen(false);
+  };
 
   return (
     <>
       <header
-        className={`sticky top-0 left-0 right-0 z-50 transition-colors duration-200 ${
+        className={`sticky top-0 left-0 right-0 z-50 transition-[background-color,border-color,box-shadow] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] ${
           isDark
-            ? 'bg-[#0B1120]/90 backdrop-blur-xl border-b border-[#E8C166]/20'
-            : 'bg-white/95 backdrop-blur-xl border-b border-[#E5E7EB]'
+            ? scrolled
+              ? 'bg-[#0B1120]/90 backdrop-blur-xl border-b border-[#E8C166]/25 shadow-[0_8px_28px_-6px_rgba(0,0,0,0.55)]'
+              : 'bg-[#0B1120]/90 backdrop-blur-md border-b border-[#E8C166]/15'
+            : scrolled
+              ? 'bg-white/92 backdrop-blur-xl border-b border-[#0F1E3D]/10 shadow-[0_6px_24px_-6px_rgba(15,30,61,0.08)]'
+              : 'bg-white/95 backdrop-blur-md border-b border-[#E5E7EB]'
         }`}
       >
-        {/* Dark Mode top brand bar matching Dark_Home_Page.png */}
-        {isDark && (
-          <div className="border-b border-[#E8C166]/15 bg-[#0B1120]">
-            <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 h-11 flex items-center justify-between gap-4">
-              <Link href="/" aria-label="IRCTC NextGen Home" className="shrink-0 whitespace-nowrap">
-                <IrctcLogo iconSize={28} layout="horizontal" variant="luxury" />
-              </Link>
-              <div className="flex items-center gap-3 text-xs text-slate-300 shrink-0">
-                <span className="hidden sm:inline-flex items-center gap-1.5 text-emerald-400 whitespace-nowrap shrink-0">
-                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse-dot" />
-                  Tatkal Engine Ready
-                </span>
-                <ThemeToggle />
-              </div>
-            </div>
-          </div>
-        )}
-
         <nav aria-label="Primary navigation" className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between gap-3 h-16">
-            {/* Left: Logo (Light) or Back + Primary Links (Dark) */}
+            {/* Left: Back + Compact Logo + Primary Links (identical geometry in Light & Dark) */}
             <div className="flex items-center gap-3 xl:gap-4 shrink-0">
               {showBack && (
                 <Link
@@ -95,15 +163,13 @@ function PremiumNavbarInner() {
                 </Link>
               )}
 
-              {!isDark && (
-                <Link href="/" aria-label="IRCTC Home" className="shrink-0 whitespace-nowrap">
-                  <IrctcLogo iconSize={34} layout="horizontal" variant="compact" />
-                </Link>
-              )}
+              <Link href="/" aria-label="IRCTC Home" className="shrink-0 whitespace-nowrap">
+                <IrctcLogo iconSize={34} layout="horizontal" variant="compact" />
+              </Link>
 
               {/* Desktop nav links */}
-              <div className={`hidden lg:flex items-center gap-2 xl:gap-3.5 ${!isDark ? 'ml-1 xl:ml-3' : ''}`}>
-                {navLinks.map((link) => {
+              <div className="hidden lg:flex items-center gap-1.5 xl:gap-3 ml-1 xl:ml-2">
+                {NAV_LINKS.map((link) => {
                   const isActive =
                     link.href === '/'
                       ? pathname === '/'
@@ -117,49 +183,48 @@ function PremiumNavbarInner() {
 
                   return (
                     <Link
-                      key={link.label}
+                      key={link.href}
                       href={link.href}
-                      className={`relative px-2 py-2 text-[13px] font-medium rounded-lg transition-colors whitespace-nowrap shrink-0 items-center ${bpClass} ${
+                      aria-current={isActive ? 'page' : undefined}
+                      data-active={isActive ? 'true' : undefined}
+                      className={`rail-nav-link px-2 py-2 text-[13px] font-medium transition-colors duration-200 whitespace-nowrap shrink-0 items-center ${bpClass} ${
                         isActive
                           ? isDark
                             ? 'text-[#E8C166] font-semibold'
                             : 'text-[#0F1E3D] font-semibold'
                           : isDark
-                            ? 'text-slate-300 hover:text-white hover:bg-white/5'
-                            : 'text-slate-600 hover:text-[#0F1E3D] hover:bg-slate-50'
+                            ? 'text-slate-300 hover:text-white'
+                            : 'text-slate-600 hover:text-[#0F1E3D]'
                       }`}
                     >
-                      <span>{link.label}</span>
-                      {isActive && (
-                        <span
-                          className={`absolute bottom-0 left-2 right-2 h-[2px] rounded-full ${
-                            isDark ? 'bg-[#E8C166]' : 'bg-[#D97706]'
-                          }`}
-                        />
-                      )}
+                      <StableTranslatedText labelKey={link.labelKey} value={t[link.labelKey]} />
                     </Link>
                   );
                 })}
               </div>
             </div>
 
-            {/* Right controls */}
-            <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
+            {/* Right controls (identical layout in Light & Dark) */}
+            <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
               <button
                 type="button"
                 onClick={() => setFinderOpen(true)}
                 aria-label="Open natural-language command finder"
-                className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium border transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+                className={`group inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium border transition-all duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] hover:-translate-y-0.5 active:scale-[0.97] cursor-pointer whitespace-nowrap shrink-0 ${
                   isDark
-                    ? 'border-[#E8C166]/25 bg-white/5 text-slate-200 hover:border-[#E8C166]/60'
-                    : 'border-slate-200 bg-slate-50/80 text-slate-600 hover:border-slate-300 hover:text-[#0F1E3D]'
+                    ? 'border-[#E8C166]/25 bg-white/5 text-slate-200 hover:border-[#E8C166]/60 hover:bg-white/[0.08]'
+                    : 'border-slate-200 bg-slate-50/80 text-slate-600 hover:border-slate-300 hover:text-[#0F1E3D] hover:bg-white hover:shadow-xs'
                 }`}
               >
                 <Search size={14} className="shrink-0" />
-                <span className="hidden xl:inline whitespace-nowrap">Quick Find</span>
+                <span className="hidden xl:inline-grid items-center justify-items-start">
+                  <StableTranslatedText labelKey="quickFind" value={t.quickFind} />
+                </span>
                 <kbd
-                  className={`hidden sm:inline-block px-1.5 py-0.5 rounded text-[10px] font-mono whitespace-nowrap shrink-0 ${
-                    isDark ? 'bg-white/10 text-[#E8C166]' : 'bg-white text-slate-500 border border-slate-200'
+                  className={`hidden sm:inline-block px-1.5 py-0.5 rounded border text-[10px] font-mono whitespace-nowrap shrink-0 transition-all duration-150 group-active:translate-y-[1px] group-active:shadow-none ${
+                    isDark
+                      ? 'bg-white/10 text-[#E8C166] border-transparent shadow-[0_1px_0_rgba(0,0,0,0.55)]'
+                      : 'bg-white text-slate-600 border-slate-200 shadow-[0_1px_0_rgba(15,30,61,0.12)]'
                   }`}
                 >
                   ⌘K
@@ -172,18 +237,79 @@ function PremiumNavbarInner() {
                   isDark ? 'text-slate-300 hover:text-[#E8C166]' : 'text-slate-600 hover:text-[#0F1E3D]'
                 }`}
               >
-                Support
+                <StableTranslatedText labelKey="support" value={t.support} />
               </a>
 
-              <span
-                className={`hidden sm:inline-flex items-center gap-1 text-xs font-semibold whitespace-nowrap shrink-0 ${
-                  isDark ? 'text-slate-300' : 'text-slate-700'
-                }`}
-              >
-                EN <ChevronDown size={12} className="shrink-0" />
-              </span>
+              {/* Working Language Switcher (EN / हिन्दी / ગુજરાતી) — Fixed Width for Zero Layout Shift */}
+              <div ref={langDropdownRef} className="relative hidden sm:block shrink-0">
+                <button
+                  type="button"
+                  onClick={() => setLangMenuOpen((prev) => !prev)}
+                  aria-haspopup="listbox"
+                  aria-expanded={langMenuOpen}
+                  aria-label="Switch interface language"
+                  className={`w-[86px] inline-flex items-center justify-between gap-1 px-2.5 py-1.5 rounded-full border text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+                    isDark
+                      ? 'border-[#E8C166]/25 bg-white/5 text-slate-200 hover:border-[#E8C166]/55'
+                      : 'border-slate-200 bg-white text-[#0F1E3D] hover:border-slate-300'
+                  }`}
+                >
+                  <span className="truncate">{currentLangOption.shortLabel}</span>
+                  <ChevronDown
+                    size={12}
+                    className={`shrink-0 transition-transform duration-150 ${
+                      langMenuOpen ? 'rotate-180' : ''
+                    }`}
+                  />
+                </button>
 
-              {!isDark && <ThemeToggle />}
+                {langMenuOpen && (
+                  <div
+                    role="listbox"
+                    aria-label="Language options"
+                    className={`absolute right-0 mt-2 w-44 rounded-xl border p-1.5 shadow-xl z-50 ${
+                      isDark
+                        ? 'bg-[#131C31] border-[#E8C166]/30 text-[#F8FAFC]'
+                        : 'bg-white border-slate-200 text-[#0F1E3D]'
+                    }`}
+                  >
+                    {LANGUAGE_OPTIONS.map((opt) => {
+                      const active = opt.code === language;
+                      return (
+                        <button
+                          key={opt.code}
+                          type="button"
+                          role="option"
+                          aria-selected={active}
+                          onClick={() => handleLanguageSelect(opt.code)}
+                          className={`w-full flex items-center justify-between gap-2 px-3 py-2 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
+                            active
+                              ? isDark
+                                ? 'bg-[#E8C166]/15 text-[#E8C166]'
+                                : 'bg-[#FAF9F6] text-[#0F1E3D] ring-1 ring-[#D97706]/30'
+                              : isDark
+                                ? 'text-slate-300 hover:bg-white/5'
+                                : 'text-slate-600 hover:bg-slate-50'
+                          }`}
+                        >
+                          <span className="flex items-center gap-2">
+                            <Globe size={12} className="opacity-70 shrink-0" />
+                            <span>{opt.nativeLabel}</span>
+                          </span>
+                          {active && (
+                            <Check
+                              size={13}
+                              className={isDark ? 'text-[#E8C166]' : 'text-[#D97706]'}
+                            />
+                          )}
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+
+              <ThemeToggle />
 
               {user ? (
                 <div className="flex items-center gap-2 shrink-0">
@@ -218,22 +344,12 @@ function PremiumNavbarInner() {
               ) : (
                 <Link
                   href="/login"
-                  className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-[13px] font-bold whitespace-nowrap shrink-0 ${
+                  className={`rail-track-btn inline-flex items-center gap-2 px-4 py-2 rounded-full text-[13px] font-bold whitespace-nowrap shrink-0 ${
                     isDark ? 'gold-gradient-btn' : 'navy-btn'
                   }`}
                 >
                   <User size={14} className="shrink-0" />
-                  <span>Login</span>
-                </Link>
-              )}
-
-              {isDark && (
-                <Link
-                  href="/pnr-command/4829104821"
-                  aria-label="Live alerts"
-                  className="hidden sm:inline-flex p-2 rounded-full text-[#E8C166] hover:bg-white/5 transition-colors shrink-0"
-                >
-                  <Bell size={16} />
+                  <StableTranslatedText labelKey="login" value={t.login} />
                 </Link>
               )}
 
@@ -252,38 +368,54 @@ function PremiumNavbarInner() {
 
           {mobileOpen && (
             <div
-              className={`2xl:hidden py-3 border-t flex flex-wrap gap-1.5 ${
+              className={`2xl:hidden py-3 border-t space-y-3 ${
                 isDark ? 'border-[#E8C166]/15' : 'border-slate-100'
               }`}
             >
-              {navLinks.map((link) => (
-                <Link
-                  key={link.label}
-                  href={link.href}
-                  onClick={() => setMobileOpen(false)}
-                  className={`inline-flex items-center px-3 py-2 rounded-xl text-[13px] font-medium whitespace-nowrap shrink-0 ${
-                    isDark ? 'text-slate-200 hover:bg-white/5' : 'text-slate-700 hover:bg-slate-50'
-                  }`}
-                >
-                  {link.label}
-                </Link>
-              ))}
-              {isDark && (
-                <div className="pt-1 px-2">
-                  <ThemeToggle />
-                </div>
-              )}
+              <div className="flex flex-wrap gap-1.5">
+                {NAV_LINKS.map((link) => (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    onClick={() => setMobileOpen(false)}
+                    className={`inline-flex items-center px-3 py-2 rounded-xl text-[13px] font-medium whitespace-nowrap shrink-0 ${
+                      isDark ? 'text-slate-200 hover:bg-white/5' : 'text-slate-700 hover:bg-slate-50'
+                    }`}
+                  >
+                    {t[link.labelKey]}
+                  </Link>
+                ))}
+              </div>
+              <div
+                className={`sm:hidden flex items-center gap-2 pt-2 border-t ${
+                  isDark ? 'border-[#E8C166]/10' : 'border-slate-100'
+                }`}
+              >
+                <span className="text-[11px] font-semibold text-[var(--text-muted)] mr-1">
+                  Language:
+                </span>
+                {LANGUAGE_OPTIONS.map((opt) => (
+                  <button
+                    key={opt.code}
+                    type="button"
+                    onClick={() => handleLanguageSelect(opt.code)}
+                    className={`px-2.5 py-1 rounded-full text-xs font-semibold border cursor-pointer ${
+                      language === opt.code
+                        ? isDark
+                          ? 'border-[#E8C166] bg-[#E8C166]/15 text-[#E8C166]'
+                          : 'border-[#0F1E3D] bg-[#0F1E3D] text-white'
+                        : isDark
+                          ? 'border-white/15 text-slate-300'
+                          : 'border-slate-200 text-slate-600'
+                    }`}
+                  >
+                    {opt.shortLabel}
+                  </button>
+                ))}
+              </div>
             </div>
           )}
         </nav>
-
-        {/* Subtle brushed-gold accent line in Dark Mode */}
-        {isDark && (
-          <div
-            aria-hidden="true"
-            className="h-[1px] w-full bg-gradient-to-r from-transparent via-[#E8C166]/60 to-transparent"
-          />
-        )}
       </header>
 
       <CommandFinder open={finderOpen} onOpenChange={setFinderOpen} />

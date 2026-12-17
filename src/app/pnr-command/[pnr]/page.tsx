@@ -10,6 +10,7 @@ import {
   Check,
   Clock,
   LayoutGrid,
+  LifeBuoy,
   Map as MapIcon,
   Navigation,
   QrCode,
@@ -24,6 +25,7 @@ import { PremiumNavbar } from '@/components/ui/PremiumNavbar';
 import { BoardingPassModal } from '@/components/pnr/BoardingPassModal';
 import { CoachPositionWayfinding } from '@/components/pnr/CoachPositionWayfinding';
 import { ECateringSection } from '@/components/pnr/ECateringSection';
+import { RailMadadDrawer } from '@/components/pnr/RailMadadDrawer';
 import { useTheme } from '@/context/ThemeContext';
 import {
   LIVE_TIMELINE_STOPS,
@@ -48,6 +50,7 @@ function PnrCommandContent() {
 
   const [activeTab, setActiveTab] = useState<CommandTab>('tracking');
   const [qrModalOpen, setQrModalOpen] = useState<boolean>(false);
+  const [railMadadOpen, setRailMadadOpen] = useState<boolean>(false);
   const [heroImgError, setHeroImgError] = useState<boolean>(false);
   const [passingBtn, setPassingBtn] = useState<{ id: 'pass' | 'ics'; key: number } | null>(null);
   const passTimerRef = useRef<number | null>(null);
@@ -323,10 +326,10 @@ function PnrCommandContent() {
                   </h1>
                   <span
                     className={cn(
-                      'inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-bold tracking-wide',
+                      'inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[11px] font-bold tracking-wide',
                       isDark
-                        ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/35'
-                        : 'bg-[#10B981] text-white'
+                        ? 'bg-emerald-500/20 text-emerald-300 border-emerald-400/35'
+                        : 'bg-[#10B981] text-white border-transparent'
                     )}
                   >
                     <Check size={11} strokeWidth={3} />
@@ -439,8 +442,8 @@ function PnrCommandContent() {
                 </p>
                 <p
                   className={cn(
-                    'text-[11px] mt-0.5 font-mono-num tabular-nums',
-                    isDark ? 'text-[#E8C166]' : 'text-[#D97706] font-semibold'
+                    'text-[11px] mt-0.5 font-mono-num tabular-nums font-semibold',
+                    isDark ? 'text-[#E8C166]' : 'text-[#D97706]'
                   )}
                 >
                   ETA {details.nextHaltEta}
@@ -525,6 +528,20 @@ function PnrCommandContent() {
               </div>
 
               <div className="flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => setRailMadadOpen(true)}
+                  className={cn(
+                    'inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-bold transition-colors cursor-pointer',
+                    isDark
+                      ? 'bg-[#E8C166]/12 border-[#E8C166]/45 text-[#E8C166] hover:bg-[#E8C166]/22'
+                      : 'bg-amber-50 border-[#D97706]/40 text-[#B45309] hover:bg-amber-100/70'
+                  )}
+                >
+                  <LifeBuoy size={14} />
+                  <span>1-Tap RailMadad (139)</span>
+                </button>
+
                 <Link
                   href={`/pass/${details.rawPnr}`}
                   onClick={() => triggerTrainPass('pass')}
@@ -881,6 +898,14 @@ function PnrCommandContent() {
         onClose={() => setQrModalOpen(false)}
         details={details}
         onDownloadIcs={handleDownloadIcs}
+        isDark={isDark}
+      />
+
+      {/* 1-Tap RailMadad Assistance Drawer */}
+      <RailMadadDrawer
+        open={railMadadOpen}
+        onClose={() => setRailMadadOpen(false)}
+        details={details}
         isDark={isDark}
       />
     </div>

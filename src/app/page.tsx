@@ -3,8 +3,9 @@
 import React, { useEffect, useRef } from 'react';
 import Link from 'next/link';
 import gsap from 'gsap';
-import { Sparkles } from 'lucide-react';
+import { Toaster } from 'sonner';
 import { useTheme } from '@/context/ThemeContext';
+import { useLanguage } from '@/context/LanguageContext';
 import { PremiumNavbar } from '@/components/ui/PremiumNavbar';
 import { IrctcLogo } from '@/components/IrctcLogo';
 import { HeroTrainScene } from '@/lib/three/HeroTrainScene';
@@ -14,6 +15,7 @@ import { MobileHomeView } from '@/components/mobile/MobileHomeView';
 
 export default function HomePage() {
   const { theme } = useTheme();
+  const { t } = useLanguage();
   const isDark = theme === 'dark';
   const heroRef = useRef<HTMLDivElement>(null);
 
@@ -37,6 +39,7 @@ export default function HomePage() {
 
   return (
     <>
+      <Toaster richColors position="top-right" theme={isDark ? 'dark' : 'light'} />
       <MobileHomeView />
 
       <div className="hidden md:flex min-h-screen flex-col bg-[var(--bg-canvas)] text-[var(--text-primary)]">
@@ -50,45 +53,31 @@ export default function HomePage() {
           <div className="max-w-xl pt-4 sm:pt-8 pb-10 sm:pb-14">
             <p
               data-hero-enter
-              className={`inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.16em] mb-4 ${
+              className={`inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.16em] mb-4 min-h-[18px] ${
                 isDark ? 'text-[#E8C166]' : 'text-[#D97706]'
               }`}
             >
-              {isDark && <Sparkles size={13} />}
-              {isDark
-                ? 'The Luxury of Indian Railways'
-                : "India's National Railways · Next-Gen Travel"}
+              {t.heroEyebrow}
             </p>
 
-            {isDark ? (
-              <h1
-                data-hero-enter
-                className="font-display text-4xl sm:text-5xl lg:text-[54px] font-bold tracking-[-0.02em] leading-[1.08] text-[#F8FAFC] mb-5"
-              >
-                Journey Across India
-                <br />
-                in Unrivaled Elegance
-              </h1>
-            ) : (
-              <h1
-                data-hero-enter
-                className="text-4xl sm:text-5xl lg:text-[54px] font-extrabold tracking-[-0.025em] leading-[1.08] text-[#0F1E3D] mb-5"
-              >
-                Journey Across India,
-                <br />
-                Reimagined.
-              </h1>
-            )}
+            <h1
+              data-hero-enter
+              className={`text-4xl sm:text-5xl lg:text-[54px] font-extrabold tracking-[-0.025em] leading-[1.08] mb-5 min-h-[86px] sm:min-h-[108px] lg:min-h-[118px] ${
+                isDark ? 'text-[#F8FAFC]' : 'text-[#0F1E3D]'
+              }`}
+            >
+              {t.heroTitleLine1}
+              <br />
+              {t.heroTitleLine2}
+            </h1>
 
             <p
               data-hero-enter
-              className={`text-sm sm:text-base leading-relaxed max-w-md ${
+              className={`text-sm sm:text-base leading-relaxed max-w-md min-h-[48px] ${
                 isDark ? 'text-slate-300' : 'text-slate-600'
               }`}
             >
-              {isDark
-                ? 'Experience the timeless beauty, heritage, and modern innovation of Indian transit, meticulously redesigned.'
-                : 'Seamless booking, real-time live tracking, and premium Vande Bharat travel at your fingertips.'}
+              {t.heroSubtitle}
             </p>
           </div>
 
@@ -117,6 +106,9 @@ export default function HomePage() {
             <span className="opacity-75">· IRCTC NextGen Platform</span>
           </div>
           <div className="flex flex-wrap items-center gap-5 font-medium">
+            <Link href="/trips" className="hover:underline">
+              {t.myTrips}
+            </Link>
             <Link href="/search" className="hover:underline">
               Train Matrix
             </Link>

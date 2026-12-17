@@ -190,14 +190,14 @@ export function CoachBerthMap({
                 aria-selected={active}
                 onClick={() => setViewMode(tab.id)}
                 className={cn(
-                  'inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-all cursor-pointer',
+                  'inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-semibold transition-all cursor-pointer',
                   active
                     ? isDark
-                      ? 'bg-[#E8C166] text-[#0B1120] shadow-xs'
-                      : 'bg-white text-[#0F1E3D] shadow-xs border border-slate-200/80'
+                      ? 'bg-[#E8C166] text-[#0B1120] border-transparent shadow-xs'
+                      : 'bg-white text-[#0F1E3D] shadow-xs border-slate-200/80'
                     : isDark
-                      ? 'text-slate-400 hover:text-slate-200'
-                      : 'text-slate-500 hover:text-slate-800'
+                      ? 'border-transparent text-slate-400 hover:text-slate-200'
+                      : 'border-transparent text-slate-500 hover:text-slate-800'
                 )}
               >
                 <Icon size={13} aria-hidden="true" />

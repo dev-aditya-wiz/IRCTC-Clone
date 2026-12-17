@@ -212,15 +212,59 @@ html.dark .navy-btn,
 
 /* Surface Cards */
 .premium-card {
+  position: relative;
+  overflow: hidden;
   background: var(--bg-card);
   border: 1px solid var(--border-card);
   border-radius: 1.125rem;
   box-shadow: var(--shadow-card);
-  transition: transform 200ms var(--ease-out), box-shadow 200ms var(--ease-out), border-color 200ms var(--ease-out);
+  transition:
+    transform 240ms var(--ease-out),
+    box-shadow 240ms var(--ease-out),
+    border-color 240ms var(--ease-out);
+}
+.premium-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background: linear-gradient(
+    115deg,
+    transparent 24%,
+    rgba(255, 255, 255, 0.42) 48%,
+    rgba(217, 119, 6, 0.08) 54%,
+    transparent 76%
+  );
+  opacity: 0;
+  transform: translateX(-110%);
+  transition:
+    transform 600ms var(--ease-out),
+    opacity 320ms var(--ease-out);
+  z-index: 1;
+}
+html.dark .premium-card::after,
+[data-theme="dark"] .premium-card::after {
+  background: linear-gradient(
+    115deg,
+    transparent 24%,
+    rgba(232, 193, 102, 0.12) 50%,
+    transparent 76%
+  );
 }
 @media (hover: hover) and (pointer: fine) {
   .premium-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(15, 30, 61, 0.14);
     box-shadow: var(--shadow-card-hover);
+  }
+  html.dark .premium-card:hover,
+  [data-theme="dark"] .premium-card:hover {
+    border-color: rgba(232, 193, 102, 0.42);
+  }
+  .premium-card:hover::after {
+    opacity: 1;
+    transform: translateX(115%);
   }
 }
 html.dark .premium-card,
@@ -311,14 +355,8 @@ html.dark .premium-card,
 }
 
 /* ============================================================================
-   RAILWAY-TRACK CTA BUTTONS, TRAIN-PASS EFFECT & CHOREOGRAPHED KEYFRAMES
+   OFFICIAL RAILWAY MOTION, TRACK BUTTONS & HOVER UTILITIES
    ============================================================================ */
-@media (hover: hover) and (pointer: fine) {
-  .premium-card:hover {
-    transform: translateY(-2px);
-  }
-}
-
 .rail-track-btn {
   position: relative;
   overflow: hidden;
@@ -332,6 +370,11 @@ html.dark .premium-card,
     background-color 220ms var(--ease-out);
 }
 
+.rail-track-btn > * {
+  position: relative;
+  z-index: 2;
+}
+
 html.dark .rail-track-btn,
 [data-theme="dark"] .rail-track-btn {
   --rail-groove: rgba(232, 193, 102, 0.28);
@@ -339,15 +382,15 @@ html.dark .rail-track-btn,
 }
 
 .navy-btn.rail-track-btn {
-  --rail-groove: rgba(255, 255, 255, 0.28);
+  --rail-groove: rgba(255, 255, 255, 0.24);
   --rail-tie: rgba(243, 213, 141, 0.55);
 }
 
 .gold-gradient-btn.rail-track-btn,
 html.dark .navy-btn.rail-track-btn,
 [data-theme="dark"] .navy-btn.rail-track-btn {
-  --rail-groove: rgba(11, 17, 32, 0.28);
-  --rail-tie: rgba(11, 17, 32, 0.44);
+  --rail-groove: rgba(11, 17, 32, 0.26);
+  --rail-tie: rgba(11, 17, 32, 0.42);
 }
 
 /* Parallel steel-rail top/bottom inner hairline grooves + bottom sleeper ties */
@@ -378,7 +421,7 @@ html.dark .navy-btn.rail-track-btn,
   z-index: 1;
 }
 
-/* Hover rail-signal amber/gold shimmer */
+/* Express-train horizontal 520ms light-streak sweep on :active / click */
 .rail-track-btn::after {
   content: '';
   position: absolute;
@@ -386,28 +429,32 @@ html.dark .navy-btn.rail-track-btn,
   pointer-events: none;
   border-radius: inherit;
   background: linear-gradient(
-    110deg,
-    transparent 20%,
-    rgba(217, 119, 6, 0.18) 48%,
-    rgba(243, 213, 141, 0.26) 52%,
-    transparent 80%
+    90deg,
+    transparent 0%,
+    rgba(217, 119, 6, 0.22) 45%,
+    rgba(243, 213, 141, 0.6) 82%,
+    rgba(255, 255, 255, 0.78) 100%
   );
-  transform: translateX(-120%);
-  transition: transform 520ms var(--ease-out);
+  opacity: 0;
+  transform: translateX(120%);
+  transition:
+    transform 520ms var(--ease-out),
+    opacity 520ms var(--ease-out);
   z-index: 1;
 }
 
 @media (hover: hover) and (pointer: fine) {
   .rail-track-btn:hover {
     transform: translateY(-2px);
-    box-shadow: 0 8px 22px rgba(15, 30, 61, 0.14), 0 0 0 1px rgba(217, 119, 6, 0.28);
+    box-shadow:
+      0 8px 22px rgba(15, 30, 61, 0.16),
+      0 0 0 1px rgba(217, 119, 6, 0.34);
   }
   html.dark .rail-track-btn:hover,
   [data-theme="dark"] .rail-track-btn:hover {
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(232, 193, 102, 0.45);
-  }
-  .rail-track-btn:hover::after {
-    transform: translateX(120%);
+    box-shadow:
+      0 8px 24px rgba(0, 0, 0, 0.45),
+      0 0 0 1px rgba(232, 193, 102, 0.50);
   }
 }
 
@@ -415,7 +462,102 @@ html.dark .navy-btn.rail-track-btn,
   transform: scale(0.98);
 }
 
-/* Click/Active "Train Pass" 550ms light-streak + mini express-train glide */
+.rail-track-btn:active::after {
+  opacity: 0.95;
+  transform: translateX(-110%);
+  transition: none;
+}
+
+/* Navbar Signal-Bar Underline */
+.rail-nav-link {
+  position: relative;
+}
+
+.rail-nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0.5rem;
+  right: 0.5rem;
+  bottom: 0;
+  height: 2px;
+  border-radius: 9999px;
+  background-color: #D97706;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 240ms var(--ease-out);
+  pointer-events: none;
+}
+
+html.dark .rail-nav-link::after,
+[data-theme="dark"] .rail-nav-link::after {
+  background-color: #E8C166;
+}
+
+.rail-nav-link[data-active="true"]::after,
+.rail-nav-link[aria-current="page"]::after {
+  transform: scaleX(1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .rail-nav-link:hover::after,
+  .rail-nav-link:focus-visible::after {
+    transform: scaleX(1);
+  }
+}
+
+/* Station / PNR Input Focus Halo */
+.rail-input-focus {
+  transition:
+    border-color 180ms var(--ease-out),
+    box-shadow 180ms var(--ease-out);
+}
+
+.rail-input-focus:focus,
+.rail-input-focus:focus-within {
+  border-color: rgba(15, 30, 61, 0.45);
+  box-shadow:
+    0 0 0 3px rgba(37, 99, 235, 0.14),
+    0 1px 2px rgba(15, 30, 61, 0.06);
+  outline: none;
+}
+
+html.dark .rail-input-focus:focus,
+html.dark .rail-input-focus:focus-within,
+[data-theme="dark"] .rail-input-focus:focus,
+[data-theme="dark"] .rail-input-focus:focus-within {
+  border-color: rgba(232, 193, 102, 0.65);
+  box-shadow:
+    0 0 0 3px rgba(232, 193, 102, 0.18),
+    0 1px 4px rgba(0, 0, 0, 0.35);
+  outline: none;
+}
+
+/* Live / On Time / Confirmed Breathing Radar Badge */
+@keyframes rail-live-breathe {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.28);
+  }
+  50% {
+    box-shadow: 0 0 0 4px rgba(16, 185, 129, 0);
+  }
+}
+
+.rail-badge-live {
+  animation: rail-live-breathe 2.2s var(--ease-out) infinite;
+}
+
+/* Parent-Hover Arrow Glide */
+.rail-arrow-hover .rail-arrow {
+  transition: transform 200ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .rail-arrow-hover:hover .rail-arrow {
+    transform: translateX(4px);
+  }
+}
+
+/* Click/Active "Train Pass" 520ms light-streak + mini express-train glide */
 @keyframes train-whoosh {
   0% {
     opacity: 0;
@@ -449,7 +591,7 @@ html.dark .navy-btn.rail-track-btn,
     rgba(243, 213, 141, 0.55) 88%,
     rgba(255, 255, 255, 0.75) 100%
   );
-  animation: train-whoosh 550ms var(--ease-out) forwards;
+  animation: train-whoosh 520ms var(--ease-out) forwards;
   z-index: 2;
 }
 
@@ -495,13 +637,22 @@ html.dark .navy-btn.rail-track-btn,
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .rail-track-btn:hover {
+  .premium-card:hover,
+  .rail-track-btn:hover,
+  .rail-track-btn:active,
+  .rail-arrow-hover:hover .rail-arrow {
     transform: none;
   }
-  .rail-train-runner,
-  .animate-radar-ripple {
+  .premium-card::after,
+  .rail-track-btn::after,
+  .rail-train-runner {
     display: none;
   }
+  .rail-nav-link::after {
+    transition: none;
+  }
+  .animate-radar-ripple,
+  .rail-badge-live,
   .rail-track-flow {
     animation: none;
   }

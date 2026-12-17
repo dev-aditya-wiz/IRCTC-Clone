@@ -13,28 +13,21 @@ import {
   Briefcase,
   CalendarClock,
   ChevronDown,
-  Globe,
   Lock,
-  LogOut,
   MapPin,
-  Menu,
-  PhoneCall,
-  Search,
-  ShieldCheck,
+  QrCode,
   Tv,
   UserCheck,
   Users,
   Utensils,
   Wifi,
-  X,
 } from 'lucide-react';
 import { Toaster, toast } from 'sonner';
 
-import { IrctcLogo } from '@/components/IrctcLogo';
-import { CommandFinder } from '@/components/ui/CommandFinder';
-import ThemeToggle from '@/components/ui/ThemeToggle';
+import { PremiumNavbar } from '@/components/ui/PremiumNavbar';
 import { InstantReserveModal } from '@/components/station-hub/InstantReserveModal';
 import { MyBookingsModal } from '@/components/station-hub/MyBookingsModal';
+import { UtsTicketDrawer } from '@/components/uts/UtsTicketDrawer';
 import { StationConcourseIllustration } from '@/components/station-hub/StationConcourseIllustration';
 import { StationServiceIcon } from '@/components/station-hub/StationServiceIcon';
 import { useAuth } from '@/context/AuthContext';
@@ -87,7 +80,7 @@ function renderFeatureIcon(iconKey: FeatureIconKey) {
 
 function StationHubContent() {
   const { theme } = useTheme();
-  const { user, logout } = useAuth();
+  const { user } = useAuth();
   const isDark = theme === 'dark';
   const searchParams = useSearchParams();
 
@@ -108,8 +101,7 @@ function StationHubContent() {
   );
   const [reserveModalOpen, setReserveModalOpen] = useState(false);
   const [myBookingsOpen, setMyBookingsOpen] = useState(false);
-  const [finderOpen, setFinderOpen] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [utsDrawerOpen, setUtsDrawerOpen] = useState(false);
   const [bookings, setBookings] = useState<StationHubBookingRecord[]>([]);
 
   const servicesSectionRef = useRef<HTMLElement | null>(null);
@@ -148,7 +140,6 @@ function StationHubContent() {
       behavior: 'smooth',
       block: 'start',
     });
-    setMobileMenuOpen(false);
   };
 
   const handleSearchSubmit = (e: React.FormEvent) => {
@@ -181,64 +172,47 @@ function StationHubContent() {
       <Toaster richColors position="top-right" theme={isDark ? 'dark' : 'light'} />
 
       {/* ================================================================
-          HEADER
+          UNIFIED HOMEPAGE SHELL + STATION HUB SUB-BAR
          ================================================================ */}
-      <header
+      <PremiumNavbar />
+
+      <div
         className={cn(
-          'sticky top-0 z-40 border-b backdrop-blur-xl transition-colors',
+          'sticky top-16 z-30 border-b backdrop-blur-xl transition-colors',
           isDark
-            ? 'bg-[#0B1120]/92 border-[#E8C166]/20'
+            ? 'bg-[#0B1120]/90 border-[#E8C166]/20'
             : 'bg-white/95 border-[#E5E7EB]'
         )}
       >
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
-          {/* Left Brand Lockup */}
-          <Link
-            href="/"
-            className="flex items-center gap-2.5 shrink-0 whitespace-nowrap group"
-            aria-label="IRCTC Station Hub — Back to Home"
-          >
-            <IrctcLogo iconSize={34} showText={false} />
-            <div className="flex flex-col whitespace-nowrap">
-              <div className="flex items-center gap-1.5">
-                <span
-                  className={cn(
-                    'text-[13.5px] sm:text-[14.5px] font-extrabold tracking-tight leading-none whitespace-nowrap',
-                    isDark ? 'text-[#F8FAFC]' : 'text-[#0F1E3D]'
-                  )}
-                >
-                  IRCTC STATION HUB
-                </span>
-                <span
-                  className={cn(
-                    'hidden xl:inline-block text-xs font-normal opacity-40',
-                    isDark ? 'text-[#E8C166]' : 'text-slate-400'
-                  )}
-                >
-                  |
-                </span>
-              </div>
-              <span
-                className={cn(
-                  'text-[10px] font-medium tracking-wide leading-tight mt-0.5 whitespace-nowrap',
-                  isDark ? 'text-[#E8C166]' : 'text-slate-500'
-                )}
-              >
-                Indian Railways Hospitality
-              </span>
-            </div>
-          </Link>
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 h-12 flex items-center justify-between gap-4">
+          <div className="flex items-center gap-2 shrink-0 whitespace-nowrap">
+            <span
+              className={cn(
+                'text-[13.5px] font-extrabold tracking-tight',
+                isDark ? 'text-[#F8FAFC]' : 'text-[#0F1E3D]'
+              )}
+            >
+              IRCTC Station Hub
+            </span>
+            <span
+              className={cn(
+                'hidden sm:inline text-xs font-medium',
+                isDark ? 'text-[#E8C166]' : 'text-slate-500'
+              )}
+            >
+              · Indian Railways Hospitality
+            </span>
+          </div>
 
-          {/* Center Navigation Links */}
           <nav
             aria-label="Station Hub navigation"
-            className="hidden lg:flex items-center gap-2.5 xl:gap-4"
+            className="flex items-center gap-1.5 sm:gap-3 overflow-x-auto no-scrollbar"
           >
             <button
               type="button"
               onClick={() => scrollToServices('LOUNGE')}
               className={cn(
-                'inline-flex items-center px-2 py-1.5 rounded-lg text-[13px] font-medium transition-colors cursor-pointer whitespace-nowrap shrink-0',
+                'inline-flex items-center px-2.5 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer whitespace-nowrap shrink-0',
                 highlightedCategory === 'LOUNGE'
                   ? isDark
                     ? 'text-[#E8C166] bg-white/5'
@@ -254,7 +228,7 @@ function StationHubContent() {
               type="button"
               onClick={() => scrollToServices('RETIRING_ROOM')}
               className={cn(
-                'inline-flex items-center px-2 py-1.5 rounded-lg text-[13px] font-medium transition-colors cursor-pointer whitespace-nowrap shrink-0',
+                'inline-flex items-center px-2.5 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer whitespace-nowrap shrink-0',
                 highlightedCategory === 'RETIRING_ROOM'
                   ? isDark
                     ? 'text-[#E8C166] bg-white/5'
@@ -270,7 +244,7 @@ function StationHubContent() {
               type="button"
               onClick={() => scrollToServices('CLOAKROOM')}
               className={cn(
-                'hidden xl:inline-flex items-center px-2 py-1.5 rounded-lg text-[13px] font-medium transition-colors cursor-pointer whitespace-nowrap shrink-0',
+                'inline-flex items-center px-2.5 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer whitespace-nowrap shrink-0',
                 highlightedCategory === 'CLOAKROOM'
                   ? isDark
                     ? 'text-[#E8C166] bg-white/5'
@@ -286,7 +260,7 @@ function StationHubContent() {
               type="button"
               onClick={() => scrollToServices(null)}
               className={cn(
-                'hidden 2xl:inline-flex items-center px-2 py-1.5 rounded-lg text-[13px] font-medium transition-colors cursor-pointer whitespace-nowrap shrink-0',
+                'hidden md:inline-flex items-center px-2.5 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer whitespace-nowrap shrink-0',
                 isDark
                   ? 'text-slate-300 hover:text-white hover:bg-white/5'
                   : 'text-slate-600 hover:text-[#0F1E3D] hover:bg-slate-50'
@@ -296,9 +270,22 @@ function StationHubContent() {
             </button>
             <button
               type="button"
+              onClick={() => setUtsDrawerOpen(true)}
+              className={cn(
+                'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold border transition-colors cursor-pointer whitespace-nowrap shrink-0',
+                isDark
+                  ? 'border-[#E8C166]/35 bg-[#E8C166]/10 text-[#E8C166] hover:bg-[#E8C166]/20'
+                  : 'border-[#D97706]/35 bg-amber-50 text-[#B45309] hover:bg-amber-100/70'
+              )}
+            >
+              <QrCode size={13} />
+              <span>UTS &amp; Platform Pass</span>
+            </button>
+            <button
+              type="button"
               onClick={() => setMyBookingsOpen(true)}
               className={cn(
-                'inline-flex items-center gap-1.5 px-2 py-1.5 rounded-lg text-[13px] font-medium transition-colors cursor-pointer whitespace-nowrap shrink-0',
+                'inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer whitespace-nowrap shrink-0',
                 isDark
                   ? 'text-slate-300 hover:text-white hover:bg-white/5'
                   : 'text-slate-600 hover:text-[#0F1E3D] hover:bg-slate-50'
@@ -318,183 +305,9 @@ function StationHubContent() {
                 </span>
               )}
             </button>
-            <Link
-              href="/pnr-command/4829104821"
-              className={cn(
-                'hidden 2xl:inline-flex items-center px-2 py-1.5 rounded-lg text-[13px] font-medium transition-colors whitespace-nowrap shrink-0',
-                isDark
-                  ? 'text-slate-300 hover:text-[#E8C166] hover:bg-white/5'
-                  : 'text-slate-600 hover:text-[#0F1E3D] hover:bg-slate-50'
-              )}
-            >
-              PNR Status
-            </Link>
           </nav>
-
-          {/* Right Controls */}
-          <div className="flex items-center gap-2 shrink-0">
-            <button
-              type="button"
-              onClick={() => setFinderOpen(true)}
-              aria-label="Open Quick Find command palette"
-              className={cn(
-                'p-2 rounded-full transition-colors cursor-pointer shrink-0',
-                isDark
-                  ? 'text-slate-300 hover:bg-white/10 hover:text-[#E8C166]'
-                  : 'text-slate-600 hover:bg-slate-100 hover:text-[#0F1E3D]'
-              )}
-            >
-              <Search size={16} />
-            </button>
-
-            <span
-              className={cn(
-                'hidden xl:inline-flex items-center gap-1 text-xs font-semibold px-1.5 py-1 whitespace-nowrap shrink-0',
-                isDark ? 'text-slate-300' : 'text-slate-600'
-              )}
-            >
-              <Globe size={14} className="shrink-0" />
-              <span>EN</span>
-            </span>
-
-            <a
-              href="tel:139"
-              className={cn(
-                'hidden md:inline-flex items-center gap-1.5 rounded-lg px-2 py-1 text-xs transition-colors whitespace-nowrap shrink-0',
-                isDark
-                  ? 'text-slate-300 hover:text-[#E8C166]'
-                  : 'text-slate-600 hover:text-[#0F1E3D]'
-              )}
-            >
-              <PhoneCall size={14} className={cn('shrink-0', isDark ? 'text-[#E8C166]' : 'text-[#0F1E3D]')} />
-              <span>Helpdesk</span>
-              <span
-                className={cn(
-                  'rounded px-1.5 py-0.5 font-bold font-mono tabular-nums text-[11px]',
-                  isDark ? 'bg-[#131C31] text-[#E8C166]' : 'bg-slate-100 text-[#0F1E3D]'
-                )}
-              >
-                139
-              </span>
-            </a>
-
-            <ThemeToggle />
-
-            {user ? (
-              <div className="hidden sm:flex items-center gap-1.5 shrink-0">
-                <span
-                  className={cn(
-                    'inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold whitespace-nowrap shrink-0',
-                    isDark
-                      ? 'border-[#E8C166]/35 bg-[#131C31] text-[#E8C166]'
-                      : 'border-slate-200 bg-[#FAF9F6] text-[#0F1E3D]'
-                  )}
-                >
-                  <ShieldCheck size={13} className="text-emerald-500 shrink-0" />
-                  <span className="max-w-[90px] truncate">{user.fullName.split(' ')[0]}</span>
-                </span>
-                <button
-                  type="button"
-                  onClick={() => void logout()}
-                  aria-label="Sign out"
-                  className={cn(
-                    'p-1.5 rounded-full border cursor-pointer transition-colors shrink-0',
-                    isDark
-                      ? 'border-white/15 text-slate-300 hover:bg-white/10'
-                      : 'border-slate-200 text-slate-500 hover:bg-slate-100'
-                  )}
-                >
-                  <LogOut size={13} />
-                </button>
-              </div>
-            ) : (
-              <Link
-                href="/login"
-                className={cn(
-                  'hidden sm:inline-flex items-center justify-center rounded-lg px-3.5 py-2 text-xs font-bold shadow-sm transition-all active:scale-[0.98] whitespace-nowrap shrink-0',
-                  isDark
-                    ? 'gold-gradient-btn'
-                    : 'bg-[#D96B27] text-white hover:bg-[#C25B1D]'
-                )}
-              >
-                <span>Sign In</span>
-                <span className="hidden 2xl:inline">&nbsp;/ Register</span>
-              </Link>
-            )}
-
-            <button
-              type="button"
-              onClick={() => setMobileMenuOpen((prev) => !prev)}
-              aria-label="Toggle navigation menu"
-              className={cn(
-                '2xl:hidden p-2 rounded-lg border cursor-pointer shrink-0',
-                isDark
-                  ? 'border-white/15 text-slate-200'
-                  : 'border-slate-200 text-[#0F1E3D]'
-              )}
-            >
-              {mobileMenuOpen ? <X size={18} /> : <Menu size={18} />}
-            </button>
-          </div>
         </div>
-
-        {/* Mobile / Overflow Drawer */}
-        {mobileMenuOpen && (
-          <div
-            className={cn(
-              '2xl:hidden border-t px-4 py-3 space-y-2',
-              isDark ? 'bg-[#0B1120] border-[#E8C166]/20' : 'bg-white border-slate-200'
-            )}
-          >
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs font-semibold">
-              <button
-                type="button"
-                onClick={() => scrollToServices('LOUNGE')}
-                className="text-left px-3 py-2 rounded-lg bg-[var(--bg-subtle)] whitespace-nowrap"
-              >
-                Executive Lounges
-              </button>
-              <button
-                type="button"
-                onClick={() => scrollToServices('RETIRING_ROOM')}
-                className="text-left px-3 py-2 rounded-lg bg-[var(--bg-subtle)] whitespace-nowrap"
-              >
-                Retiring Rooms
-              </button>
-              <button
-                type="button"
-                onClick={() => scrollToServices('CLOAKROOM')}
-                className="text-left px-3 py-2 rounded-lg bg-[var(--bg-subtle)] whitespace-nowrap"
-              >
-                Cloakroom &amp; Assist
-              </button>
-              <button
-                type="button"
-                onClick={() => scrollToServices(null)}
-                className="text-left px-3 py-2 rounded-lg bg-[var(--bg-subtle)] whitespace-nowrap"
-              >
-                Station Amenities
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setMyBookingsOpen(true);
-                  setMobileMenuOpen(false);
-                }}
-                className="text-left px-3 py-2 rounded-lg bg-[var(--bg-subtle)] whitespace-nowrap"
-              >
-                My Bookings ({bookings.length})
-              </button>
-              <Link
-                href="/pnr-command/4829104821"
-                className="text-left px-3 py-2 rounded-lg bg-[var(--bg-subtle)] whitespace-nowrap"
-              >
-                PNR Status
-              </Link>
-            </div>
-          </div>
-        )}
-      </header>
+      </div>
 
       {/* ================================================================
           WARM HOSPITALITY HERO + ARCHITECTURAL CONCOURSE ILLUSTRATION
@@ -808,14 +621,14 @@ function StationHubContent() {
               service.badgeTone === 'popular'
                 ? isDark
                   ? 'bg-[#E8C166]/15 text-[#E8C166] border border-[#E8C166]/30'
-                  : 'bg-[#FFF3DC] text-[#B45309]'
+                  : 'bg-[#FFF3DC] text-[#B45309] border border-transparent'
                 : service.badgeTone === 'comfort'
                   ? isDark
                     ? 'bg-[#D96B27]/20 text-[#FDBA74] border border-[#D96B27]/35'
-                    : 'bg-[#FDECE2] text-[#C2410C]'
+                    : 'bg-[#FDECE2] text-[#C2410C] border border-transparent'
                   : isDark
                     ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30'
-                    : 'bg-[#E2F4F3] text-[#0F766E]';
+                    : 'bg-[#E2F4F3] text-[#0F766E] border border-transparent';
 
             return (
               <article
@@ -919,10 +732,10 @@ function StationHubContent() {
                   type="button"
                   onClick={() => handleOpenReserve(service)}
                   className={cn(
-                    'mt-6 w-full rounded-xl py-3 text-sm font-bold cursor-pointer transition-all active:scale-[0.98]',
+                    'mt-6 w-full rounded-xl border py-3 text-sm font-bold cursor-pointer transition-all active:scale-[0.98]',
                     isDark
-                      ? 'gold-gradient-btn'
-                      : 'navy-btn border border-[#D4A338]/40'
+                      ? 'gold-gradient-btn border-transparent'
+                      : 'navy-btn border-[#D4A338]/40'
                   )}
                 >
                   Instant Reserve
@@ -986,7 +799,11 @@ function StationHubContent() {
         isDark={isDark}
       />
 
-      <CommandFinder open={finderOpen} onOpenChange={setFinderOpen} />
+      <UtsTicketDrawer
+        open={utsDrawerOpen}
+        onClose={() => setUtsDrawerOpen(false)}
+        defaultStationCode={selectedStation.code}
+      />
     </div>
   );
 }

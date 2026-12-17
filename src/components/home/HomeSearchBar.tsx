@@ -12,11 +12,11 @@ import {
   ChevronDown,
   Star,
   Zap,
-  ArrowRight,
 } from 'lucide-react';
 import { STATIONS } from '@/lib/mock-data';
 import { useSearchStore } from '@/lib/store/search-store.tsx';
 import { useTheme } from '@/context/ThemeContext';
+import { useLanguage } from '@/context/LanguageContext';
 
 const CLASSES = [
   { code: 'ALL', label: 'All Classes', sub: 'AC, CC, Sleeper' },
@@ -38,6 +38,7 @@ type TabId = 'book' | 'pnr' | 'schedule';
 export function HomeSearchBar() {
   const router = useRouter();
   const { theme } = useTheme();
+  const { t } = useLanguage();
   const isDark = theme === 'dark';
 
   const {
@@ -97,9 +98,9 @@ export function HomeSearchBar() {
   };
 
   const tabs: Array<{ id: TabId; label: string; icon: React.ReactNode }> = [
-    { id: 'book', label: isDark ? 'Train Tickets' : 'Book Trains', icon: <Train size={15} /> },
-    { id: 'pnr', label: 'PNR Status', icon: <Ticket size={15} /> },
-    { id: 'schedule', label: 'Train Schedule', icon: <CalendarDays size={15} /> },
+    { id: 'book', label: t.tabBookTrains, icon: <Train size={15} /> },
+    { id: 'pnr', label: t.tabPnrStatus, icon: <Ticket size={15} /> },
+    { id: 'schedule', label: t.tabTrainSchedule, icon: <CalendarDays size={15} /> },
   ];
 
   return (
@@ -119,20 +120,24 @@ export function HomeSearchBar() {
               role="tab"
               aria-selected={active}
               onClick={() => setActiveTab(tab.id)}
-              className={`relative inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 text-[13.5px] font-semibold transition-colors cursor-pointer rounded-t-xl ${
+              className={`relative inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 text-[13.5px] font-semibold transition-colors cursor-pointer rounded-t-xl border-t border-x whitespace-nowrap ${
                 active
                   ? isDark
-                    ? 'bg-[#131C31]/95 text-[#F8FAFC] border-t border-x border-[#E8C166]/30'
-                    : 'bg-[#0F1E3D] text-white shadow-sm'
+                    ? 'bg-[#131C31]/95 text-[#F8FAFC] border-[#E8C166]/30'
+                    : 'bg-[#0F1E3D] text-white border-transparent shadow-sm'
                   : isDark
-                    ? 'text-slate-400 hover:text-slate-200'
-                    : 'bg-white/80 text-slate-600 hover:text-[#0F1E3D] border-t border-x border-slate-200/70'
+                    ? 'text-slate-400 hover:text-slate-200 border-transparent'
+                    : 'bg-white/80 text-slate-600 hover:text-[#0F1E3D] border-slate-200/70'
               }`}
             >
               {tab.icon}
               <span>{tab.label}</span>
-              {isDark && active && (
-                <span className="absolute bottom-0 left-3 right-3 h-[2px] rounded-full bg-[#E8C166]" />
+              {active && (
+                <span
+                  className={`absolute bottom-0 left-3 right-3 h-[2px] rounded-full ${
+                    isDark ? 'bg-[#E8C166]' : 'bg-[#D97706]'
+                  }`}
+                />
               )}
             </button>
           );
@@ -162,9 +167,9 @@ export function HomeSearchBar() {
                 >
                   <label
                     htmlFor="home-from-station"
-                    className="block text-[10px] font-bold uppercase tracking-[0.12em] text-[var(--text-muted)]"
+                    className="block text-[10px] font-bold uppercase tracking-[0.12em] text-[var(--text-muted)] whitespace-nowrap"
                   >
-                    From
+                    {t.fromLabel}
                   </label>
                   <div className="flex items-center gap-2 mt-0.5">
                     <select
@@ -216,9 +221,9 @@ export function HomeSearchBar() {
                 >
                   <label
                     htmlFor="home-to-station"
-                    className="block text-[10px] font-bold uppercase tracking-[0.12em] text-[var(--text-muted)]"
+                    className="block text-[10px] font-bold uppercase tracking-[0.12em] text-[var(--text-muted)] whitespace-nowrap"
                   >
-                    To
+                    {t.toLabel}
                   </label>
                   <div className="flex items-center gap-2 mt-0.5">
                     <select
@@ -255,9 +260,9 @@ export function HomeSearchBar() {
               >
                 <label
                   htmlFor="home-travel-date"
-                  className="block text-[10px] font-bold uppercase tracking-[0.12em] text-[var(--text-muted)]"
+                  className="block text-[10px] font-bold uppercase tracking-[0.12em] text-[var(--text-muted)] whitespace-nowrap"
                 >
-                  Date
+                  {t.dateLabel}
                 </label>
                 <input
                   id="home-travel-date"
@@ -283,9 +288,9 @@ export function HomeSearchBar() {
               >
                 <label
                   htmlFor="home-travel-class"
-                  className="block text-[10px] font-bold uppercase tracking-[0.12em] text-[var(--text-muted)]"
+                  className="block text-[10px] font-bold uppercase tracking-[0.12em] text-[var(--text-muted)] whitespace-nowrap"
                 >
-                  Class
+                  {t.classLabel}
                 </label>
                 <div className="flex items-center gap-1 mt-0.5">
                   <select
@@ -324,8 +329,8 @@ export function HomeSearchBar() {
                 }`}
               >
                 <div className="min-w-0">
-                  <span className="block text-[10px] font-bold uppercase tracking-[0.12em] text-[var(--text-muted)]">
-                    Quota
+                  <span className="block text-[10px] font-bold uppercase tracking-[0.12em] text-[var(--text-muted)] whitespace-nowrap">
+                    {t.quotaLabel}
                   </span>
                   <span
                     className={`block text-[14px] font-bold truncate ${
@@ -336,10 +341,10 @@ export function HomeSearchBar() {
                         : ''
                     }`}
                   >
-                    {quota}
+                    {isTatkal ? t.tatkalLabel : t.generalLabel}
                   </span>
                   <span className="block text-[10px] text-[var(--text-muted)] truncate tabular-nums">
-                    {isTatkal ? '10:00 AM AC Lock' : 'General / Tatkal'}
+                    {isTatkal ? t.tatkalLockNote : t.generalOrTatkal}
                   </span>
                 </div>
                 <button
@@ -367,7 +372,7 @@ export function HomeSearchBar() {
               {/* SUBMIT CTA */}
               <button
                 type="submit"
-                className={`md:col-span-2 lg:col-span-6 xl:col-span-1 rounded-xl px-6 py-3.5 min-h-[56px] text-[14px] font-bold inline-flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap shrink-0 ${
+                className={`md:col-span-2 lg:col-span-6 xl:col-span-1 rounded-xl px-6 py-3.5 min-h-[56px] min-w-[164px] text-[14px] font-bold inline-flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap shrink-0 ${
                   isDark
                     ? 'gold-gradient-btn'
                     : isTatkal
@@ -376,8 +381,7 @@ export function HomeSearchBar() {
                 }`}
               >
                 <Search size={16} className="shrink-0" />
-                <span>Search Trains</span>
-                {isDark && <ArrowRight size={15} className="shrink-0" />}
+                <span>{t.searchTrainsCta}</span>
               </button>
             </div>
           )}
@@ -389,7 +393,7 @@ export function HomeSearchBar() {
                   htmlFor="home-pnr-input"
                   className="block text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--text-muted)] mb-1.5"
                 >
-                  10-Digit PNR Number
+                  {t.pnrNumberLabel}
                 </label>
                 <input
                   id="home-pnr-input"
@@ -412,7 +416,7 @@ export function HomeSearchBar() {
                 }`}
               >
                 <Search size={16} />
-                Open PNR Command
+                {t.openPnrCommand}
               </button>
             </div>
           )}
@@ -424,7 +428,7 @@ export function HomeSearchBar() {
                   htmlFor="home-train-schedule-input"
                   className="block text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--text-muted)] mb-1.5"
                 >
-                  Train Number or Name
+                  {t.trainNumberOrName}
                 </label>
                 <input
                   id="home-train-schedule-input"
@@ -446,7 +450,7 @@ export function HomeSearchBar() {
                 }`}
               >
                 <Search size={16} />
-                View Schedule
+                {t.viewSchedule}
               </button>
             </div>
           )}
@@ -462,7 +466,7 @@ export function HomeSearchBar() {
         >
           <span className="inline-flex items-center gap-1.5 font-semibold text-[#D97706] dark:text-[#E8C166]">
             <Star size={13} className="fill-current" />
-            Popular Routes:
+            {t.popularRoutes}
           </span>
           {POPULAR_ROUTES.map((route) => (
             <button
@@ -480,7 +484,7 @@ export function HomeSearchBar() {
           ))}
           <span className="ml-auto hidden md:inline-flex items-center gap-1.5 text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 tabular-nums">
             <Zap size={12} />
-            Zero Pre-Checked Add-ons · Tatkal 10:00 AM
+            {t.zeroAddonsNote}
           </span>
         </div>
       </div>

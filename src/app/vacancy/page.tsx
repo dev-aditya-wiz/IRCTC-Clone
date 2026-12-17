@@ -1,20 +1,16 @@
 'use client';
 
 import React, { useEffect, useMemo, useState } from 'react';
-import Link from 'next/link';
 import {
   ArrowLeftRight,
   BedDouble,
-  Bell,
   ChevronDown,
   MapPin,
   RefreshCw,
   Search,
-  User,
 } from 'lucide-react';
 
-import { IrctcLogo } from '@/components/IrctcLogo';
-import ThemeToggle from '@/components/ui/ThemeToggle';
+import { PremiumNavbar } from '@/components/ui/PremiumNavbar';
 import { CoachBerthMap } from '@/components/vacancy/CoachBerthMap';
 import { useTheme } from '@/context/ThemeContext';
 import {
@@ -25,13 +21,6 @@ import {
   type VacancyClassCode,
 } from '@/lib/vacancy-data';
 import { cn } from '@/lib/utils';
-
-const TOP_NAV_LINKS = [
-  { label: 'Train Schedule', href: '/search', active: false },
-  { label: 'Berth Availability', href: '/vacancy', active: true },
-  { label: 'PNR Status', href: '/pnr-command/4829104821', active: false },
-  { label: 'Help', href: '/station-hub', active: false },
-];
 
 const CLASS_OPTIONS: Array<{ code: VacancyClassCode; label: string }> = [
   { code: '3A', label: '3A (AC 3 Tier)' },
@@ -195,64 +184,40 @@ export default function VacancyPage() {
     <div
       className={cn(
         'min-h-screen transition-colors duration-200',
-        isDark ? 'bg-[#0B1120] text-[#F8FAFC]' : 'bg-[#F8FAFC] text-[#0F1E3D]'
+        isDark ? 'bg-[#0B1120] text-[#F8FAFC]' : 'bg-[#FAF9F6] text-[#0F1E3D]'
       )}
     >
+      <PremiumNavbar />
+
       {/* =====================================================================
-          TOP NAVIGATION BAR (Matches Vacancy & Interactive Berth.png)
+          SLIM STICKY SECONDARY SUB-BAR (Module Title + Quick Coach/Berth Search)
          ===================================================================== */}
-      <header
+      <div
         className={cn(
-          'sticky top-0 z-40 border-b backdrop-blur-xl transition-colors',
+          'sticky top-16 z-30 border-b backdrop-blur-xl transition-colors',
           isDark
             ? 'bg-[#0B1120]/90 border-[#E8C166]/20'
             : 'bg-white/95 border-[#E5E7EB]'
         )}
       >
-        <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-          {/* Left: IRCTC Emblem + Page Module Title */}
-          <div className="flex items-center gap-3 min-w-0">
-            <Link
-              href="/"
-              aria-label="IRCTC Home"
-              className="flex items-center gap-2.5 shrink-0"
-            >
-              <IrctcLogo iconSize={32} showText={false} />
-              <span
-                className={cn(
-                  'font-extrabold text-[17px] tracking-tight',
-                  isDark ? 'text-[#F8FAFC]' : 'text-[#0F1E3D]'
-                )}
-              >
-                IRCTC
-              </span>
-            </Link>
-            <span
-              aria-hidden="true"
-              className={cn('hidden sm:inline-block h-5 w-px', isDark ? 'bg-[#E8C166]/25' : 'bg-slate-200')}
-            />
-            <span
-              className={cn(
-                'hidden sm:inline-block text-[13.5px] font-semibold truncate',
-                isDark ? 'text-slate-200' : 'text-[#0F1E3D]'
-              )}
-            >
-              Live Chart Vacancy &amp; Vacant Berth Explorer
-            </span>
-          </div>
+        <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8 h-12 flex items-center justify-between gap-4">
+          <span
+            className={cn(
+              'text-[13.5px] font-semibold truncate',
+              isDark ? 'text-slate-200' : 'text-[#0F1E3D]'
+            )}
+          >
+            Live Chart Vacancy &amp; Vacant Berth Explorer
+          </span>
 
-          {/* Center: Quick Search Bar */}
           <form
             onSubmit={handleQuickSearchSubmit}
-            className="hidden md:flex flex-1 max-w-xs lg:max-w-sm"
+            className="hidden sm:flex flex-1 max-w-xs lg:max-w-sm"
           >
             <div className="relative w-full">
               <Search
                 size={15}
-                className={cn(
-                  'absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none',
-                  isDark ? 'text-slate-400' : 'text-slate-400'
-                )}
+                className="absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none text-slate-400"
               />
               <input
                 type="search"
@@ -264,66 +229,27 @@ export default function VacancyPage() {
                   'w-full rounded-lg border pl-9 pr-3 py-1.5 text-xs font-medium transition-colors focus:outline-none',
                   isDark
                     ? 'bg-[#131C31] border-[#E8C166]/20 text-slate-100 placeholder:text-slate-500 focus:border-[#E8C166]'
-                    : 'bg-[#F8FAFC] border-slate-200 text-slate-800 placeholder:text-slate-400 focus:border-[#2563EB] focus:bg-white'
+                    : 'bg-[#FAF9F6] border-slate-200 text-slate-800 placeholder:text-slate-400 focus:border-[#2563EB] focus:bg-white'
                 )}
               />
             </div>
           </form>
 
-          {/* Right: Nav Links + Theme Toggle + User Icons */}
-          <div className="flex items-center gap-2 sm:gap-5 shrink-0">
-            <nav aria-label="Vacancy navigation" className="hidden lg:flex items-center gap-4 xl:gap-5">
-              {TOP_NAV_LINKS.map((item) => (
-                <Link
-                  key={item.label}
-                  href={item.href}
-                  className={cn(
-                    'text-[13px] transition-colors whitespace-nowrap shrink-0',
-                    item.active
-                      ? isDark
-                        ? 'text-[#E8C166] font-bold'
-                        : 'text-[#0F1E3D] font-bold'
-                      : isDark
-                        ? 'text-slate-300 hover:text-[#E8C166] font-medium'
-                        : 'text-slate-600 hover:text-[#0F1E3D] font-medium'
-                  )}
-                >
-                  {item.label}
-                </Link>
-              ))}
-            </nav>
-
-            <div className="flex items-center gap-2">
-              <ThemeToggle />
-              <Link
-                href="/login"
-                aria-label="Passenger profile"
-                className={cn(
-                  'flex h-8 w-8 items-center justify-center rounded-full border transition-colors',
-                  isDark
-                    ? 'border-[#E8C166]/25 bg-[#131C31] text-[#E8C166] hover:border-[#E8C166]/60'
-                    : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
-                )}
-              >
-                <User size={15} />
-              </Link>
-              <button
-                type="button"
-                aria-label="Chart alerts"
-                onClick={handleManualSync}
-                className={cn(
-                  'flex h-8 w-8 items-center justify-center rounded-full border transition-colors cursor-pointer',
-                  isDark
-                    ? 'border-[#E8C166]/25 bg-[#131C31] text-slate-300 hover:text-[#E8C166]'
-                    : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
-                )}
-              >
-                <Bell size={15} />
-              </button>
-            </div>
-          </div>
+          <button
+            type="button"
+            onClick={handleManualSync}
+            className={cn(
+              'inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold transition-colors cursor-pointer shrink-0',
+              isDark
+                ? 'border-[#E8C166]/25 bg-[#131C31] text-[#E8C166] hover:border-[#E8C166]/60'
+                : 'border-slate-200 bg-white text-[#0F1E3D] hover:bg-slate-50'
+            )}
+          >
+            <RefreshCw size={12} className={isSyncing ? 'animate-spin' : ''} />
+            <span>Sync Chart</span>
+          </button>
         </div>
-      </header>
+      </div>
 
       {/* =====================================================================
           MAIN WORKSPACE
@@ -343,10 +269,10 @@ export default function VacancyPage() {
 
             <span
               className={cn(
-                'inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-bold tracking-wider uppercase',
+                'inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] font-bold tracking-wider uppercase',
                 isDark
-                  ? 'bg-emerald-500/20 border border-emerald-400/40 text-emerald-300'
-                  : 'bg-[#10B981] text-white shadow-xs'
+                  ? 'bg-emerald-500/20 border-emerald-400/40 text-emerald-300'
+                  : 'bg-[#10B981] border-transparent text-white shadow-xs'
               )}
             >
               <span
@@ -524,14 +450,14 @@ export default function VacancyPage() {
                       aria-checked={active}
                       onClick={() => handleClassChange(opt.code)}
                       className={cn(
-                        'inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-bold transition-all cursor-pointer',
+                        'inline-flex items-center gap-1.5 rounded-lg border px-3.5 py-2 text-xs font-bold transition-all cursor-pointer',
                         active
                           ? isDark
-                            ? 'bg-[#E8C166] text-[#0B1120] shadow-xs'
-                            : 'bg-white text-[#0F1E3D] border border-[#0F1E3D]/30 shadow-xs'
+                            ? 'bg-[#E8C166] border-transparent text-[#0B1120] shadow-xs'
+                            : 'bg-white text-[#0F1E3D] border-[#0F1E3D]/30 shadow-xs'
                           : isDark
-                            ? 'text-slate-400 hover:text-slate-200'
-                            : 'text-slate-500 hover:text-[#0F1E3D]'
+                            ? 'border-transparent text-slate-400 hover:text-slate-200'
+                            : 'border-transparent text-slate-500 hover:text-[#0F1E3D]'
                       )}
                     >
                       <BedDouble size={14} aria-hidden="true" />
@@ -707,14 +633,14 @@ export default function VacancyPage() {
 
                         <span
                           className={cn(
-                            'rounded-full px-2.5 py-0.5 text-[11px] font-bold font-mono-num tabular-nums',
+                            'rounded-full border px-2.5 py-0.5 text-[11px] font-bold font-mono-num tabular-nums',
                             hasVacancy
                               ? isDark
-                                ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/30'
-                                : 'bg-[#10B981] text-white'
+                                ? 'bg-emerald-500/20 text-emerald-300 border-emerald-400/30'
+                                : 'bg-[#10B981] border-transparent text-white'
                               : isDark
-                                ? 'bg-slate-800 text-slate-500'
-                                : 'bg-slate-100 text-slate-400'
+                                ? 'bg-slate-800 border-transparent text-slate-500'
+                                : 'bg-slate-100 border-transparent text-slate-400'
                           )}
                         >
                           {isActive && hasVacancy

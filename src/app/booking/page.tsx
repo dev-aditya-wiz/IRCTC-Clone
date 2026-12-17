@@ -9,7 +9,6 @@ import {
   Bell,
   Check,
   CheckCircle2,
-  ChevronDown,
   Clock,
   ExternalLink,
   Pencil,
@@ -22,9 +21,8 @@ import {
 } from 'lucide-react';
 import { Toaster, toast } from 'sonner';
 
-import { IrctcLogo } from '@/components/IrctcLogo';
+import { PremiumNavbar } from '@/components/ui/PremiumNavbar';
 import CountdownTimer from '@/components/ui/CountdownTimer';
-import ThemeToggle from '@/components/ui/ThemeToggle';
 import { AddPassengerModal } from '@/components/booking/AddPassengerModal';
 import { CoachBerthSelector } from '@/components/booking/CoachBerthSelector';
 import { GoldenHourWindowBanner } from '@/components/booking/GoldenHourWindowBanner';
@@ -32,6 +30,7 @@ import { TelemetryDrawer } from '@/components/booking/TelemetryDrawer';
 import { MobileTatkalCheckout } from '@/components/mobile/MobileTatkalCheckout';
 import { useTheme } from '@/context/ThemeContext';
 import { useAuth } from '@/context/AuthContext';
+import { useWallet } from '@/context/WalletContext';
 import { MOCK_TRAINS, SAVED_PASSENGERS, STATIONS } from '@/lib/mock-data';
 import type {
   BaySeatState,
@@ -46,15 +45,6 @@ const BOOKING_STEPS = [
   'Select Quota',
   'Passenger Details & Berths',
   'Review & Pay',
-] as const;
-
-const TOP_NAV_LINKS = [
-  { label: 'Book Trains', href: '/search', active: true, minBp: 'lg' },
-  { label: 'PNR Status', href: '/pnr-command/4829104821', active: false, minBp: 'lg' },
-  { label: 'Live Tracking', href: '/vacancy', active: false, minBp: 'lg' },
-  { label: 'Food on Track', href: '/pnr-command/4829104821', active: false, minBp: '2xl' },
-  { label: 'My Trips', href: '/connecting-routes', active: false, minBp: '2xl' },
-  { label: 'Support', href: '/station-hub', active: false, minBp: '2xl' },
 ] as const;
 
 const DEFAULT_BAY_SEATS: BaySeatState[] = [
@@ -94,6 +84,7 @@ function BookingPageContent() {
   const { theme } = useTheme();
   const isDark = theme === 'dark';
   const { user } = useAuth();
+  const { balance: walletBalance } = useWallet();
   const searchParams = useSearchParams();
 
   // Route & train context from URL or defaults matching Booking_page.png
@@ -562,14 +553,6 @@ function BookingPageContent() {
     toast.info('Reset Bay 4 & FIFO queue to initial state.');
   };
 
-  const displayName = user?.fullName ?? 'Rohan Kapoor';
-  const initials = displayName
-    .split(' ')
-    .map((n) => n[0])
-    .join('')
-    .slice(0, 2)
-    .toUpperCase();
-
   const availableSeatCount = useMemo(() => {
     const bayAvail = baySeats.filter((s) => s.status === 'AVAILABLE').length;
     const classAvail = trainInfo.classes.find((c) => c.code === classCode)?.count ?? 42;
@@ -605,57 +588,76 @@ function BookingPageContent() {
       />
 
       <div className="hidden md:flex md:flex-col md:flex-1">
+      <PremiumNavbar />
+
       {/* =====================================================================
-          TOP BAR matching Booking_page.png (Light & Luxury Dark Mode)
+          4-STEP PROGRESS STEPPER + TATKAL TELEMETRY SUB-BAR
          ===================================================================== */}
-      <header
+      <div
         className={cn(
-          'sticky top-0 z-40 border-b backdrop-blur-xl transition-colors',
-          isDark
-            ? 'bg-[#0B1120]/90 border-[#E8C166]/20'
-            : 'bg-white/95 border-[#E5E7EB]'
+          'sticky top-16 z-30 border-b py-3 backdrop-blur-xl transition-colors',
+          isDark ? 'border-[#E8C166]/15 bg-[#0D1426]/92' : 'border-slate-200/70 bg-white/90'
         )}
       >
-        <div className="mx-auto max-w-[1340px] px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-          {/* Left: Brand Emblem + Primary Links */}
-          <div className="flex items-center gap-3 lg:gap-4 shrink-0">
-            <Link href="/" aria-label="IRCTC NextGen Home" className="shrink-0">
-              <IrctcLogo
-                iconSize={32}
-                layout="horizontal"
-                variant={isDark ? 'luxury' : 'compact'}
-              />
-            </Link>
+        <div className="mx-auto max-w-[1340px] px-4 sm:px-6 lg:px-8 flex flex-wrap items-center justify-between gap-3">
+          <ol className="flex flex-wrap items-center gap-1.5 sm:gap-2.5 text-xs sm:text-[13px]">
+            {BOOKING_STEPS.map((label, idx) => {
+              const stepNo = idx + 1;
+              const isActive = stepNo === currentStep;
+              const isDone = stepNo < currentStep;
 
-            <nav aria-label="Booking navigation" className="hidden xl:flex items-center gap-1.5">
-              {TOP_NAV_LINKS.map((item) => (
-                <Link
-                  key={item.label}
-                  href={item.href}
-                  className={cn(
-                    'px-2 py-2 rounded-lg text-[13px] font-medium transition-colors whitespace-nowrap shrink-0',
-                    item.minBp === '2xl' ? 'hidden 2xl:inline-flex' : 'inline-flex',
-                    item.active
-                      ? isDark
-                        ? 'text-[#E8C166] font-semibold'
-                        : 'text-[#0F1E3D] font-bold'
-                      : isDark
-                        ? 'text-slate-300 hover:text-white hover:bg-white/5'
-                        : 'text-slate-600 hover:text-[#0F1E3D] hover:bg-slate-50'
-                  )}
-                >
-                  {item.label}
-                </Link>
-              ))}
-            </nav>
-          </div>
+              return (
+                <li key={label} className="flex items-center gap-1.5 sm:gap-2.5">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (stepNo === 3 || (stepNo === 4 && activeBooking)) {
+                        setCurrentStep(stepNo);
+                      }
+                    }}
+                    className={cn(
+                      'inline-flex items-center gap-1.5 rounded-full border px-3 py-1 transition-colors',
+                      isActive
+                        ? isDark
+                          ? 'bg-[#E8C166]/15 border-[#E8C166]/50 text-[#F3D58D] font-bold'
+                          : 'bg-[#E8F4F2] border-[#BBE2DC] text-[#0F1E3D] font-bold shadow-xs'
+                        : isDone
+                          ? isDark
+                            ? 'border-transparent text-slate-300 font-medium'
+                            : 'border-transparent text-slate-600 font-medium'
+                          : isDark
+                            ? 'border-transparent text-slate-500 font-medium'
+                            : 'border-transparent text-slate-400 font-medium',
+                      (stepNo === 3 || (stepNo === 4 && activeBooking)) && 'cursor-pointer'
+                    )}
+                  >
+                    {isActive ? (
+                      <CheckCircle2
+                        size={14}
+                        className={isDark ? 'text-[#E8C166]' : 'text-[#10B981]'}
+                      />
+                    ) : null}
+                    <span>
+                      {stepNo}. {label}
+                    </span>
+                  </button>
 
-          {/* Right: Live Tatkal Pill, Bell, eWallet, Profile, ThemeToggle */}
-          <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
-            {/* Live Amber Tatkal Window Active Pill */}
+                  {idx < BOOKING_STEPS.length - 1 ? (
+                    <ArrowRight
+                      size={13}
+                      className={isDark ? 'text-slate-600' : 'text-slate-300'}
+                    />
+                  ) : null}
+                </li>
+              );
+            })}
+          </ol>
+
+          {/* Right: Live Tatkal Pill, Bell, FIFO Telemetry, eWallet */}
+          <div className="flex items-center gap-2 shrink-0">
             <div
               className={cn(
-                'hidden md:inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold tabular-nums whitespace-nowrap shrink-0',
+                'hidden lg:inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold tabular-nums whitespace-nowrap shrink-0',
                 isDark
                   ? 'border-[#E8C166]/40 bg-amber-500/15 text-[#F3D58D]'
                   : 'border-amber-200 bg-[#FEF7E6] text-[#92400E]'
@@ -669,142 +671,50 @@ function BookingPageContent() {
               <span className="font-mono font-bold">{liveTimeLabel}</span>
             </div>
 
-            {/* Notification Bell + Live Telemetry Trigger */}
             <button
               type="button"
               onClick={() => setTelemetryOpen(true)}
               aria-label="Open Live FIFO and Lock Telemetry Drawer"
               title="Open Live FIFO / Lock Telemetry Drawer"
               className={cn(
-                'relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full border transition-colors cursor-pointer',
+                'relative flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition-colors cursor-pointer',
                 isDark
                   ? 'border-[#E8C166]/25 bg-[#131C31] text-[#E8C166] hover:border-[#E8C166]/60'
                   : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
               )}
             >
-              <Bell size={16} />
-              <span className="absolute top-1.5 right-1.5 h-2 w-2 rounded-full bg-amber-500 animate-pulse-dot" />
+              <Bell size={14} />
+              <span className="absolute top-1 right-1 h-1.5 w-1.5 rounded-full bg-amber-500 animate-pulse-dot" />
             </button>
 
-            {/* Telemetry Pill */}
             <button
               type="button"
               onClick={() => setTelemetryOpen(true)}
               className={cn(
-                'hidden sm:inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0',
+                'inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0',
                 isDark
                   ? 'border-[#E8C166]/30 bg-[#131C31] text-[#E8C166] hover:bg-[#1A253A]'
                   : 'border-slate-200 bg-white text-[#0F1E3D] hover:bg-slate-50'
               )}
             >
               <Activity size={13} className="text-emerald-500 shrink-0" />
-              <span>
-                FIFO<span className="hidden 2xl:inline"> Telemetry</span>
-              </span>
+              <span>FIFO Telemetry</span>
             </button>
 
-            {/* eWallet Balance Pill */}
-            <div
+            <Link
+              href="/trips"
+              title="Open My Trips & R-Wallet"
               className={cn(
-                'inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1.5 text-xs font-bold tabular-nums whitespace-nowrap shrink-0',
+                'inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-bold tabular-nums whitespace-nowrap shrink-0 transition-colors',
                 isDark
-                  ? 'border-[#E8C166]/25 bg-[#131C31] text-[#F8FAFC]'
-                  : 'border-slate-200 bg-white text-[#0F1E3D]'
+                  ? 'border-[#E8C166]/25 bg-[#131C31] text-[#F8FAFC] hover:border-[#E8C166]/55'
+                  : 'border-slate-200 bg-white text-[#0F1E3D] hover:border-slate-300'
               )}
             >
-              <Wallet size={14} className={cn('shrink-0', isDark ? 'text-[#E8C166]' : 'text-slate-600')} />
-              <span>₹1,240</span>
-            </div>
-
-            {/* User Profile Pill */}
-            <div
-              className={cn(
-                'hidden sm:inline-flex items-center gap-1.5 rounded-full border pl-1.5 pr-2.5 py-1 text-xs font-semibold whitespace-nowrap shrink-0',
-                isDark
-                  ? 'border-[#E8C166]/25 bg-[#131C31] text-slate-100'
-                  : 'border-slate-200 bg-white text-[#0F1E3D]'
-              )}
-            >
-              <span
-                className={cn(
-                  'flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[10px] font-bold',
-                  isDark ? 'bg-[#E8C166] text-[#0B1120]' : 'bg-[#0F1E3D] text-white'
-                )}
-              >
-                {initials}
-              </span>
-              <span>{displayName.split(' ')[0]}</span>
-              <span className="hidden 2xl:inline">{displayName.split(' ').slice(1).join(' ')}</span>
-              <ChevronDown size={13} className="opacity-60 shrink-0" />
-            </div>
-
-            <ThemeToggle />
+              <Wallet size={13} className={cn('shrink-0', isDark ? 'text-[#E8C166]' : 'text-slate-600')} />
+              <span>₹{walletBalance.toLocaleString('en-IN')}</span>
+            </Link>
           </div>
-        </div>
-      </header>
-
-      {/* =====================================================================
-          4-STEP PROGRESS STEPPER
-         ===================================================================== */}
-      <div
-        className={cn(
-          'border-b py-3.5 transition-colors',
-          isDark ? 'border-[#E8C166]/15 bg-[#0D1426]' : 'border-slate-200/70 bg-white/70'
-        )}
-      >
-        <div className="mx-auto max-w-[1340px] px-4 sm:px-6 lg:px-8">
-          <ol className="flex flex-wrap items-center justify-center gap-2 sm:gap-4 text-xs sm:text-[13px]">
-            {BOOKING_STEPS.map((label, idx) => {
-              const stepNo = idx + 1;
-              const isActive = stepNo === currentStep;
-              const isDone = stepNo < currentStep;
-
-              return (
-                <li key={label} className="flex items-center gap-2 sm:gap-3">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      if (stepNo === 3 || (stepNo === 4 && activeBooking)) {
-                        setCurrentStep(stepNo);
-                      }
-                    }}
-                    className={cn(
-                      'inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 transition-colors',
-                      isActive
-                        ? isDark
-                          ? 'bg-[#E8C166]/15 border border-[#E8C166]/50 text-[#F3D58D] font-bold'
-                          : 'bg-[#E8F4F2] border border-[#BBE2DC] text-[#0F1E3D] font-bold shadow-xs'
-                        : isDone
-                          ? isDark
-                            ? 'text-slate-300 font-medium'
-                            : 'text-slate-600 font-medium'
-                          : isDark
-                            ? 'text-slate-500 font-medium'
-                            : 'text-slate-400 font-medium',
-                      (stepNo === 3 || (stepNo === 4 && activeBooking)) && 'cursor-pointer'
-                    )}
-                  >
-                    {isActive ? (
-                      <CheckCircle2
-                        size={15}
-                        className={isDark ? 'text-[#E8C166]' : 'text-[#10B981]'}
-                      />
-                    ) : null}
-                    <span>
-                      {stepNo}. {label}
-                    </span>
-                  </button>
-
-                  {idx < BOOKING_STEPS.length - 1 ? (
-                    <ArrowRight
-                      size={14}
-                      className={isDark ? 'text-slate-600' : 'text-slate-300'}
-                    />
-                  ) : null}
-                </li>
-              );
-            })}
-          </ol>
         </div>
       </div>
 
@@ -818,7 +728,7 @@ function BookingPageContent() {
             <h1
               className={cn(
                 'text-2xl sm:text-[28px] font-extrabold tracking-tight',
-                isDark ? 'font-display text-[#F8FAFC]' : 'text-[#0F1E3D]'
+                isDark ? 'text-[#F8FAFC]' : 'text-[#0F1E3D]'
               )}
             >
               Passenger Details &amp; Seat Preference

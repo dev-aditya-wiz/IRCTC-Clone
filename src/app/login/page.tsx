@@ -2,10 +2,8 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import Link from 'next/link';
-import { ArrowLeft, ShieldCheck, KeyRound, Smartphone, Sparkles } from 'lucide-react';
-import { IrctcLogo } from '@/components/IrctcLogo';
-import ThemeToggle from '@/components/ui/ThemeToggle';
+import { ShieldCheck, KeyRound, Smartphone, Sparkles } from 'lucide-react';
+import { PremiumNavbar } from '@/components/ui/PremiumNavbar';
 import { useAuth } from '@/context/AuthContext';
 import { useTheme } from '@/context/ThemeContext';
 
@@ -45,22 +43,10 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col justify-between bg-[var(--bg-canvas)] text-[var(--text-primary)] px-4 py-8">
-      <header className="mx-auto w-full max-w-6xl flex items-center justify-between">
-        <Link
-          href="/"
-          className="inline-flex items-center gap-2 text-sm font-semibold text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
-        >
-          <ArrowLeft size={16} />
-          Back to Home
-        </Link>
-        <div className="flex items-center gap-3">
-          <ThemeToggle />
-          <IrctcLogo iconSize={34} layout="horizontal" />
-        </div>
-      </header>
+    <div className="min-h-screen flex flex-col justify-between bg-[var(--bg-canvas)] text-[var(--text-primary)]">
+      <PremiumNavbar />
 
-      <div className="mx-auto w-full max-w-md my-auto py-8">
+      <div className="mx-auto w-full max-w-md my-auto px-4 py-8">
         <div className="premium-card p-8 sm:p-10">
           <div className="flex items-center gap-2 text-xs font-semibold text-emerald-600 dark:text-emerald-400 mb-3">
             <ShieldCheck size={15} />
@@ -77,8 +63,8 @@ export default function LoginPage() {
           <div
             role="tablist"
             aria-label="Login method"
-            className={`grid grid-cols-2 p-1 rounded-xl mb-6 ${
-              isDark ? 'bg-[#0B1120] border border-[#E8C166]/20' : 'bg-slate-100'
+            className={`grid grid-cols-2 p-1 rounded-xl mb-6 border ${
+              isDark ? 'bg-[#0B1120] border-[#E8C166]/20' : 'bg-slate-100 border-transparent'
             }`}
           >
             <button
@@ -211,7 +197,7 @@ export default function LoginPage() {
         </div>
       </div>
 
-      <footer className="text-center text-xs text-[var(--text-muted)]">
+      <footer className="pb-8 px-4 text-center text-xs text-[var(--text-muted)]">
         HttpOnly Refresh Cookie Rotation · Zero Unexpected Tatkal Logouts
       </footer>
     </div>

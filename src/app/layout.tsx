@@ -3,6 +3,8 @@ import { Suspense } from "react";
 import { Inter, Playfair_Display, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/context/ThemeContext";
+import { LanguageProvider } from "@/context/LanguageContext";
+import { WalletProvider } from "@/context/WalletContext";
 import { AuthProvider } from "@/context/AuthContext";
 import { AiAssistantProvider } from "@/context/AiAssistantContext";
 import { SearchProvider } from "@/lib/store/search-store.tsx";
@@ -80,17 +82,21 @@ export default function RootLayout({
       </head>
       <body className="min-h-screen bg-[var(--bg-canvas)] text-[var(--text-primary)] antialiased">
         <ThemeProvider>
-          <AuthProvider>
-            <SearchProvider>
-              <AiAssistantProvider>
-                <main>{children}</main>
-                <Suspense fallback={null}>
-                  <AiAssistantSheet />
-                  <MobileBottomNav />
-                </Suspense>
-              </AiAssistantProvider>
-            </SearchProvider>
-          </AuthProvider>
+          <LanguageProvider>
+            <WalletProvider>
+              <AuthProvider>
+                <SearchProvider>
+                  <AiAssistantProvider>
+                    <main>{children}</main>
+                    <Suspense fallback={null}>
+                      <AiAssistantSheet />
+                      <MobileBottomNav />
+                    </Suspense>
+                  </AiAssistantProvider>
+                </SearchProvider>
+              </AuthProvider>
+            </WalletProvider>
+          </LanguageProvider>
         </ThemeProvider>
       </body>
     </html>

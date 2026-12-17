@@ -309,10 +309,10 @@ export function InstantReserveModal({
             <div className="pr-8">
               <span
                 className={cn(
-                  'inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[10px] font-bold tracking-[0.12em] uppercase',
+                  'inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[10px] font-bold tracking-[0.12em] uppercase',
                   isDark
-                    ? 'bg-[#E8C166]/15 text-[#E8C166] border border-[#E8C166]/30'
-                    : 'bg-[#FFF3E8] text-[#D96B27]'
+                    ? 'bg-[#E8C166]/15 text-[#E8C166] border-[#E8C166]/30'
+                    : 'bg-[#FFF3E8] text-[#D96B27] border-transparent'
                 )}
               >
                 <Sparkles size={11} />

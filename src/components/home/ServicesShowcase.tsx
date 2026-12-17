@@ -1,204 +1,237 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { useTheme } from '@/context/ThemeContext';
+import { useLanguage } from '@/context/LanguageContext';
+import { UtsTicketDrawer } from '@/components/uts/UtsTicketDrawer';
 
-function LiveTrainSvg() {
+function LiveTrainSvg({ isDark }: { isDark: boolean }) {
+  const primary = isDark ? '#F8FAFC' : '#0F1E3D';
+  const accent = isDark ? '#E8C166' : '#D97706';
+  const rail = isDark ? '#60A5FA' : '#2563EB';
   return (
     <svg viewBox="0 0 48 48" className="w-11 h-11 shrink-0" fill="none" aria-hidden="true">
-      <circle cx="24" cy="14" r="6" stroke="#D97706" strokeWidth="2" />
-      <circle cx="24" cy="14" r="2" fill="#D97706" />
-      <rect x="10" y="25" width="28" height="13" rx="4" stroke="#0F1E3D" strokeWidth="2" />
-      <path d="M15 30H21M27 30H33" stroke="#0F1E3D" strokeWidth="2" strokeLinecap="round" />
-      <path d="M12 42H36" stroke="#2563EB" strokeWidth="2" strokeLinecap="round" />
+      <circle cx="24" cy="14" r="6" stroke={accent} strokeWidth="2" />
+      <circle cx="24" cy="14" r="2" fill={accent} />
+      <rect x="10" y="25" width="28" height="13" rx="4" stroke={primary} strokeWidth="2" />
+      <path d="M15 30H21M27 30H33" stroke={primary} strokeWidth="2" strokeLinecap="round" />
+      <path d="M12 42H36" stroke={rail} strokeWidth="2" strokeLinecap="round" />
     </svg>
   );
 }
 
-function PnrPredictionSvg() {
+function PnrPredictionSvg({ isDark }: { isDark: boolean }) {
+  const primary = isDark ? '#F8FAFC' : '#0F1E3D';
+  const accent = isDark ? '#E8C166' : '#D97706';
+  const emerald = isDark ? '#34D399' : '#10B981';
   return (
     <svg viewBox="0 0 48 48" className="w-11 h-11 shrink-0" fill="none" aria-hidden="true">
-      <rect x="8" y="13" width="32" height="22" rx="4" stroke="#0F1E3D" strokeWidth="2" />
-      <path d="M15 27L21 21L26 25L33 18" stroke="#10B981" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-      <circle cx="33" cy="18" r="2.2" fill="#D97706" />
+      <rect x="8" y="13" width="32" height="22" rx="4" stroke={primary} strokeWidth="2" />
+      <path d="M15 27L21 21L26 25L33 18" stroke={emerald} strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+      <circle cx="33" cy="18" r="2.2" fill={accent} />
     </svg>
   );
 }
 
-function CoachPositionSvg() {
+function CoachPositionSvg({ isDark }: { isDark: boolean }) {
+  const primary = isDark ? '#F8FAFC' : '#0F1E3D';
+  const accent = isDark ? '#E8C166' : '#D97706';
+  const rail = isDark ? '#60A5FA' : '#2563EB';
   return (
     <svg viewBox="0 0 48 48" className="w-11 h-11 shrink-0" fill="none" aria-hidden="true">
-      <rect x="7" y="22" width="14" height="12" rx="2.5" stroke="#0F1E3D" strokeWidth="2" />
-      <rect x="27" y="22" width="14" height="12" rx="2.5" stroke="#0F1E3D" strokeWidth="2" />
-      <path d="M21 28H27" stroke="#D97706" strokeWidth="2" />
-      <path d="M14 14H34" stroke="#D97706" strokeWidth="1.8" strokeDasharray="3 3" />
-      <circle cx="14" cy="14" r="3" fill="#D97706" />
-      <circle cx="34" cy="14" r="3" fill="#2563EB" />
+      <rect x="7" y="22" width="14" height="12" rx="2.5" stroke={primary} strokeWidth="2" />
+      <rect x="27" y="22" width="14" height="12" rx="2.5" stroke={primary} strokeWidth="2" />
+      <path d="M21 28H27" stroke={accent} strokeWidth="2" />
+      <path d="M14 14H34" stroke={accent} strokeWidth="1.8" strokeDasharray="3 3" />
+      <circle cx="14" cy="14" r="3" fill={accent} />
+      <circle cx="34" cy="14" r="3" fill={rail} />
     </svg>
   );
 }
 
-function LuxuryPalaceSvg() {
+function UtsTicketSvg({ isDark }: { isDark: boolean }) {
+  const primary = isDark ? '#F8FAFC' : '#0F1E3D';
+  const accent = isDark ? '#E8C166' : '#D97706';
   return (
-    <svg viewBox="0 0 140 96" className="w-32 h-24 shrink-0 opacity-90" fill="none" aria-hidden="true">
-      <path d="M24 52V36L34 28L44 36V52M54 52V28L70 16L86 28V52M96 52V36L106 28L116 36V52" stroke="#E8C166" strokeWidth="1.3" />
-      <rect x="14" y="54" width="112" height="24" rx="5" stroke="#E8C166" strokeWidth="1.4" />
-      <path d="M24 62H40M48 62H64M72 62H88M96 62H112" stroke="#E8C166" strokeWidth="1.3" />
-      <path d="M10 82H130" stroke="#E8C166" strokeWidth="1.2" strokeOpacity="0.6" />
-    </svg>
-  );
-}
-
-function RadarTrackingSvg() {
-  return (
-    <svg viewBox="0 0 140 96" className="w-32 h-24 shrink-0 opacity-90" fill="none" aria-hidden="true">
-      <circle cx="70" cy="48" r="38" stroke="#E8C166" strokeWidth="1" strokeOpacity="0.3" />
-      <circle cx="70" cy="48" r="24" stroke="#E8C166" strokeWidth="1" strokeOpacity="0.45" />
-      <path d="M28 74C46 58 58 64 72 44C84 26 96 34 112 18" stroke="#E8C166" strokeWidth="1.8" strokeLinecap="round" />
-      <circle cx="72" cy="44" r="4.5" fill="#E8C166" />
-      <circle cx="112" cy="18" r="3.5" fill="#F3D58D" />
-    </svg>
-  );
-}
-
-function ClocheCateringSvg() {
-  return (
-    <svg viewBox="0 0 140 96" className="w-32 h-24 shrink-0 opacity-90" fill="none" aria-hidden="true">
-      <path d="M36 62C36 44 51 32 70 32C89 32 104 44 104 62H36Z" stroke="#E8C166" strokeWidth="1.4" />
-      <circle cx="70" cy="27" r="3.5" stroke="#E8C166" strokeWidth="1.3" />
-      <path d="M26 68H114" stroke="#E8C166" strokeWidth="1.6" strokeLinecap="round" />
-      <path d="M62 20C60 16 64 13 62 10M70 18C68 14 72 11 70 8M78 20C76 16 80 13 78 10" stroke="#E8C166" strokeWidth="1.2" strokeLinecap="round" strokeOpacity="0.7" />
-      <path d="M18 32V68M122 32V68" stroke="#E8C166" strokeWidth="1.4" strokeLinecap="round" />
+    <svg viewBox="0 0 48 48" className="w-11 h-11 shrink-0" fill="none" aria-hidden="true">
+      <rect x="9" y="10" width="30" height="28" rx="4" stroke={primary} strokeWidth="2" />
+      <rect x="15" y="16" width="7" height="7" rx="1" stroke={accent} strokeWidth="2" />
+      <rect x="26" y="16" width="7" height="7" rx="1" stroke={primary} strokeWidth="2" />
+      <rect x="15" y="27" width="7" height="6" rx="1" stroke={primary} strokeWidth="2" />
+      <path d="M26 28H33M26 32H31" stroke={accent} strokeWidth="2" strokeLinecap="round" />
     </svg>
   );
 }
 
 export function ServicesShowcase() {
   const { theme } = useTheme();
+  const { t } = useLanguage();
   const isDark = theme === 'dark';
+  const [utsOpen, setUtsOpen] = useState(false);
 
-  if (isDark) {
-    const darkCards = [
-      {
-        title: "Maharajas' Luxury Trains",
-        desc: "Explore India's premier royal rail journeys and seamless 1-stop corridor connections.",
-        cta: 'Explore Royal Journeys',
-        href: '/connecting-routes',
-        art: <LuxuryPalaceSvg />,
-      },
-      {
-        title: 'Live Radar Tracking',
-        desc: 'Real-time GPS tracking, coach wayfinding, and PNR confirmation forecasting.',
-        cta: 'Track Live',
-        href: '/pnr-command/4829104821',
-        art: <RadarTrackingSvg />,
-      },
-      {
-        title: 'Instant E-Catering',
-        desc: 'Pre-order gourmet regional meals delivered directly to your berth at major halts.',
-        cta: 'Order Meals',
-        href: '/station-hub',
-        art: <ClocheCateringSvg />,
-      },
-    ];
-
-    return (
-      <section className="py-12 sm:py-16">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center gap-4 mb-6">
-            <span className="eyebrow text-[#E8C166] tracking-[0.2em]">
-              Curated Rail Services
-            </span>
-            <div className="h-px flex-1 bg-gradient-to-r from-[#E8C166]/35 to-transparent" />
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-            {darkCards.map((card) => (
-              <div
-                key={card.title}
-                className="glass-card rounded-2xl p-6 flex items-center justify-between gap-4 hover:border-[#E8C166]/45 transition-colors"
-              >
-                <div className="flex flex-col justify-between min-w-0">
-                  <div>
-                    <h2 className="font-display text-lg font-semibold text-[#F8FAFC] mb-1.5">
-                      {card.title}
-                    </h2>
-                    <p className="text-xs leading-relaxed text-slate-300 mb-4">
-                      {card.desc}
-                    </p>
-                  </div>
-                  <Link
-                    href={card.href}
-                    className="inline-flex w-fit items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold border border-[#E8C166]/35 bg-[#E8C166]/10 text-[#E8C166] hover:bg-[#E8C166]/20 transition-colors"
-                  >
-                    <span>{card.cta}</span>
-                    <ArrowRight size={13} />
-                  </Link>
-                </div>
-                {card.art}
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-    );
-  }
-
-  const lightCards = [
+  const cards = [
     {
       title: 'Live Train Status',
       desc: 'Track real-time GPS location, delays, and arriving platform.',
+      cta: 'Check status',
       href: '/pnr-command/4829104821',
-      icon: <LiveTrainSvg />,
+      icon: <LiveTrainSvg isDark={isDark} />,
     },
     {
       title: 'PNR Prediction',
       desc: 'Check waitlist confirmation probability and historical trends.',
+      cta: 'Forecast PNR',
       href: '/pnr-command/4829104821',
-      icon: <PnrPredictionSvg />,
+      icon: <PnrPredictionSvg isDark={isDark} />,
     },
     {
       title: 'Coach Position',
       desc: 'Locate your exact coach position, berth map, and platform stop.',
+      cta: 'View layout',
       href: '/vacancy',
-      icon: <CoachPositionSvg />,
+      icon: <CoachPositionSvg isDark={isDark} />,
     },
   ];
 
   return (
-    <section className="py-12 sm:py-16">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mb-7">
-          <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-[#0F1E3D]">
-            Quick Services
-          </h2>
-          <p className="text-sm text-slate-500 mt-1">
-            Essential utilities for your rail journey
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-          {lightCards.map((card) => (
-            <Link
-              key={card.title}
-              href={card.href}
-              className="premium-card p-6 flex items-start gap-4 group hover:-translate-y-0.5"
+    <>
+      <section className="py-12 sm:py-16">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mb-7">
+            <span
+              className={`eyebrow block mb-1.5 ${
+                isDark ? 'text-[#E8C166]' : 'text-[#B45309]'
+              }`}
             >
-              {card.icon}
-              <div className="min-w-0">
-                <h3 className="text-base font-bold text-[#0F1E3D] group-hover:text-[#2563EB] transition-colors">
-                  {card.title}
-                </h3>
-                <p className="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
-                  {card.desc}
-                </p>
+              {t.railUtilities}
+            </span>
+            <h2
+              className={`text-xl sm:text-2xl font-bold tracking-tight ${
+                isDark ? 'text-[#F8FAFC]' : 'text-[#0F1E3D]'
+              }`}
+            >
+              {t.quickServices}
+            </h2>
+            <p
+              className={`text-sm mt-1 ${
+                isDark ? 'text-slate-300' : 'text-slate-600'
+              }`}
+            >
+              {t.quickServicesSub}
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+            {cards.map((card) => (
+              <Link
+                key={card.title}
+                href={card.href}
+                className="premium-card rail-arrow-hover group relative overflow-hidden p-6 flex items-start gap-4"
+              >
+                <span
+                  aria-hidden="true"
+                  className={`pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent to-transparent opacity-0 transition-opacity duration-200 group-hover:opacity-100 ${
+                    isDark ? 'via-[#E8C166]' : 'via-[#D97706]'
+                  }`}
+                />
+                <div
+                  className={`relative z-[2] shrink-0 rounded-xl border p-2 transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:scale-105 ${
+                    isDark
+                      ? 'bg-[#0B1120]/70 border-[#E8C166]/20'
+                      : 'bg-[#FAF9F6] border-slate-200/80'
+                  }`}
+                >
+                  {card.icon}
+                </div>
+                <div className="relative z-[2] min-w-0 flex-1">
+                  <h3
+                    className={`text-base font-bold tracking-tight ${
+                      isDark ? 'text-[#F8FAFC]' : 'text-[#0F1E3D]'
+                    }`}
+                  >
+                    {card.title}
+                  </h3>
+                  <p
+                    className={`text-xs sm:text-sm mt-1 leading-relaxed ${
+                      isDark ? 'text-slate-300' : 'text-slate-600'
+                    }`}
+                  >
+                    {card.desc}
+                  </p>
+                  <span
+                    className={`mt-3 inline-flex items-center gap-1.5 text-xs font-semibold transition-colors ${
+                      isDark
+                        ? 'text-[#E8C166] group-hover:text-[#F3D58D]'
+                        : 'text-[#0F1E3D] group-hover:text-[#B45309]'
+                    }`}
+                  >
+                    <span>{card.cta}</span>
+                    <ArrowRight
+                      size={13}
+                      className={`rail-arrow ${isDark ? 'text-[#E8C166]' : 'text-[#D97706]'}`}
+                    />
+                  </span>
+                </div>
+              </Link>
+            ))}
+
+            <button
+              type="button"
+              onClick={() => setUtsOpen(true)}
+              className="premium-card rail-arrow-hover group relative overflow-hidden p-6 flex items-start gap-4 text-left cursor-pointer"
+            >
+              <span
+                aria-hidden="true"
+                className={`pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent to-transparent opacity-0 transition-opacity duration-200 group-hover:opacity-100 ${
+                  isDark ? 'via-[#E8C166]' : 'via-[#D97706]'
+                }`}
+              />
+              <div
+                className={`relative z-[2] shrink-0 rounded-xl border p-2 transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:scale-105 ${
+                  isDark
+                    ? 'bg-[#0B1120]/70 border-[#E8C166]/20'
+                    : 'bg-[#FAF9F6] border-slate-200/80'
+                }`}
+              >
+                <UtsTicketSvg isDark={isDark} />
               </div>
-            </Link>
-          ))}
+              <div className="relative z-[2] min-w-0 flex-1">
+                <h3
+                  className={`text-base font-bold tracking-tight ${
+                    isDark ? 'text-[#F8FAFC]' : 'text-[#0F1E3D]'
+                  }`}
+                >
+                  UTS &amp; Platform Pass
+                </h3>
+                <p
+                  className={`text-xs sm:text-sm mt-1 leading-relaxed ${
+                    isDark ? 'text-slate-300' : 'text-slate-600'
+                  }`}
+                >
+                  Instant paperless platform &amp; unreserved QR tickets with 3% R-Wallet bonus.
+                </p>
+                <span
+                  className={`mt-3 inline-flex items-center gap-1.5 text-xs font-semibold transition-colors ${
+                    isDark
+                      ? 'text-[#E8C166] group-hover:text-[#F3D58D]'
+                      : 'text-[#0F1E3D] group-hover:text-[#B45309]'
+                  }`}
+                >
+                  <span>Issue QR ticket</span>
+                  <ArrowRight
+                    size={13}
+                    className={`rail-arrow ${isDark ? 'text-[#E8C166]' : 'text-[#D97706]'}`}
+                  />
+                </span>
+              </div>
+            </button>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+
+      <UtsTicketDrawer open={utsOpen} onClose={() => setUtsOpen(false)} />
+    </>
   );
 }

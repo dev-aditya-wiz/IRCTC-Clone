@@ -83,7 +83,7 @@ export function CoachBerthSelector({
           !matchesFilter && 'opacity-35',
           isSelected
             ? isDark
-              ? 'bg-[#16284C] text-[#F8FAFC] border-2 border-[#E8C166] shadow-[0_6px_18px_rgba(232,193,102,0.2)] cursor-pointer'
+              ? 'bg-[#16284C] text-[#F8FAFC] border border-[#E8C166] ring-1 ring-[#E8C166]/45 shadow-[0_6px_18px_rgba(232,193,102,0.2)] cursor-pointer'
               : 'bg-[#0F1E3D] text-white border border-[#0F1E3D] shadow-sm cursor-pointer'
             : isUnavailable
               ? isDark
@@ -171,10 +171,10 @@ export function CoachBerthSelector({
 
         <span
           className={cn(
-            'inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold',
+            'inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-semibold',
             isDark
-              ? 'bg-[#E8C166]/10 text-[#E8C166] border border-[#E8C166]/25'
-              : 'bg-slate-100 text-slate-600'
+              ? 'bg-[#E8C166]/10 text-[#E8C166] border-[#E8C166]/25'
+              : 'bg-slate-100 text-slate-600 border-transparent'
           )}
         >
           Click any dashed berth to assign
@@ -269,10 +269,10 @@ export function CoachBerthSelector({
           {/* AISLE Divider */}
           <div
             className={cn(
-              'my-3 flex items-center justify-between rounded-lg px-3 py-1.5 text-[10px] font-bold tracking-[0.22em] uppercase',
+              'my-3 flex items-center justify-between rounded-lg border px-3 py-1.5 text-[10px] font-bold tracking-[0.22em] uppercase',
               isDark
-                ? 'bg-[#0B1120]/70 text-slate-400 border border-slate-800'
-                : 'bg-[#F3F4F6] text-slate-400'
+                ? 'bg-[#0B1120]/70 text-slate-400 border-slate-800'
+                : 'bg-[#F3F4F6] text-slate-400 border-transparent'
             )}
           >
             <ArrowLeft size={12} aria-hidden="true" />

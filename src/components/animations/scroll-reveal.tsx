@@ -9,7 +9,7 @@ interface ScrollRevealProps {
   y?: number;
 }
 
-export function ScrollReveal({ children, className = '', delay = 0, y = 20 }: ScrollRevealProps) {
+export function ScrollReveal({ children, className = '', delay = 0, y = 14 }: ScrollRevealProps) {
   const ref = useRef<HTMLDivElement>(null);
   const [isVisible, setIsVisible] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
@@ -22,7 +22,8 @@ export function ScrollReveal({ children, className = '', delay = 0, y = 20 }: Sc
       return;
     }
 
-    if (!ref.current) return;
+    const node = ref.current;
+    if (!node) return;
 
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -31,23 +32,26 @@ export function ScrollReveal({ children, className = '', delay = 0, y = 20 }: Sc
           observer.disconnect();
         }
       },
-      { threshold: 0.1 }
+      { threshold: 0.12 }
     );
 
-    observer.observe(ref.current);
+    observer.observe(node);
     return () => observer.disconnect();
   }, []);
 
   return (
     <div
       ref={ref}
-      className={reducedMotion ? className : `transition-all duration-700 ease-out ${className}`}
+      className={className}
       style={
         reducedMotion
           ? undefined
           : {
               opacity: isVisible ? 1 : 0,
               transform: isVisible ? 'translateY(0)' : `translateY(${y}px)`,
+              transitionProperty: 'opacity, transform',
+              transitionDuration: '520ms',
+              transitionTimingFunction: 'cubic-bezier(0.23, 1, 0.32, 1)',
               transitionDelay: `${delay}s`,
             }
       }

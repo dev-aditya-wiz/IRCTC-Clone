@@ -16,9 +16,9 @@ const NAV_ITEMS = [
   },
   {
     label: 'My Trips',
-    href: '/pass/4238910452',
+    href: '/trips',
     icon: Briefcase,
-    match: (path: string) => path.startsWith('/pass') || path.startsWith('/booking'),
+    match: (path: string) => path.startsWith('/trips') || path.startsWith('/pass') || path.startsWith('/booking'),
   },
   {
     label: 'Live Tracking',

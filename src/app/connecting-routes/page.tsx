@@ -5,22 +5,18 @@ import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import {
   AlertTriangle,
-  Bell,
   ChevronRight,
   Compass,
   MapPin,
   Search,
   Sparkles,
   TrainFront,
-  User,
 } from 'lucide-react';
 
-import { IrctcLogo } from '@/components/IrctcLogo';
-import ThemeToggle from '@/components/ui/ThemeToggle';
+import { PremiumNavbar } from '@/components/ui/PremiumNavbar';
 import { RecommendedJourneyCard } from '@/components/connecting/RecommendedJourneyCard';
 import { SmartAnalyticsSidebar } from '@/components/connecting/SmartAnalyticsSidebar';
 import { VisualRouteMap } from '@/components/connecting/VisualRouteMap';
-import { useAuth } from '@/context/AuthContext';
 import { useTheme } from '@/context/ThemeContext';
 import {
   CONNECTING_ROUTES_PLAN,
@@ -58,7 +54,6 @@ function formatPillDate(iso: string): string {
 function ConnectingRoutesContent() {
   const { theme } = useTheme();
   const isDark = theme === 'dark';
-  const { user } = useAuth();
   const searchParams = useSearchParams();
 
   const fromCode = (searchParams.get('from') || 'NDLS').toUpperCase();
@@ -109,10 +104,6 @@ function ConnectingRoutesContent() {
     [routes, selectedRouteId]
   );
 
-  const displayName = user?.fullName
-    ? `${user.fullName.split(' ')[0]} ${user.fullName.split(' ')[1]?.[0] ?? 'S'}.`
-    : 'Rohan S.';
-
   const directSearchHref = `/search?from=${fromCode}&to=${toCode}&date=${journeyDate}`;
 
   const handleStationGuideClick = () => {
@@ -131,70 +122,62 @@ function ConnectingRoutesContent() {
         isDark ? 'bg-[#0B1120] text-[#F8FAFC]' : 'bg-[#FAF9F6] text-[#0F1E3D]'
       )}
     >
+      <PremiumNavbar />
+
       {/* =====================================================================
-          TOP HEADER BAR (Matches Connecting Trains.png + Dual-Theme Support)
+          SLIM STICKY ROUTE PLANNER SUB-BAR
          ===================================================================== */}
-      <header
+      <div
         className={cn(
-          'sticky top-0 z-40 border-b backdrop-blur-xl transition-colors',
+          'sticky top-16 z-30 border-b backdrop-blur-xl transition-colors',
           isDark
             ? 'bg-[#0B1120]/90 border-[#E8C166]/20'
             : 'bg-white/95 border-[#E5E7EB]'
         )}
       >
         <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-3">
-          {/* Left: Emblem + Planner Title + BETA + Breadcrumb */}
-          <div className="flex items-center gap-3 min-w-0">
-            <Link
-              href="/"
-              aria-label="IRCTC Home"
-              className="shrink-0 transition-transform hover:scale-[1.03]"
-            >
-              <IrctcLogo iconSize={34} showText={false} />
-            </Link>
-
-            <div className="min-w-0">
-              <div className="flex items-center gap-2">
-                <span
-                  className={cn(
-                    'text-[15px] font-extrabold tracking-tight truncate',
-                    isDark ? 'text-[#F8FAFC]' : 'text-[#0F1E3D]'
-                  )}
-                >
-                  IRCTC Smart Route Planner
-                </span>
-                <span
-                  className={cn(
-                    'rounded px-1.5 py-0.5 text-[9.5px] font-bold tracking-wider uppercase border',
-                    isDark
-                      ? 'bg-[#E8C166]/15 border-[#E8C166]/35 text-[#E8C166]'
-                      : 'bg-slate-100 border-slate-200 text-slate-600'
-                  )}
-                >
-                  BETA
-                </span>
-              </div>
-
-              <nav
-                aria-label="Breadcrumb"
+          {/* Left: Planner Title + BETA + Breadcrumb */}
+          <div className="min-w-0">
+            <div className="flex items-center gap-2">
+              <h1
                 className={cn(
-                  'hidden sm:flex items-center gap-1 text-[11px] mt-0.5',
-                  isDark ? 'text-slate-400' : 'text-slate-500'
+                  'text-[14px] font-extrabold tracking-tight truncate',
+                  isDark ? 'text-[#F8FAFC]' : 'text-[#0F1E3D]'
                 )}
               >
-                <Link href="/" className="hover:underline">
-                  Home
-                </Link>
-                <span aria-hidden="true">/</span>
-                <Link href={directSearchHref} className="hover:underline">
-                  Train Booking
-                </Link>
-                <span aria-hidden="true">/</span>
-                <span className={isDark ? 'text-slate-300' : 'text-slate-700'}>
-                  Alternate Route Planner • {fromCode} → {toCode}
-                </span>
-              </nav>
+                Smart Alternate Route &amp; Connecting Trains Planner
+              </h1>
+              <span
+                className={cn(
+                  'rounded px-1.5 py-0.5 text-[9.5px] font-bold tracking-wider uppercase border',
+                  isDark
+                    ? 'bg-[#E8C166]/15 border-[#E8C166]/35 text-[#E8C166]'
+                    : 'bg-slate-100 border-slate-200 text-slate-600'
+                )}
+              >
+                BETA
+              </span>
             </div>
+
+            <nav
+              aria-label="Breadcrumb"
+              className={cn(
+                'hidden sm:flex items-center gap-1 text-[11px] mt-0.5',
+                isDark ? 'text-slate-400' : 'text-slate-500'
+              )}
+            >
+              <Link href="/" className="hover:underline">
+                Home
+              </Link>
+              <span aria-hidden="true">/</span>
+              <Link href={directSearchHref} className="hover:underline">
+                Train Booking
+              </Link>
+              <span aria-hidden="true">/</span>
+              <span className={isDark ? 'text-slate-300' : 'text-slate-700'}>
+                {fromCode} → {toCode}
+              </span>
+            </nav>
           </div>
 
           {/* Center: Inline Search Summary Pill */}
@@ -213,156 +196,79 @@ function ConnectingRoutesContent() {
             </span>
           </Link>
 
-          {/* Right: Sub-Nav Tabs + Bell + ThemeToggle + User Profile */}
-          <div className="flex items-center gap-2 sm:gap-4">
-            <nav
-              aria-label="Route planner sub navigation"
-              className="hidden lg:flex items-center gap-4 text-[13px] shrink-0"
-            >
-              <Link
-                href={directSearchHref}
-                className={cn(
-                  'font-medium transition-colors whitespace-nowrap shrink-0',
-                  isDark
-                    ? 'text-slate-300 hover:text-[#E8C166]'
-                    : 'text-slate-600 hover:text-[#0F1E3D]'
-                )}
-              >
-                Direct Trains
-              </Link>
-
-              <button
-                type="button"
-                onClick={() => setActiveTab('connections')}
-                className={cn(
-                  'pb-0.5 transition-colors whitespace-nowrap shrink-0 cursor-pointer border-b-2',
-                  activeTab === 'connections'
-                    ? isDark
-                      ? 'text-[#E8C166] font-bold border-[#E8C166]'
-                      : 'text-[#0F1E3D] font-bold border-[#0F1E3D]'
-                    : isDark
-                      ? 'text-slate-300 hover:text-[#E8C166] font-medium border-transparent'
-                      : 'text-slate-600 hover:text-[#0F1E3D] font-medium border-transparent'
-                )}
-              >
-                Smart 1-Stop Connections
-              </button>
-
-              <button
-                type="button"
-                onClick={() => {
-                  setActiveTab('nearby');
-                  setShowSmartConnections(true);
-                }}
-                className={cn(
-                  'pb-0.5 transition-colors whitespace-nowrap shrink-0 cursor-pointer border-b-2',
-                  activeTab === 'nearby'
-                    ? isDark
-                      ? 'text-[#E8C166] font-bold border-[#E8C166]'
-                      : 'text-[#0F1E3D] font-bold border-[#0F1E3D]'
-                    : isDark
-                      ? 'text-slate-300 hover:text-[#E8C166] font-medium border-transparent'
-                      : 'text-slate-600 hover:text-[#0F1E3D] font-medium border-transparent'
-                )}
-              >
-                Nearby Stations
-              </button>
-
-              <button
-                type="button"
-                onClick={handleStationGuideClick}
-                className={cn(
-                  'pb-0.5 transition-colors whitespace-nowrap shrink-0 cursor-pointer border-b-2',
-                  activeTab === 'guide'
-                    ? isDark
-                      ? 'text-[#E8C166] font-bold border-[#E8C166]'
-                      : 'text-[#0F1E3D] font-bold border-[#0F1E3D]'
-                    : isDark
-                      ? 'text-slate-300 hover:text-[#E8C166] font-medium border-transparent'
-                      : 'text-slate-600 hover:text-[#0F1E3D] font-medium border-transparent'
-                )}
-              >
-                Station Guide
-              </button>
-            </nav>
-
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
-                aria-label="Route alerts"
-                className={cn(
-                  'flex h-8 w-8 items-center justify-center rounded-full border transition-colors cursor-pointer',
-                  isDark
-                    ? 'border-[#E8C166]/25 bg-[#131C31] text-slate-300 hover:text-[#E8C166]'
-                    : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
-                )}
-              >
-                <Bell size={14} />
-              </button>
-
-              <ThemeToggle />
-
-              <Link
-                href="/login"
-                className={cn(
-                  'hidden sm:flex items-center gap-2 rounded-full border pl-1.5 pr-3 py-1 transition-colors',
-                  isDark
-                    ? 'border-[#E8C166]/25 bg-[#131C31] hover:border-[#E8C166]/55'
-                    : 'border-slate-200 bg-white hover:border-slate-300'
-                )}
-              >
-                <span
-                  className={cn(
-                    'flex h-6 w-6 items-center justify-center rounded-full text-[11px] font-bold',
-                    isDark
-                      ? 'bg-[#E8C166]/20 text-[#E8C166]'
-                      : 'bg-[#0F1E3D] text-white'
-                  )}
-                >
-                  <User size={12} />
-                </span>
-                <span className="leading-none">
-                  <span
-                    className={cn(
-                      'block text-[11.5px] font-bold',
-                      isDark ? 'text-[#F8FAFC]' : 'text-[#0F1E3D]'
-                    )}
-                  >
-                    {displayName}
-                  </span>
-                  <span
-                    className={cn(
-                      'block text-[9.5px] mt-0.5',
-                      isDark ? 'text-[#E8C166]' : 'text-slate-500'
-                    )}
-                  >
-                    IRCTC Premium
-                  </span>
-                </span>
-              </Link>
-            </div>
-          </div>
-        </div>
-
-        {/* Centered Sub-Header Title Bar */}
-        <div
-          className={cn(
-            'border-t py-2 px-4 text-center',
-            isDark
-              ? 'border-[#E8C166]/10 bg-[#0B1120]/60'
-              : 'border-slate-100 bg-[#FAF9F6]/90'
-          )}
-        >
-          <h1
-            className={cn(
-              'text-sm sm:text-[15px] font-bold tracking-tight',
-              isDark ? 'text-[#F8FAFC]' : 'text-[#0F1E3D]'
-            )}
+          {/* Right: Sub-Nav Tabs */}
+          <nav
+            aria-label="Route planner sub navigation"
+            className="hidden lg:flex items-center gap-4 text-[13px] shrink-0"
           >
-            Smart Alternate Route &amp; Connecting Trains Planner
-          </h1>
+            <Link
+              href={directSearchHref}
+              className={cn(
+                'font-medium transition-colors whitespace-nowrap shrink-0',
+                isDark
+                  ? 'text-slate-300 hover:text-[#E8C166]'
+                  : 'text-slate-600 hover:text-[#0F1E3D]'
+              )}
+            >
+              Direct Trains
+            </Link>
+
+            <button
+              type="button"
+              onClick={() => setActiveTab('connections')}
+              className={cn(
+                'pb-0.5 transition-colors whitespace-nowrap shrink-0 cursor-pointer border-b-2',
+                activeTab === 'connections'
+                  ? isDark
+                    ? 'text-[#E8C166] font-bold border-[#E8C166]'
+                    : 'text-[#0F1E3D] font-bold border-[#0F1E3D]'
+                  : isDark
+                    ? 'text-slate-300 hover:text-[#E8C166] font-medium border-transparent'
+                    : 'text-slate-600 hover:text-[#0F1E3D] font-medium border-transparent'
+              )}
+            >
+              Smart 1-Stop Connections
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                setActiveTab('nearby');
+                setShowSmartConnections(true);
+              }}
+              className={cn(
+                'pb-0.5 transition-colors whitespace-nowrap shrink-0 cursor-pointer border-b-2',
+                activeTab === 'nearby'
+                  ? isDark
+                    ? 'text-[#E8C166] font-bold border-[#E8C166]'
+                    : 'text-[#0F1E3D] font-bold border-[#0F1E3D]'
+                  : isDark
+                    ? 'text-slate-300 hover:text-[#E8C166] font-medium border-transparent'
+                    : 'text-slate-600 hover:text-[#0F1E3D] font-medium border-transparent'
+              )}
+            >
+              Nearby Stations
+            </button>
+
+            <button
+              type="button"
+              onClick={handleStationGuideClick}
+              className={cn(
+                'pb-0.5 transition-colors whitespace-nowrap shrink-0 cursor-pointer border-b-2',
+                activeTab === 'guide'
+                  ? isDark
+                    ? 'text-[#E8C166] font-bold border-[#E8C166]'
+                    : 'text-[#0F1E3D] font-bold border-[#0F1E3D]'
+                  : isDark
+                    ? 'text-slate-300 hover:text-[#E8C166] font-medium border-transparent'
+                    : 'text-slate-600 hover:text-[#0F1E3D] font-medium border-transparent'
+              )}
+            >
+              Station Guide
+            </button>
+          </nav>
         </div>
-      </header>
+      </div>
 
       {/* =====================================================================
           MAIN WORKSPACE

@@ -229,6 +229,14 @@ export function CommandFinder({
                 <span>1-Click Tatkal Booking · 12952 Mumbai Rajdhani</span>
               </Command.Item>
               <Command.Item
+                value="My Trips Refunds TDR and R-Wallet"
+                onSelect={() => navigate('/trips')}
+                className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm cursor-pointer aria-selected:bg-slate-100 dark:aria-selected:bg-white/10"
+              >
+                <Ticket size={15} className="text-[#D97706] dark:text-[#E8C166]" />
+                <span>My Trips, Live Refunds, TDR &amp; R-Wallet</span>
+              </Command.Item>
+              <Command.Item
                 value="Smart PNR Command Center 4829104821"
                 onSelect={() => navigate('/pnr-command/4829104821')}
                 className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm cursor-pointer aria-selected:bg-slate-100 dark:aria-selected:bg-white/10"

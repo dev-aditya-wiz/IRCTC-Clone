@@ -172,10 +172,10 @@ function TrainCard({
           </h2>
           <span
             className={cn(
-              'inline-flex items-center rounded px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider',
+              'inline-flex items-center rounded border px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider',
               isDark
-                ? 'bg-[#D96B27]/90 text-white border border-[#E8C166]/30'
-                : 'bg-[#D96B27] text-white'
+                ? 'bg-[#D96B27]/90 text-white border-[#E8C166]/30'
+                : 'bg-[#D96B27] text-white border-transparent'
             )}
           >
             {train.typeTag}
@@ -596,7 +596,7 @@ function SearchPageContent() {
       {/* Sticky Route Summary Sub-Bar matching Train_Info.png */}
       <div
         className={cn(
-          'sticky top-16 dark:top-[109px] z-30 border-b backdrop-blur-xl transition-colors',
+          'sticky top-16 z-30 border-b backdrop-blur-xl transition-colors',
           isDark
             ? 'bg-[#0D1528]/95 border-[#E8C166]/20'
             : 'bg-white/95 border-[#E5E7EB]'
@@ -971,7 +971,7 @@ function SearchPageContent() {
               />
               <div className="mt-1 flex items-center justify-between text-[11px] font-medium tabular-nums text-slate-400">
                 <span>15h</span>
-                <span className={isDark ? 'text-[#E8C166]' : 'text-[#0F1E3D] font-semibold'}>
+                <span className={cn('font-semibold', isDark ? 'text-[#E8C166]' : 'text-[#0F1E3D]')}>
                   15h 40m – {maxDurationHours}h
                 </span>
                 <span>24h</span>
