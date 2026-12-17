@@ -25,12 +25,14 @@ import {
 import { Toaster, toast } from 'sonner';
 
 import { PremiumNavbar } from '@/components/ui/PremiumNavbar';
+import { SmartInfoDisplayBoard } from '@/components/ui/SmartInfoDisplayBoard';
 import { InstantReserveModal } from '@/components/station-hub/InstantReserveModal';
 import { MyBookingsModal } from '@/components/station-hub/MyBookingsModal';
 import { UtsTicketDrawer } from '@/components/uts/UtsTicketDrawer';
 import { StationConcourseIllustration } from '@/components/station-hub/StationConcourseIllustration';
 import { StationServiceIcon } from '@/components/station-hub/StationServiceIcon';
 import { useAuth } from '@/context/AuthContext';
+import { useLanguage } from '@/context/LanguageContext';
 import { useTheme } from '@/context/ThemeContext';
 import {
   CHECKIN_TIME_OPTIONS,
@@ -80,6 +82,7 @@ function renderFeatureIcon(iconKey: FeatureIconKey) {
 
 function StationHubContent() {
   const { theme } = useTheme();
+  const { t } = useLanguage();
   const { user } = useAuth();
   const isDark = theme === 'dark';
   const searchParams = useSearchParams();
@@ -102,6 +105,7 @@ function StationHubContent() {
   const [reserveModalOpen, setReserveModalOpen] = useState(false);
   const [myBookingsOpen, setMyBookingsOpen] = useState(false);
   const [utsDrawerOpen, setUtsDrawerOpen] = useState(false);
+  const [platformDisplayMode, setPlatformDisplayMode] = useState(false);
   const [bookings, setBookings] = useState<StationHubBookingRecord[]>([]);
 
   const servicesSectionRef = useRef<HTMLElement | null>(null);
@@ -600,21 +604,94 @@ function StationHubContent() {
             </p>
           </div>
 
-          {highlightedCategory && (
-            <button
-              type="button"
-              onClick={() => setHighlightedCategory(null)}
+          <div className="flex flex-wrap items-center gap-3 self-start sm:self-auto">
+            <label
               className={cn(
-                'self-start sm:self-auto rounded-full border px-3 py-1 text-xs font-semibold cursor-pointer transition-colors',
-                isDark
-                  ? 'border-[#F5C451]/35 text-[#F5C451] hover:bg-white/5'
-                  : 'border-[#DCE5F2] text-[#435574] hover:bg-white'
+                'inline-flex items-center gap-2 rounded-full border px-3 py-1.5 cursor-pointer select-none whitespace-nowrap transition-colors',
+                platformDisplayMode
+                  ? isDark
+                    ? 'border-[#F5C451]/60 bg-[#F5C451]/12'
+                    : 'border-[#1D5BFF]/40 bg-blue-50/70'
+                  : isDark
+                    ? 'border-white/15 bg-[#0E1A33]'
+                    : 'border-[#DCE5F2] bg-white'
               )}
             >
-              Show All Amenities
-            </button>
-          )}
+              <span
+                className={cn(
+                  'text-xs font-bold tracking-tight',
+                  platformDisplayMode
+                    ? isDark
+                      ? 'text-[#F5C451]'
+                      : 'text-[#1D5BFF]'
+                    : isDark
+                      ? 'text-slate-300'
+                      : 'text-[#435574]'
+                )}
+              >
+                {t.platformDisplayMode}
+              </span>
+              <button
+                type="button"
+                role="switch"
+                aria-checked={platformDisplayMode}
+                aria-label={t.platformDisplayMode}
+                onClick={() => setPlatformDisplayMode((v) => !v)}
+                className={cn(
+                  'relative inline-flex h-5 w-9 shrink-0 items-center rounded-full p-0.5 transition-colors cursor-pointer',
+                  platformDisplayMode
+                    ? isDark
+                      ? 'bg-[#F5C451]'
+                      : 'bg-[#1D5BFF]'
+                    : isDark
+                      ? 'bg-slate-700'
+                      : 'bg-slate-300'
+                )}
+              >
+                <span
+                  className={cn(
+                    'pointer-events-none block h-4 w-4 rounded-full bg-white shadow-xs transition-transform duration-200',
+                    platformDisplayMode ? 'translate-x-4' : 'translate-x-0',
+                    isDark && platformDisplayMode && 'bg-[#060D1F]'
+                  )}
+                />
+              </button>
+            </label>
+
+            {highlightedCategory && (
+              <button
+                type="button"
+                onClick={() => setHighlightedCategory(null)}
+                className={cn(
+                  'rounded-full border px-3 py-1.5 text-xs font-semibold cursor-pointer transition-colors',
+                  isDark
+                    ? 'border-[#F5C451]/35 text-[#F5C451] hover:bg-white/5'
+                    : 'border-[#DCE5F2] text-[#435574] hover:bg-white'
+                )}
+              >
+                Show All Amenities
+              </button>
+            )}
+          </div>
         </div>
+
+        {platformDisplayMode && (
+          <div className="mb-7">
+            <SmartInfoDisplayBoard
+              trainNumber="12952"
+              trainName="Mumbai Rajdhani Express"
+              routeLabel={`Arriving at ${selectedStation.name} (${selectedStation.code})`}
+              nextStation={`${selectedStation.name} (${selectedStation.code})`}
+              etaTime="14:54"
+              initialCountdownSeconds={28 * 60}
+              platformNumber={selectedStation.code === 'NDLS' ? '1' : '4'}
+              coachCode="B4"
+              escalatorDistanceMeters={35}
+              connectingHref={`/connecting-routes?from=${selectedStation.code}&to=MMCT`}
+              isDark={isDark}
+            />
+          </div>
+        )}
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {STATION_HUB_SERVICES.map((service) => {

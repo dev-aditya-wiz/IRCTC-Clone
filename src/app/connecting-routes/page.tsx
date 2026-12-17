@@ -134,7 +134,7 @@ function ConnectingRoutesContent() {
             : 'bg-white/95 border-[#DCE5F2]'
         )}
       >
-        <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-3">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-3">
           {/* Left: Planner Title + BETA + Breadcrumb */}
           <div className="min-w-0">
             <div className="flex items-center gap-2">
@@ -272,7 +272,7 @@ function ConnectingRoutesContent() {
       {/* =====================================================================
           MAIN WORKSPACE
          ===================================================================== */}
-      <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-8 py-5 space-y-5">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-5 space-y-5">
         {/* Mobile Sub-Nav Pills */}
         <div className="flex lg:hidden items-center gap-2 overflow-x-auto no-scrollbar pb-1">
           <Link

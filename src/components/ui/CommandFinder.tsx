@@ -111,7 +111,7 @@ function parseNaturalQuery(raw: string, currentTheme: 'light' | 'dark'): ParsedI
     return {
       kind: 'theme',
       label: 'Switch to Light Mode',
-      subtitle: 'NextGen Clean (#FAF9F6 warm canvas & #0F1E3D railway navy)',
+      subtitle: 'NextGen Clean (#F4F7FC warm canvas & #0F1E3D railway navy)',
       target: 'light',
       badge: 'Theme',
     };
@@ -405,7 +405,7 @@ export function CommandFinder({
                       className={`mt-1 flex items-center justify-between gap-3 rounded-xl px-3 py-2.5 text-sm cursor-pointer ${
                         isDark
                           ? 'bg-[#E8C166]/15 text-[#F8FAFC] aria-selected:bg-[#E8C166]/25'
-                          : 'bg-[#FAF9F6] text-[#0F1E3D] border border-[#D97706]/30 aria-selected:bg-amber-50'
+                          : 'bg-[#F4F7FC] text-[#0F1E3D] border border-[#D97706]/30 aria-selected:bg-amber-50'
                       }`}
                     >
                       <div className="flex items-center gap-3 min-w-0">
@@ -558,7 +558,7 @@ export function CommandFinder({
 
               <div
                 className={`px-4 py-2.5 border-t text-[11px] flex flex-wrap items-center justify-between gap-2 text-[var(--text-muted)] ${
-                  isDark ? 'border-[#E8C166]/15 bg-[#0B1120]/70' : 'border-slate-100 bg-[#FAF9F6]'
+                  isDark ? 'border-[#E8C166]/15 bg-[#0B1120]/70' : 'border-slate-100 bg-[#F4F7FC]'
                 }`}
               >
                 <span>IRCTC Travel Command Bar</span>

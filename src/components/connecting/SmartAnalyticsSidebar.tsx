@@ -51,7 +51,7 @@ export const SmartAnalyticsSidebar: React.FC<SmartAnalyticsSidebarProps> = ({
             'mt-3.5 flex items-center justify-between gap-3 rounded-xl border p-3.5',
             isDark
               ? 'bg-[#0B1120]/55 border-[#E8C166]/15'
-              : 'bg-[#FAF9F6] border-slate-200/80'
+              : 'bg-[#F4F7FC] border-slate-200/80'
           )}
         >
           <div className="flex items-start gap-2.5">
@@ -128,7 +128,7 @@ export const SmartAnalyticsSidebar: React.FC<SmartAnalyticsSidebarProps> = ({
             'mt-3 rounded-xl border p-3.5',
             isDark
               ? 'bg-[#0B1120]/55 border-[#E8C166]/15'
-              : 'bg-[#FAF9F6] border-slate-200/80'
+              : 'bg-[#F4F7FC] border-slate-200/80'
           )}
         >
           <div className="flex items-start gap-2.5">
@@ -203,7 +203,7 @@ export const SmartAnalyticsSidebar: React.FC<SmartAnalyticsSidebarProps> = ({
                       : 'bg-blue-50/60 border-[#2563EB] shadow-[0_0_0_1px_rgba(37,99,235,0.2)]'
                     : isDark
                       ? 'bg-[#0B1120]/50 border-slate-700/60 hover:border-[#E8C166]/45'
-                      : 'bg-[#FAF9F6] border-slate-200/90 hover:border-slate-300 hover:bg-slate-50'
+                      : 'bg-[#F4F7FC] border-slate-200/90 hover:border-slate-300 hover:bg-slate-50'
                 )}
               >
                 <div className="flex items-start justify-between gap-2">
@@ -306,7 +306,7 @@ export const SmartAnalyticsSidebar: React.FC<SmartAnalyticsSidebarProps> = ({
                 'inline-flex items-center rounded-md px-2 py-0.5 text-[11px] font-medium border',
                 isDark
                   ? 'bg-[#0B1120]/60 border-[#E8C166]/20 text-slate-200'
-                  : 'bg-[#FAF9F6] border-slate-200 text-slate-700'
+                  : 'bg-[#F4F7FC] border-slate-200 text-slate-700'
               )}
             >
               {item}

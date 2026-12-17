@@ -161,7 +161,7 @@ export const ECateringSection: React.FC<ECateringSectionProps> = ({
             'inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium shrink-0 self-start',
             isDark
               ? 'bg-[#0B1120]/70 border-[#E8C166]/30 text-slate-200'
-              : 'bg-[#FAF9F6] border-slate-200 text-[#0F1E3D]'
+              : 'bg-[#F4F7FC] border-slate-200 text-[#0F1E3D]'
           )}
         >
           <Clock size={13} className={isDark ? 'text-[#E8C166]' : 'text-[#D97706]'} />
@@ -288,7 +288,7 @@ export const ECateringSection: React.FC<ECateringSectionProps> = ({
                         : 'bg-[#0F1E3D] text-white ring-1 ring-[#D97706]/50'
                       : isDark
                         ? 'bg-[#1E293B] border border-[#E8C166]/35 text-[#E8C166] hover:bg-[#E8C166]/15'
-                        : 'bg-[#FAF9F6] border border-[#0F1E3D]/20 text-[#0F1E3D] hover:bg-[#0F1E3D] hover:text-white'
+                        : 'bg-[#F4F7FC] border border-[#0F1E3D]/20 text-[#0F1E3D] hover:bg-[#0F1E3D] hover:text-white'
                   )}
                 >
                   {isSelected ? '✓ Added' : '1-Tap Order'}
@@ -305,7 +305,7 @@ export const ECateringSection: React.FC<ECateringSectionProps> = ({
           'sticky bottom-0 z-10 px-5 py-3 border-t flex flex-col sm:flex-row sm:items-center justify-between gap-3 backdrop-blur-md',
           isDark
             ? 'bg-[#0B1120]/90 border-[#E8C166]/20'
-            : 'bg-[#FAF9F6]/95 border-slate-200/80'
+            : 'bg-[#F4F7FC]/95 border-slate-200/80'
         )}
       >
         <div className="flex flex-wrap items-center gap-3">

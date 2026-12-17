@@ -133,7 +133,7 @@ export const VisualRouteMap: React.FC<VisualRouteMapProps> = ({
               'inline-flex items-center rounded-full p-0.5 border transition-colors',
               isDark
                 ? 'bg-[#0B1120] border-[#E8C166]/25'
-                : 'bg-[#FAF9F6] border-[#0F1E3D]/15'
+                : 'bg-[#F4F7FC] border-[#0F1E3D]/15'
             )}
           >
             <button
@@ -145,7 +145,7 @@ export const VisualRouteMap: React.FC<VisualRouteMapProps> = ({
                 mapMode === 'corridor'
                   ? isDark
                     ? 'bg-[#E8C166] text-[#0B1120] shadow-sm'
-                    : 'bg-[#0F1E3D] text-[#FAF9F6] shadow-sm'
+                    : 'bg-[#0F1E3D] text-[#F4F7FC] shadow-sm'
                   : isDark
                     ? 'text-slate-300 hover:text-[#E8C166]'
                     : 'text-[#0F1E3D]/70 hover:text-[#0F1E3D]'
@@ -172,7 +172,7 @@ export const VisualRouteMap: React.FC<VisualRouteMapProps> = ({
                 mapMode === 'google'
                   ? isDark
                     ? 'bg-[#E8C166] text-[#0B1120] shadow-sm'
-                    : 'bg-[#0F1E3D] text-[#FAF9F6] shadow-sm'
+                    : 'bg-[#0F1E3D] text-[#F4F7FC] shadow-sm'
                   : isDark
                     ? 'text-slate-300 hover:text-[#E8C166]'
                     : 'text-[#0F1E3D]/70 hover:text-[#0F1E3D]'
@@ -201,7 +201,7 @@ export const VisualRouteMap: React.FC<VisualRouteMapProps> = ({
               'inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold border transition-colors whitespace-nowrap',
               isDark
                 ? 'bg-[#0B1120]/80 border-[#E8C166]/30 text-[#E8C166] hover:bg-[#E8C166]/10 hover:border-[#E8C166]'
-                : 'bg-[#FAF9F6] border-[#D97706]/35 text-[#0F1E3D] hover:bg-[#D97706]/10 hover:border-[#D97706]'
+                : 'bg-[#F4F7FC] border-[#D97706]/35 text-[#0F1E3D] hover:bg-[#D97706]/10 hover:border-[#D97706]'
             )}
           >
             <span>Open in Google Maps</span>
@@ -219,7 +219,7 @@ export const VisualRouteMap: React.FC<VisualRouteMapProps> = ({
           <div
             className={cn(
               'relative w-full overflow-hidden rounded-xl border',
-              isDark ? 'border-[#E8C166]/20 bg-[#0B1120]' : 'border-[#0F1E3D]/15 bg-[#FAF9F6]'
+              isDark ? 'border-[#E8C166]/20 bg-[#0B1120]' : 'border-[#0F1E3D]/15 bg-[#F4F7FC]'
             )}
           >
             <iframe
@@ -243,7 +243,7 @@ export const VisualRouteMap: React.FC<VisualRouteMapProps> = ({
                 'absolute bottom-3 left-1/2 -translate-x-1/2 z-10 max-w-[calc(100%-1.5rem)] flex items-center gap-1.5 rounded-full px-2 py-1.5 border backdrop-blur-md shadow-lg overflow-x-auto',
                 isDark
                   ? 'bg-[#0B1120]/90 border-[#E8C166]/30'
-                  : 'bg-[#FAF9F6]/95 border-[#0F1E3D]/15'
+                  : 'bg-[#F4F7FC]/95 border-[#0F1E3D]/15'
               )}
             >
               <span
@@ -267,7 +267,7 @@ export const VisualRouteMap: React.FC<VisualRouteMapProps> = ({
                       isActive
                         ? isDark
                           ? 'bg-[#E8C166] text-[#0B1120] shadow-sm'
-                          : 'bg-[#0F1E3D] text-[#FAF9F6] shadow-sm ring-1 ring-[#D97706]/50'
+                          : 'bg-[#0F1E3D] text-[#F4F7FC] shadow-sm ring-1 ring-[#D97706]/50'
                         : isDark
                           ? 'text-slate-200 hover:bg-white/10 hover:text-[#E8C166]'
                           : 'text-[#0F1E3D]/80 hover:bg-[#0F1E3D]/10'

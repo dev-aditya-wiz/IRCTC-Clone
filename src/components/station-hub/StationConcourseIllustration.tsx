@@ -472,7 +472,7 @@ export function StationConcourseIllustration({
         className={`absolute inset-0 transition-colors duration-500 ${
           isDark
             ? 'bg-gradient-to-br from-[#0E172A] via-[#131D36] to-[#0B1120]'
-            : 'bg-gradient-to-br from-[#FAF9F6] via-[#F7EFE4] to-[#EEDBC3]'
+            : 'bg-gradient-to-br from-[#F4F7FC] via-[#F7EFE4] to-[#EEDBC3]'
         }`}
       />
 
@@ -491,7 +491,7 @@ export function StationConcourseIllustration({
         webglReady && <div ref={containerRef} className="absolute inset-0 h-full w-full" />
       )}
 
-      {/* Smooth horizontal & bottom fade into #FAF9F6 / #0B1120 */}
+      {/* Smooth horizontal & bottom fade into #F4F7FC / #0B1120 */}
       <div
         className={`absolute inset-0 ${
           isDark
@@ -503,7 +503,7 @@ export function StationConcourseIllustration({
         className={`absolute inset-x-0 bottom-0 h-16 ${
           isDark
             ? 'bg-gradient-to-t from-[#0B1120] to-transparent'
-            : 'bg-gradient-to-t from-[#FAF9F6]/90 to-transparent'
+            : 'bg-gradient-to-t from-[#F4F7FC]/90 to-transparent'
         }`}
       />
     </div>

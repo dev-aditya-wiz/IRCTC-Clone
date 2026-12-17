@@ -199,7 +199,7 @@ export default function VacancyPage() {
             : 'bg-white/95 border-[#DCE5F2]'
         )}
       >
-        <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8 h-12 flex items-center justify-between gap-4">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 h-12 flex items-center justify-between gap-4">
           <span
             className={cn(
               'text-[13.5px] font-semibold truncate',
@@ -253,7 +253,7 @@ export default function VacancyPage() {
       {/* =====================================================================
           MAIN WORKSPACE
          ===================================================================== */}
-      <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8 py-6 sm:py-7 space-y-5">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-6 sm:py-7 space-y-5">
         {/* Train Header + CHART PREPARED Pill */}
         <section aria-label="Train summary">
           <div className="flex flex-wrap items-center gap-3">

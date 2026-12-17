@@ -37,7 +37,7 @@ export function PerforatedTearLine({
           '-ml-3.5 h-7 w-7 rounded-full border shrink-0',
           isDark
             ? 'bg-[#0B1120] border-[#E8C166]/30'
-            : 'bg-[#FAF9F6] border-slate-200'
+            : 'bg-[#F4F7FC] border-slate-200'
         )}
       />
       <div
@@ -53,7 +53,7 @@ export function PerforatedTearLine({
           '-mr-3.5 h-7 w-7 rounded-full border shrink-0',
           isDark
             ? 'bg-[#0B1120] border-[#E8C166]/30'
-            : 'bg-[#FAF9F6] border-slate-200'
+            : 'bg-[#F4F7FC] border-slate-200'
         )}
       />
     </div>
@@ -106,7 +106,7 @@ export function PassActionStrip({
     'flex flex-col items-center justify-center gap-1 rounded-xl border px-2 py-2 text-[10.5px] font-bold transition-colors cursor-pointer text-center',
     isDark
       ? 'border-[#E8C166]/20 bg-[#0B1120]/70 text-slate-200 hover:border-[#E8C166]/50 hover:text-[#E8C166]'
-      : 'border-slate-200 bg-[#FAF9F6] text-[#0F1E3D] hover:bg-slate-100/80 hover:border-slate-300'
+      : 'border-slate-200 bg-[#F4F7FC] text-[#0F1E3D] hover:bg-slate-100/80 hover:border-slate-300'
   );
 
   return (
@@ -304,7 +304,7 @@ export function TactileBoardingPass({
               key={cell.label}
               className={cn(
                 'px-2.5 py-2',
-                isDark ? 'bg-[#0B1120]/85' : 'bg-[#FAF9F6]'
+                isDark ? 'bg-[#0B1120]/85' : 'bg-[#F4F7FC]'
               )}
             >
               <span

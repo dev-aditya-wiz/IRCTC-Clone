@@ -57,6 +57,37 @@ export interface TranslationDictionary {
   railUtilities: string;
   quickServices: string;
   quickServicesSub: string;
+  // Search SBB Upgrades
+  searchOnTime: string;
+  searchComfortLabel: string;
+  filterPowerSockets: string;
+  filterPantryCatering: string;
+  filterHighPunctuality: string;
+  filterDirectFastest: string;
+  occupancyLow: string;
+  occupancyModerate: string;
+  occupancyHigh: string;
+  // Booking Master List & Guest Preview
+  guestPreviewBadge: string;
+  masterListLabel: string;
+  addFamilyPair: string;
+  // SID Platform Display Mode
+  platformDisplayMode: string;
+  sidBoardBadge: string;
+  sidEtaCountdown: string;
+  sidPlatformLabel: string;
+  sidCoachEscalator: string;
+  sidSimulateDelay: string;
+  sidResetOnTime: string;
+  sidDisruptionTitle: string;
+  sidDisruptionNote: string;
+  sidViewConnections: string;
+  sidOnTimeProtected: string;
+  // Home Resume / Quick-Jump Strip
+  resumeActivePnr: string;
+  openLiveBoard: string;
+  reverseReturnJourney: string;
+  tatkalWindowLabel: string;
 }
 
 export const TRANSLATIONS: Record<LanguageCode, TranslationDictionary> = {
@@ -98,6 +129,34 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDictionary> = {
     railUtilities: 'Rail Utilities',
     quickServices: 'Quick Services',
     quickServicesSub: 'Essential utilities for your rail journey',
+    searchOnTime: 'On-Time',
+    searchComfortLabel: 'Onboard Comfort:',
+    filterPowerSockets: 'Power Sockets',
+    filterPantryCatering: 'Pantry / E-Catering',
+    filterHighPunctuality: 'High Punctuality >90%',
+    filterDirectFastest: 'Direct / Fastest',
+    occupancyLow: 'Low',
+    occupancyModerate: 'Moderate',
+    occupancyHigh: 'High',
+    guestPreviewBadge: 'Guest Preview Ready · Zero Login Wall',
+    masterListLabel: '1-Tap Saved Master List:',
+    addFamilyPair: 'Add Family Pair',
+    platformDisplayMode: 'Platform Display Mode',
+    sidBoardBadge: 'SMART INFORMATION DISPLAY',
+    sidEtaCountdown: 'ETA Countdown',
+    sidPlatformLabel: 'Platform',
+    sidCoachEscalator: 'Coach B4 → 35m to Escalator',
+    sidSimulateDelay: 'Simulate +18m Delay',
+    sidResetOnTime: 'Reset On-Time',
+    sidDisruptionTitle: 'Smart Disruption & Next-Best-Connection',
+    sidDisruptionNote:
+      'Train running 18 mins behind schedule. Protected onward connection available via Vadodara / Surat.',
+    sidViewConnections: 'View Next-Best Connection',
+    sidOnTimeProtected: 'On Time · All Connections Protected',
+    resumeActivePnr: 'Active PNR',
+    openLiveBoard: 'Live Coach & Platform',
+    reverseReturnJourney: 'Reverse Return Journey',
+    tatkalWindowLabel: 'Tatkal Window',
   },
   hi: {
     trains: 'ट्रेनें',
@@ -137,6 +196,34 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDictionary> = {
     railUtilities: 'रेल सेवाएं',
     quickServices: 'त्वरित सेवाएं',
     quickServicesSub: 'आपकी रेल यात्रा के लिए आवश्यक डिजिटल सुविधाएं',
+    searchOnTime: 'समय पर',
+    searchComfortLabel: 'ऑनबोर्ड सुविधाएं:',
+    filterPowerSockets: 'पावर सॉकेट',
+    filterPantryCatering: 'पेंट्री / ई-कैटरिंग',
+    filterHighPunctuality: 'उच्च समयपालन >90%',
+    filterDirectFastest: 'डायरेक्ट / सबसे तेज़',
+    occupancyLow: 'कम भीड़',
+    occupancyModerate: 'मध्यम',
+    occupancyHigh: 'अधिक भीड़',
+    guestPreviewBadge: 'गेस्ट प्रीव्यू उपलब्ध · बिना लॉगिन बाधा',
+    masterListLabel: '1-टैप सेव्ड मास्टर लिस्ट:',
+    addFamilyPair: 'फैमिली पेयर जोड़ें',
+    platformDisplayMode: 'प्लेटफॉर्म डिस्प्ले मोड',
+    sidBoardBadge: 'स्मार्ट स्टेशन डिस्प्ले',
+    sidEtaCountdown: 'आगमन उलटी गिनती',
+    sidPlatformLabel: 'प्लेटफॉर्म',
+    sidCoachEscalator: 'कोच B4 → एस्केलेटर 35m',
+    sidSimulateDelay: '+18m देरी टेस्ट करें',
+    sidResetOnTime: 'समय पर रीसेट करें',
+    sidDisruptionTitle: 'स्मार्ट व्यवधान और अगला श्रेष्ठ कनेक्शन',
+    sidDisruptionNote:
+      'ट्रेन 18 मिनट देरी से चल रही है। वडोदरा / सूरत से सुरक्षित अगली कनेक्टिंग ट्रेन उपलब्ध है।',
+    sidViewConnections: 'अगला कनेक्शन देखें',
+    sidOnTimeProtected: 'समय पर · सभी कनेक्शन सुरक्षित',
+    resumeActivePnr: 'सक्रिय PNR',
+    openLiveBoard: 'लाइव कोच व प्लेटफॉर्म',
+    reverseReturnJourney: 'रिटर्न यात्रा भरें',
+    tatkalWindowLabel: 'तत्काल विंडो',
   },
   gu: {
     trains: 'ટ્રેનો',
@@ -176,6 +263,34 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDictionary> = {
     railUtilities: 'રેલવે સેવાઓ',
     quickServices: 'ઝડપી સેવાઓ',
     quickServicesSub: 'તમારી રેલ મુસાફરી માટે આવશ્યક ડિજિટલ સુવિધાઓ',
+    searchOnTime: 'સમયસર',
+    searchComfortLabel: 'ઓનબોર્ડ સુવિધાઓ:',
+    filterPowerSockets: 'પાવર સૉકેટ',
+    filterPantryCatering: 'પેન્ટ્રી / ઈ-કેટરિંગ',
+    filterHighPunctuality: 'ઉચ્ચ સમયપાલન >90%',
+    filterDirectFastest: 'ડાયરેક્ટ / સૌથી ઝડપી',
+    occupancyLow: 'ઓછી ભીડ',
+    occupancyModerate: 'મધ્યમ',
+    occupancyHigh: 'વધુ ભીડ',
+    guestPreviewBadge: 'ગેસ્ટ પ્રિવ્યૂ તૈયાર · લૉગિન વિના',
+    masterListLabel: '1-ટૅપ સેવ્ડ માસ્ટર લિસ્ટ:',
+    addFamilyPair: 'ફેમિલી પેર ઉમેરો',
+    platformDisplayMode: 'પ્લેટફોર્મ ડિસ્પ્લે મોડ',
+    sidBoardBadge: 'સ્માર્ટ સ્ટેશન ડિસ્પ્લે',
+    sidEtaCountdown: 'આગમન કાઉન્ટડાઉન',
+    sidPlatformLabel: 'પ્લેટફોર્મ',
+    sidCoachEscalator: 'કોચ B4 → એસ્કેલેટર 35m',
+    sidSimulateDelay: '+18m વિલંબ ટેસ્ટ કરો',
+    sidResetOnTime: 'સમયસર રીસેટ કરો',
+    sidDisruptionTitle: 'સ્માર્ટ વિક્ષેપ અને શ્રેષ્ઠ કનેક્શન',
+    sidDisruptionNote:
+      'ટ્રેન 18 મિનિટ મોડી છે. વડોદરા / સુરત ખાતે સુરક્ષિત આગળની કનેક્ટિંગ ટ્રેન ઉપલબ્ધ છે.',
+    sidViewConnections: 'શ્રેષ્ઠ કનેક્શન જુઓ',
+    sidOnTimeProtected: 'સમયસર · બધા કનેક્શન સુરક્ષિત',
+    resumeActivePnr: 'સક્રિય PNR',
+    openLiveBoard: 'લાઇવ કોચ અને પ્લેટફોર્મ',
+    reverseReturnJourney: 'રિટર્ન મુસાફરી ભરો',
+    tatkalWindowLabel: 'તત્કાલ વિન્ડો',
   },
 };
 

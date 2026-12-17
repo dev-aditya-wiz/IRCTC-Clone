@@ -84,7 +84,7 @@ export function MyBookingsModal({
             <div
               className={cn(
                 'rounded-xl border border-dashed p-8 text-center',
-                isDark ? 'border-white/15 bg-[#0B1120]/60' : 'border-slate-200 bg-[#FAF9F6]'
+                isDark ? 'border-white/15 bg-[#0B1120]/60' : 'border-slate-200 bg-[#F4F7FC]'
               )}
             >
               <Ticket size={28} className="mx-auto text-[var(--text-muted)] mb-2" />
@@ -102,7 +102,7 @@ export function MyBookingsModal({
                   'rounded-xl border p-4 space-y-2.5',
                   isDark
                     ? 'bg-[#0B1120] border-[#E8C166]/25'
-                    : 'bg-[#FAF9F6] border-slate-200'
+                    : 'bg-[#F4F7FC] border-slate-200'
                 )}
               >
                 <div className="flex items-start justify-between gap-3">

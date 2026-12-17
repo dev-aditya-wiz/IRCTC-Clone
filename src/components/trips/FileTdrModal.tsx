@@ -148,7 +148,7 @@ export function FileTdrModal({
             'flex items-center justify-between px-5 py-4 border-b',
             isDark
               ? 'bg-[#0B1120]/70 border-[#E8C166]/20'
-              : 'bg-[#FAF9F6] border-slate-100'
+              : 'bg-[#F4F7FC] border-slate-100'
           )}
         >
           <div className="flex items-center gap-2.5">
@@ -205,7 +205,7 @@ export function FileTdrModal({
                 'w-full rounded-xl border px-3.5 py-2.5 text-xs font-bold outline-none cursor-pointer',
                 isDark
                   ? 'bg-[#0B1120] border-[#E8C166]/25 text-white'
-                  : 'bg-[#FAF9F6] border-slate-200 text-[#0F1E3D]'
+                  : 'bg-[#F4F7FC] border-slate-200 text-[#0F1E3D]'
               )}
             >
               {candidates.map((c) => (
@@ -240,7 +240,7 @@ export function FileTdrModal({
                       selected
                         ? isDark
                           ? 'bg-[#0B1120] border-[#E8C166] ring-1 ring-[#E8C166]/35'
-                          : 'bg-[#FAF9F6] border-[#0F1E3D] ring-1 ring-[#0F1E3D]/15'
+                          : 'bg-[#F4F7FC] border-[#0F1E3D] ring-1 ring-[#0F1E3D]/15'
                         : isDark
                           ? 'bg-[#0B1120]/45 border-white/10 hover:border-[#E8C166]/40'
                           : 'bg-white border-slate-200 hover:border-slate-300'
@@ -333,7 +333,7 @@ export function FileTdrModal({
                 'w-full rounded-xl border px-3.5 py-2.5 text-xs outline-none',
                 isDark
                   ? 'bg-[#0B1120] border-white/10 text-white placeholder:text-slate-500 focus:border-[#E8C166]'
-                  : 'bg-[#FAF9F6] border-slate-200 text-[#0F1E3D] placeholder:text-slate-400 focus:border-[#2563EB]'
+                  : 'bg-[#F4F7FC] border-slate-200 text-[#0F1E3D] placeholder:text-slate-400 focus:border-[#2563EB]'
               )}
             />
           </div>
@@ -344,7 +344,7 @@ export function FileTdrModal({
               'rounded-xl border p-3.5 flex items-center justify-between text-xs',
               isDark
                 ? 'bg-[#0B1120]/70 border-[#E8C166]/20'
-                : 'bg-[#FAF9F6] border-slate-200'
+                : 'bg-[#F4F7FC] border-slate-200'
             )}
           >
             <div className="flex items-center gap-2 text-[var(--text-muted)]">

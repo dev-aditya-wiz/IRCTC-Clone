@@ -48,7 +48,7 @@ export function RWalletCard() {
               'flex h-10 w-10 items-center justify-center rounded-xl border shrink-0',
               isDark
                 ? 'bg-[#E8C166]/15 border-[#E8C166]/35 text-[#E8C166]'
-                : 'bg-[#FAF9F6] border-slate-200 text-[#0F1E3D]'
+                : 'bg-[#F4F7FC] border-slate-200 text-[#0F1E3D]'
             )}
           >
             <Wallet size={19} />
@@ -126,7 +126,7 @@ export function RWalletCard() {
                 'inline-flex items-center justify-center gap-1.5 rounded-xl py-2.5 px-3 text-xs font-extrabold transition-all cursor-pointer active:scale-[0.98]',
                 isDark
                   ? 'bg-[#E8C166] text-[#0B1120] hover:bg-[#F3D58D]'
-                  : 'bg-white text-[#0F1E3D] hover:bg-[#FAF9F6]'
+                  : 'bg-white text-[#0F1E3D] hover:bg-[#F4F7FC]'
               )}
             >
               <Plus size={13} strokeWidth={2.75} />
@@ -170,7 +170,7 @@ export function RWalletCard() {
                   'rounded-xl border p-3 flex items-start justify-between gap-3 transition-colors',
                   isDark
                     ? 'bg-[#0B1120]/65 border-white/10'
-                    : 'bg-[#FAF9F6] border-slate-200/80'
+                    : 'bg-[#F4F7FC] border-slate-200/80'
                 )}
               >
                 <div className="flex items-start gap-2.5 min-w-0">

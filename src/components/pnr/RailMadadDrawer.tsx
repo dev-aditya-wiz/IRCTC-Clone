@@ -164,7 +164,7 @@ export function RailMadadDrawer({
           'relative h-full w-full max-w-md border-l shadow-2xl flex flex-col overflow-hidden transition-colors',
           isDark
             ? 'bg-[#0B1120] border-[#E8C166]/25 text-[#F8FAFC]'
-            : 'bg-[#FAF9F6] border-[#E5E7EB] text-[#0F1E3D]'
+            : 'bg-[#F4F7FC] border-[#E5E7EB] text-[#0F1E3D]'
         )}
       >
         {/* Header */}
@@ -182,7 +182,7 @@ export function RailMadadDrawer({
                 'flex h-9 w-9 items-center justify-center rounded-xl border shrink-0',
                 isDark
                   ? 'bg-[#E8C166]/15 border-[#E8C166]/35 text-[#E8C166]'
-                  : 'bg-[#FAF9F6] border-slate-200 text-[#D97706]'
+                  : 'bg-[#F4F7FC] border-slate-200 text-[#D97706]'
               )}
             >
               <LifeBuoy size={18} />
@@ -241,7 +241,7 @@ export function RailMadadDrawer({
                   'inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[10.5px] font-bold border',
                   isDark
                     ? 'border-[#E8C166]/30 text-[#E8C166] bg-[#E8C166]/10'
-                    : 'border-slate-200 text-[#0F1E3D] bg-[#FAF9F6]'
+                    : 'border-slate-200 text-[#0F1E3D] bg-[#F4F7FC]'
                 )}
               >
                 <PhoneCall size={10} />
@@ -253,7 +253,7 @@ export function RailMadadDrawer({
               <div
                 className={cn(
                   'rounded-lg border px-2.5 py-2',
-                  isDark ? 'bg-[#0B1120]/70 border-white/10' : 'bg-[#FAF9F6] border-slate-200'
+                  isDark ? 'bg-[#0B1120]/70 border-white/10' : 'bg-[#F4F7FC] border-slate-200'
                 )}
               >
                 <span className="block text-[10px] uppercase font-bold tracking-wider text-[var(--text-muted)]">
@@ -264,7 +264,7 @@ export function RailMadadDrawer({
               <div
                 className={cn(
                   'rounded-lg border px-2.5 py-2',
-                  isDark ? 'bg-[#0B1120]/70 border-white/10' : 'bg-[#FAF9F6] border-slate-200'
+                  isDark ? 'bg-[#0B1120]/70 border-white/10' : 'bg-[#F4F7FC] border-slate-200'
                 )}
               >
                 <span className="block text-[10px] uppercase font-bold tracking-wider text-[var(--text-muted)]">
@@ -277,7 +277,7 @@ export function RailMadadDrawer({
               <label
                 className={cn(
                   'rounded-lg border px-2.5 py-1.5 block',
-                  isDark ? 'bg-[#0B1120]/70 border-white/10' : 'bg-[#FAF9F6] border-slate-200'
+                  isDark ? 'bg-[#0B1120]/70 border-white/10' : 'bg-[#F4F7FC] border-slate-200'
                 )}
               >
                 <span className="block text-[10px] uppercase font-bold tracking-wider text-[var(--text-muted)]">
@@ -294,7 +294,7 @@ export function RailMadadDrawer({
               <label
                 className={cn(
                   'rounded-lg border px-2.5 py-1.5 block',
-                  isDark ? 'bg-[#0B1120]/70 border-white/10' : 'bg-[#FAF9F6] border-slate-200'
+                  isDark ? 'bg-[#0B1120]/70 border-white/10' : 'bg-[#F4F7FC] border-slate-200'
                 )}
               >
                 <span className="block text-[10px] uppercase font-bold tracking-wider text-[var(--text-muted)]">
@@ -355,7 +355,7 @@ export function RailMadadDrawer({
                               : 'bg-rose-50 border-rose-200 text-rose-600'
                             : isDark
                               ? 'bg-[#0B1120] border-[#E8C166]/25 text-[#E8C166]'
-                              : 'bg-[#FAF9F6] border-slate-200 text-[#0F1E3D]'
+                              : 'bg-[#F4F7FC] border-slate-200 text-[#0F1E3D]'
                         )}
                       >
                         <Icon size={16} />
@@ -420,7 +420,7 @@ export function RailMadadDrawer({
                 'w-full rounded-lg border px-3 py-2 text-xs outline-none resize-none',
                 isDark
                   ? 'bg-[#0B1120] border-white/10 text-white placeholder:text-slate-500 focus:border-[#E8C166]'
-                  : 'bg-[#FAF9F6] border-slate-200 text-[#0F1E3D] placeholder:text-slate-400 focus:border-[#2563EB]'
+                  : 'bg-[#F4F7FC] border-slate-200 text-[#0F1E3D] placeholder:text-slate-400 focus:border-[#2563EB]'
               )}
             />
             <button

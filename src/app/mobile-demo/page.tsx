@@ -23,7 +23,7 @@ export default function MobileShowcase() {
     <div
       className={cn(
         'min-h-screen flex flex-col transition-colors',
-        isDark ? 'bg-[#0B1120] text-[#F8FAFC]' : 'bg-[#FAF9F6] text-[#0F1E3D]'
+        isDark ? 'bg-[#0B1120] text-[#F8FAFC]' : 'bg-[#F4F7FC] text-[#0F1E3D]'
       )}
     >
       <Toaster richColors position="top-center" theme={isDark ? 'dark' : 'light'} />
@@ -84,7 +84,7 @@ export default function MobileShowcase() {
             'w-[365px] h-[740px] rounded-[42px] shadow-2xl border-[8px] overflow-hidden flex flex-col relative transition-colors',
             isDark
               ? 'bg-[#0B1120] border-[#1E293B] text-[#F8FAFC]'
-              : 'bg-[#FAF9F6] border-slate-800 text-[#0F1E3D]'
+              : 'bg-[#F4F7FC] border-slate-800 text-[#0F1E3D]'
           )}
         >
           {/* Dynamic Island */}

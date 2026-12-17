@@ -217,8 +217,8 @@ export function SwipeToPaySlider({
           className={cn(
             'rounded px-2 py-0.5 text-[10px] font-extrabold border',
             isDark
-              ? 'border-[#E8C166]/25 bg-[#131C31] text-purple-300'
-              : 'border-slate-200 bg-white text-[#6D28D9]'
+              ? 'border-[#E8C166]/25 bg-[#131C31] text-blue-400'
+              : 'border-slate-200 bg-white text-[#1D5BFF]'
           )}
         >
           PhonePe

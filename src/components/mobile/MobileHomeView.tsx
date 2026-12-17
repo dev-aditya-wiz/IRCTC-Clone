@@ -168,7 +168,7 @@ export function MobileHomeView() {
     <div
       className={cn(
         'md:hidden min-h-[100dvh] pb-24 pt-safe px-4 transition-colors',
-        isDark ? 'bg-[#0B1120] text-[#F8FAFC]' : 'bg-[#FAF9F6] text-[#0F1E3D]'
+        isDark ? 'bg-[#0B1120] text-[#F8FAFC]' : 'bg-[#F4F7FC] text-[#0F1E3D]'
       )}
     >
       {/* Top Greeting Header matching Mobile.png Screen 01 */}
@@ -259,7 +259,7 @@ export function MobileHomeView() {
               'flex h-8 w-8 items-center justify-center rounded-full border transition-transform active:scale-90 cursor-pointer',
               isDark
                 ? 'bg-[#0B1120] border-[#E8C166]/35 text-[#E8C166]'
-                : 'bg-[#FAF9F6] border-slate-200 text-[#0F1E3D]'
+                : 'bg-[#F4F7FC] border-slate-200 text-[#0F1E3D]'
             )}
           >
             <ArrowLeftRight size={13} />

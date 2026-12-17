@@ -8,12 +8,15 @@ import {
   ArrowRight,
   CalendarDays,
   Check,
+  CheckCircle2,
   ChevronDown,
   ChevronLeft,
   ChevronRight,
+  Gauge,
   GitBranch,
   Info,
   Moon,
+  PlugZap,
   Search as SearchIcon,
   ShieldCheck,
   SlidersHorizontal,
@@ -23,15 +26,19 @@ import {
   Sunrise,
   Sunset,
   Train as TrainIcon,
+  Utensils,
+  Zap,
 } from 'lucide-react';
 
 import { PremiumNavbar } from '@/components/ui/PremiumNavbar';
 import { STATIONS } from '@/lib/mock-data';
 import type { DateMatrixDay, Train, TrainSearchResponse } from '@/lib/types';
 import { useTheme } from '@/context/ThemeContext';
+import { useLanguage } from '@/context/LanguageContext';
 import { cn } from '@/lib/utils';
 
 type SortKey = 'duration' | 'departure' | 'price';
+type ComfortFilterKey = 'power' | 'pantry' | 'punctual' | 'direct';
 
 interface TimeSlotOption {
   id: 'early' | 'morning' | 'afternoon' | 'evening';
@@ -112,13 +119,94 @@ function getTrainPunctualityAndPlatform(train: Train): { onTimePct: number; plat
   }
   const baseOnTime =
     train.typeTag === 'VANDE BHARAT' || train.typeTag === 'SHATABDI'
-      ? 96
+      ? 95
       : train.typeTag === 'RAJDHANI'
-        ? 95
-        : 92;
+        ? 93
+        : train.typeTag === 'DURONTO'
+          ? 91
+          : 87;
   const onTimePct = Math.min(99, baseOnTime + (hash % 4));
   const platform = (hash % 6) + 1;
   return { onTimePct, platform };
+}
+
+type OccupancyLevel = 1 | 2 | 3;
+
+function getClassOccupancyLevel(status: 'AVL' | 'RAC' | 'WL', count: number): OccupancyLevel {
+  if (status === 'WL' || (status === 'RAC' && count >= 8)) return 3;
+  if (status === 'RAC' || count < 22) return 2;
+  return 1;
+}
+
+function SbbOccupancyMeter({
+  level,
+  label,
+  isDark,
+}: {
+  level: OccupancyLevel;
+  label: string;
+  isDark: boolean;
+}) {
+  const activeColor =
+    level === 1
+      ? isDark
+        ? 'text-emerald-300'
+        : 'text-[#059669]'
+      : level === 2
+        ? isDark
+          ? 'text-[#F5C451]'
+          : 'text-[#1D5BFF]'
+        : isDark
+          ? 'text-orange-400'
+          : 'text-[#EA580C]';
+
+  const mutedColor = isDark ? 'text-slate-600' : 'text-slate-300';
+
+  return (
+    <span
+      title={label}
+      aria-label={label}
+      className="inline-flex items-center gap-0.5 shrink-0"
+    >
+      {[1, 2, 3].map((idx) => {
+        const filled = idx <= level;
+        return (
+          <svg
+            key={idx}
+            viewBox="0 0 12 18"
+            className={cn('h-3.5 w-2.5 transition-colors', filled ? activeColor : mutedColor)}
+            fill="currentColor"
+            aria-hidden="true"
+          >
+            <circle cx="6" cy="3.2" r="2.1" />
+            <path d="M3 7.5C3 6.4 3.9 5.8 5 5.8H7C8.1 5.8 9 6.4 9 7.5V12H7.6V16.5H4.4V12H3V7.5Z" />
+          </svg>
+        );
+      })}
+    </span>
+  );
+}
+
+function matchesComfortFilter(train: Train, key: ComfortFilterKey): boolean {
+  if (key === 'power') {
+    return (
+      train.typeTag === 'VANDE BHARAT' ||
+      train.typeTag === 'RAJDHANI' ||
+      train.typeTag === 'SHATABDI' ||
+      train.typeTag === 'DURONTO' ||
+      train.amenities.some((a) => /wi-fi|executive|power|socket/i.test(a))
+    );
+  }
+  if (key === 'pantry') {
+    return train.amenities.some((a) => /pantry|catering|breakfast/i.test(a));
+  }
+  if (key === 'punctual') {
+    return getTrainPunctualityAndPlatform(train).onTimePct > 90;
+  }
+  if (key === 'direct') {
+    return train.stopsCount <= 3;
+  }
+  return true;
 }
 
 function computeHonestFareParts(totalPrice: number, classCode: string): {
@@ -289,6 +377,7 @@ function TrainCard({
   isDark: boolean;
 }) {
   const router = useRouter();
+  const { t } = useLanguage();
   const defaultClassCode = useMemo(() => {
     if (preferredClass !== 'ALL') {
       const matched = train.classes.find((c) => c.code === preferredClass);
@@ -499,14 +588,16 @@ function TrainCard({
           <div className="mt-1.5 flex flex-wrap items-center justify-center gap-1.5 text-[10.5px] font-semibold tabular-nums">
             <span
               className={cn(
-                'inline-flex items-center gap-1 rounded-full px-2 py-0.5',
+                'inline-flex items-center gap-1 rounded-full border px-2 py-0.5',
                 isDark
-                  ? 'bg-emerald-500/15 text-emerald-300'
-                  : 'bg-emerald-50 text-emerald-700'
+                  ? 'border-emerald-500/30 bg-emerald-500/15 text-emerald-300'
+                  : 'border-emerald-200 bg-emerald-50 text-[#059669]'
               )}
             >
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-              {onTimePct}% On-Time
+              <CheckCircle2 size={11} aria-hidden="true" />
+              <span>
+                {onTimePct}% {t.searchOnTime}
+              </span>
             </span>
             <span
               className={cn(
@@ -570,6 +661,13 @@ function TrainCard({
             const isModerateConfidence = probability >= 55 && probability < 80;
             const isFareOpen = openFareCode === c.code || hoveredFareCode === c.code;
             const { baseFare, gst } = computeHonestFareParts(c.price, c.code);
+            const occLevel = getClassOccupancyLevel(c.status, c.count);
+            const occLabel =
+              occLevel === 1
+                ? t.occupancyLow
+                : occLevel === 2
+                  ? t.occupancyModerate
+                  : t.occupancyHigh;
 
             const statusColorClasses =
               c.status === 'AVL'
@@ -740,13 +838,20 @@ function TrainCard({
                   </div>
                 </div>
 
-                {/* Status + Stress-Free Confirmation Confidence Meter */}
+                {/* Status + SBB Occupancy Meter + Stress-Free Confirmation Confidence Meter */}
                 <div className="relative z-10 pointer-events-none mt-2.5">
                   <div className="flex items-center justify-between gap-2">
-                    <span className={cn('text-xs font-extrabold tracking-wide tabular-nums', statusTextClass)}>
-                      {formatAvailabilityBadge(c.status, c.count)}
-                    </span>
-                    <span className={cn('text-[11px] font-bold tabular-nums', meterTextClass)}>
+                    <div className="inline-flex items-center gap-1.5 min-w-0">
+                      <span className={cn('text-xs font-extrabold tracking-wide tabular-nums', statusTextClass)}>
+                        {formatAvailabilityBadge(c.status, c.count)}
+                      </span>
+                      <SbbOccupancyMeter
+                        level={occLevel}
+                        label={`Occupancy: ${occLabel}`}
+                        isDark={isDark}
+                      />
+                    </div>
+                    <span className={cn('text-[11px] font-bold tabular-nums shrink-0', meterTextClass)}>
                       {c.status === 'AVL'
                         ? `${probability}% Instant`
                         : `${probability}% Likely to Confirm`}
@@ -827,6 +932,7 @@ function TrainCard({
 
 function SearchPageContent() {
   const { theme } = useTheme();
+  const { t } = useLanguage();
   const isDark = theme === 'dark';
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -853,6 +959,7 @@ function SearchPageContent() {
   const [depSlots, setDepSlots] = useState<Set<string>>(() => new Set(ALL_SLOT_IDS));
   const [arrSlots, setArrSlots] = useState<Set<string>>(() => new Set(ALL_SLOT_IDS));
   const [typeFilter, setTypeFilter] = useState<Set<string>>(() => new Set(DEFAULT_TYPES));
+  const [comfortFilters, setComfortFilters] = useState<Set<ComfortFilterKey>>(() => new Set());
   const [maxDurationHours, setMaxDurationHours] = useState<number>(24);
   const [sort, setSort] = useState<SortKey>('duration');
 
@@ -948,10 +1055,27 @@ function SearchPageContent() {
     setDepSlots(new Set(ALL_SLOT_IDS));
     setArrSlots(new Set(ALL_SLOT_IDS));
     setTypeFilter(new Set(DEFAULT_TYPES));
+    setComfortFilters(new Set());
     setQuota('General');
     setMaxDurationHours(24);
     setTravelClass('ALL');
   };
+
+  const toggleComfortFilter = (key: ComfortFilterKey) => {
+    setComfortFilters((prev) => {
+      const next = new Set(prev);
+      if (next.has(key)) next.delete(key);
+      else next.add(key);
+      return next;
+    });
+  };
+
+  const filteredTrains = useMemo(() => {
+    if (comfortFilters.size === 0) return trains;
+    return trains.filter((train) =>
+      Array.from(comfortFilters).every((key) => matchesComfortFilter(train, key))
+    );
+  }, [trains, comfortFilters]);
 
   const handleSelectMatrixDate = (iso: string) => {
     setDate(iso);
@@ -1002,16 +1126,24 @@ function SearchPageContent() {
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-2 sm:gap-3 text-sm">
-            <span className={cn('font-bold', isDark ? 'text-white' : 'text-[var(--text-primary)]')}>
-              {fromCity} ({fromCode})
-            </span>
-            <ArrowLeftRight
-              size={14}
-              className={isDark ? 'text-[#F5C451]' : 'text-slate-400'}
-            />
-            <span className={cn('font-bold', isDark ? 'text-white' : 'text-[var(--text-primary)]')}>
-              {toCity} ({toCode})
-            </span>
+            <h1
+              className={cn(
+                'inline-flex flex-wrap items-center gap-2 text-sm sm:text-[15px] font-extrabold tracking-tight',
+                isDark ? 'text-white' : 'text-[var(--text-primary)]'
+              )}
+            >
+              <span>
+                {fromCity} ({fromCode})
+              </span>
+              <ArrowLeftRight
+                size={14}
+                className={isDark ? 'text-[#F5C451]' : 'text-slate-400'}
+                aria-hidden="true"
+              />
+              <span>
+                {toCity} ({toCode})
+              </span>
+            </h1>
 
             <span className="opacity-30">•</span>
             <span className={cn('font-medium', isDark ? 'text-slate-300' : 'text-[var(--text-secondary)]')}>
@@ -1044,7 +1176,7 @@ function SearchPageContent() {
             )}
           >
             <span className={cn('font-bold', isDark ? 'text-[#F5C451]' : 'text-[#0B2559]')}>
-              {trains.length} {trains.length === 1 ? 'Train' : 'Trains'} Found
+              {filteredTrains.length} {filteredTrains.length === 1 ? 'Train' : 'Trains'} Found
             </span>
             {fastestDuration ? (
               <>
@@ -1522,6 +1654,71 @@ function SearchPageContent() {
               </button>
             </div>
 
+            {/* Slim Single-Row Onboard Comfort Filter Bar */}
+            <div
+              role="region"
+              aria-label="Onboard Comfort Filters"
+              className={cn(
+                'mt-3 rounded-xl border px-3 py-2 flex items-center gap-2 overflow-x-auto no-scrollbar transition-colors',
+                isDark
+                  ? 'bg-[#0E1A33]/75 border-[#94C5FF]/14'
+                  : 'bg-white border-[#DCE5F2]'
+              )}
+            >
+              <span
+                className={cn(
+                  'text-[11px] font-bold uppercase tracking-wider whitespace-nowrap shrink-0',
+                  isDark ? 'text-slate-400' : 'text-[var(--text-muted)]'
+                )}
+              >
+                {t.searchComfortLabel}
+              </span>
+              {(
+                [
+                  { key: 'power', label: t.filterPowerSockets, icon: PlugZap },
+                  { key: 'pantry', label: t.filterPantryCatering, icon: Utensils },
+                  { key: 'punctual', label: t.filterHighPunctuality, icon: Gauge },
+                  { key: 'direct', label: t.filterDirectFastest, icon: Zap },
+                ] as const
+              ).map((chip) => {
+                const Icon = chip.icon;
+                const active = comfortFilters.has(chip.key);
+                return (
+                  <button
+                    key={chip.key}
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() => toggleComfortFilter(chip.key)}
+                    className={cn(
+                      'inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer',
+                      active
+                        ? isDark
+                          ? 'border-[#F5C451] bg-[#F5C451]/15 text-[#F5C451]'
+                          : 'border-[#1D5BFF] bg-[#1D5BFF] text-white'
+                        : isDark
+                          ? 'border-slate-700/80 bg-[#060D1F]/50 text-slate-300 hover:border-[#F5C451]/45'
+                          : 'border-[#DCE5F2] bg-[#F4F7FC] text-[#435574] hover:border-[#1D5BFF]/40 hover:text-[#0B2559]'
+                    )}
+                  >
+                    <Icon size={12} aria-hidden="true" />
+                    <span>{chip.label}</span>
+                  </button>
+                );
+              })}
+              {comfortFilters.size > 0 && (
+                <button
+                  type="button"
+                  onClick={() => setComfortFilters(new Set())}
+                  className={cn(
+                    'ml-auto text-[11px] font-bold hover:underline whitespace-nowrap shrink-0 cursor-pointer',
+                    isDark ? 'text-[#F5C451]' : 'text-[#EA580C]'
+                  )}
+                >
+                  Clear
+                </button>
+              )}
+            </div>
+
             {/* Results Count & Sort Pills */}
             <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
               <p
@@ -1532,7 +1729,7 @@ function SearchPageContent() {
               >
                 {loading
                   ? 'Fetching live train availability...'
-                  : `Showing ${trains.length} ${trains.length === 1 ? 'Train' : 'Trains'}`}
+                  : `Showing ${filteredTrains.length} ${filteredTrains.length === 1 ? 'Train' : 'Trains'}`}
               </p>
 
               <div className="flex flex-wrap items-center gap-2 text-xs sm:text-[13px]">
@@ -1565,13 +1762,13 @@ function SearchPageContent() {
 
             {/* Train Cards List */}
             <div className="mt-4 space-y-4">
-              {loading && trains.length === 0 ? (
+              {loading && filteredTrains.length === 0 ? (
                 <div className="space-y-4">
                   {[1, 2, 3].map((skeleton) => (
                     <TrainCardSkeleton key={skeleton} isDark={isDark} />
                   ))}
                 </div>
-              ) : trains.length === 0 ? (
+              ) : filteredTrains.length === 0 ? (
                 <div
                   className={cn(
                     'rounded-2xl border border-dashed p-10 text-center',
@@ -1623,7 +1820,7 @@ function SearchPageContent() {
                   </div>
                 </div>
               ) : (
-                trains.map((train) => (
+                filteredTrains.map((train) => (
                   <TrainCard
                     key={train.id}
                     train={train}

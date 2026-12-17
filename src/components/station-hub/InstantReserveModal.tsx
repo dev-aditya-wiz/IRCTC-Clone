@@ -214,7 +214,7 @@ export function InstantReserveModal({
                 'rounded-xl border p-4 space-y-3',
                 isDark
                   ? 'bg-[#0B1120] border-[#E8C166]/35'
-                  : 'bg-[#FAF9F6] border-[#E5E7EB]'
+                  : 'bg-[#F4F7FC] border-[#E5E7EB]'
               )}
             >
               <div className="flex items-center justify-between gap-3">
@@ -335,7 +335,7 @@ export function InstantReserveModal({
                 'grid grid-cols-2 sm:grid-cols-4 gap-2.5 rounded-xl border p-3 text-xs',
                 isDark
                   ? 'bg-[#0B1120] border-[#E8C166]/20'
-                  : 'bg-[#FAF9F6] border-[#E5E7EB]'
+                  : 'bg-[#F4F7FC] border-[#E5E7EB]'
               )}
             >
               <div>

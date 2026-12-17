@@ -106,7 +106,7 @@ export const RecommendedJourneyCard: React.FC<RecommendedJourneyCardProps> = ({
             'flex flex-col md:flex-row md:items-center justify-between gap-3 rounded-xl border p-3.5 transition-colors',
             isDark
               ? 'bg-[#0B1120]/55 border-slate-700/60'
-              : 'bg-[#FAF9F6]/70 border-slate-200/80'
+              : 'bg-[#F4F7FC]/70 border-slate-200/80'
           )}
         >
           <div className="flex items-start sm:items-center gap-3.5 min-w-0">
@@ -223,7 +223,7 @@ export const RecommendedJourneyCard: React.FC<RecommendedJourneyCardProps> = ({
             'flex flex-col md:flex-row md:items-center justify-between gap-3 rounded-xl border p-3.5 transition-colors',
             isDark
               ? 'bg-[#0B1120]/55 border-slate-700/60'
-              : 'bg-[#FAF9F6]/70 border-slate-200/80'
+              : 'bg-[#F4F7FC]/70 border-slate-200/80'
           )}
         >
           <div className="flex items-start sm:items-center gap-3.5 min-w-0">
@@ -298,7 +298,7 @@ export const RecommendedJourneyCard: React.FC<RecommendedJourneyCardProps> = ({
           'flex flex-col sm:flex-row sm:items-center justify-between gap-4 px-5 py-4 border-t',
           isDark
             ? 'bg-[#0B1120]/50 border-[#E8C166]/15'
-            : 'bg-[#FAF9F6] border-slate-100'
+            : 'bg-[#F4F7FC] border-slate-100'
         )}
       >
         <div>

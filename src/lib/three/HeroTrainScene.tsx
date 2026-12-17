@@ -352,85 +352,176 @@ export function HeroTrainScene({ isDark }: { isDark: boolean }) {
     viaductGroup.add(contactWire);
 
     // =========================================================================
-    // VANDE BHARAT EXPRESS 3D RAKE
+    // VANDE BHARAT EXPRESS 2.0 — SCULPTED 3D RAKE (+ AUTO GLB LOADER HOOK)
     // =========================================================================
     const trainGroup = new THREE.Group();
     viaductGroup.add(trainGroup);
 
+    const proceduralRake = new THREE.Group();
+    trainGroup.add(proceduralRake);
+
+    // Metallic Pearl-White / Silver Fuselage
     const fuselageMat = new THREE.MeshPhysicalMaterial({
-      color: themeRef.current ? 0xe2e8f0 : 0xffffff,
-      roughness: 0.22,
-      metalness: 0.55,
-      clearcoat: 0.85,
-      clearcoatRoughness: 0.14,
+      color: themeRef.current ? 0xe2e8f0 : 0xf8fafc,
+      roughness: 0.18,
+      metalness: 0.42,
+      clearcoat: 0.92,
+      clearcoatRoughness: 0.1,
     });
 
+    // Iconic Vande Bharat 2.0 Saffron-Orange Livery Accent
+    const saffronLiveryMat = new THREE.MeshPhysicalMaterial({
+      color: 0xea580c,
+      emissive: themeRef.current ? 0xc2410c : 0x9a3412,
+      emissiveIntensity: themeRef.current ? 0.28 : 0.08,
+      roughness: 0.24,
+      metalness: 0.35,
+      clearcoat: 0.8,
+    });
+
+    // Secondary Royal Cobalt / Gold Lower Trim Stripe
     const stripeMat = new THREE.MeshStandardMaterial({
-      color: themeRef.current ? 0xe8c166 : 0x2563eb,
-      emissive: themeRef.current ? 0xd4a338 : 0x1e40af,
-      emissiveIntensity: themeRef.current ? 0.35 : 0.15,
-      roughness: 0.25,
-      metalness: 0.65,
+      color: themeRef.current ? 0xe8c166 : 0x0b2559,
+      emissive: themeRef.current ? 0xd4a338 : 0x0b2559,
+      emissiveIntensity: themeRef.current ? 0.28 : 0.1,
+      roughness: 0.28,
+      metalness: 0.55,
     });
 
+    // Continuous Smoked Panoramic Window Band (dark tinted glass)
+    const windowBandMat = new THREE.MeshPhysicalMaterial({
+      color: 0x091326,
+      roughness: 0.06,
+      metalness: 0.25,
+      clearcoat: 1.0,
+      clearcoatRoughness: 0.05,
+    });
+
+    // Soft Warm Interior Cabin Glow behind the panoramic glass
     const cabinWindowMat = new THREE.MeshStandardMaterial({
-      color: themeRef.current ? 0xfbbf24 : 0x172554,
-      emissive: themeRef.current ? 0xfde68a : 0xf59e0b,
-      emissiveIntensity: themeRef.current ? 1.85 : 0.72,
-      roughness: 0.15,
-      metalness: 0.2,
+      color: themeRef.current ? 0xfde68a : 0x1e3a5f,
+      emissive: themeRef.current ? 0xfbbf24 : 0x93c5fd,
+      emissiveIntensity: themeRef.current ? 1.15 : 0.28,
+      roughness: 0.2,
+      metalness: 0.15,
     });
 
+    // Gloss Black Cockpit Visor & Aerodynamic Nose Mask
     const windshieldMat = new THREE.MeshPhysicalMaterial({
-      color: 0x090f1e,
-      roughness: 0.08,
-      metalness: 0.2,
-      clearcoat: 1,
+      color: 0x050914,
+      roughness: 0.05,
+      metalness: 0.35,
+      clearcoat: 1.0,
     });
 
+    // Charcoal Undercarriage Skirts, Roof Fairing & Vestibule Bellows
     const skirtMat = new THREE.MeshStandardMaterial({
       color: 0x1e293b,
-      roughness: 0.65,
-      metalness: 0.4,
+      roughness: 0.58,
+      metalness: 0.45,
     });
 
-    // Aerodynamic Nose Coach (facing -X along viaduct so it glides in from the right!)
+    const wheelMat = new THREE.MeshStandardMaterial({
+      color: 0x334155,
+      roughness: 0.35,
+      metalness: 0.85,
+    });
+
+    // Crisp White-Gold LED DRL Headlights
+    const drlMat = new THREE.MeshStandardMaterial({
+      color: 0xffffff,
+      emissive: 0xfffbeb,
+      emissiveIntensity: 3.2,
+      roughness: 0.1,
+    });
+
+    // 1. Sculpted Aerodynamic Vande Bharat Driving Trailer Nose Coach (facing -X)
     const noseShape = new THREE.Shape();
-    noseShape.moveTo(-2.35, 0.12);
-    noseShape.quadraticCurveTo(-2.15, 0.72, -1.0, 0.92);
-    noseShape.lineTo(1.75, 0.92);
-    noseShape.lineTo(1.75, 0.08);
-    noseShape.lineTo(-2.22, 0.08);
-    noseShape.quadraticCurveTo(-2.38, 0.08, -2.35, 0.12);
+    noseShape.moveTo(-2.72, 0.18);
+    noseShape.bezierCurveTo(-2.68, 0.46, -2.18, 0.82, -1.25, 0.94);
+    noseShape.lineTo(1.85, 0.94);
+    noseShape.lineTo(1.85, 0.12);
+    noseShape.lineTo(-2.52, 0.12);
+    noseShape.quadraticCurveTo(-2.74, 0.12, -2.72, 0.18);
 
     const noseGeo = new THREE.ExtrudeGeometry(noseShape, {
-      depth: 0.84,
+      depth: 0.86,
       bevelEnabled: true,
-      bevelThickness: 0.06,
-      bevelSize: 0.05,
-      bevelSegments: 4,
-      curveSegments: 16,
+      bevelThickness: 0.08,
+      bevelSize: 0.06,
+      bevelSegments: 6,
+      curveSegments: 24,
     });
     const noseMesh = new THREE.Mesh(noseGeo, fuselageMat);
-    noseMesh.position.set(0, 0.04, -0.42);
-    trainGroup.add(noseMesh);
+    noseMesh.position.set(0, 0.04, -0.43);
+    proceduralRake.add(noseMesh);
 
-    // Nose Windshield
-    const windshield = new THREE.Mesh(new THREE.BoxGeometry(0.75, 0.26, 0.74), windshieldMat);
-    windshield.position.set(-1.35, 0.68, 0);
-    windshield.rotation.z = 0.36;
-    trainGroup.add(windshield);
+    // Sculpted Saffron Aerodynamic Nose Livery Sweep
+    const noseCrownShape = new THREE.Shape();
+    noseCrownShape.moveTo(-2.56, 0.25);
+    noseCrownShape.bezierCurveTo(-2.32, 0.46, -1.85, 0.62, -1.18, 0.64);
+    noseCrownShape.lineTo(1.86, 0.64);
+    noseCrownShape.lineTo(1.86, 0.46);
+    noseCrownShape.lineTo(-1.45, 0.46);
+    noseCrownShape.quadraticCurveTo(-2.22, 0.42, -2.56, 0.25);
+    const noseCrownGeo = new THREE.ExtrudeGeometry(noseCrownShape, {
+      depth: 0.96,
+      bevelEnabled: true,
+      bevelThickness: 0.02,
+      bevelSize: 0.015,
+      bevelSegments: 2,
+      curveSegments: 16,
+    });
+    const noseCrown = new THREE.Mesh(noseCrownGeo, saffronLiveryMat);
+    noseCrown.position.set(0, -0.09, -0.48);
+    proceduralRake.add(noseCrown);
 
-    // Nose Livery Stripe
-    const noseStripe = new THREE.Mesh(new THREE.BoxGeometry(3.85, 0.1, 0.97), stripeMat);
-    noseStripe.position.set(-0.2, 0.29, 0);
-    trainGroup.add(noseStripe);
+    // Swept Wrap-Around Gloss-Black Vande Bharat Cockpit Visor
+    const visorShape = new THREE.Shape();
+    visorShape.moveTo(-2.12, 0.56);
+    visorShape.bezierCurveTo(-1.88, 0.78, -1.48, 0.9, -1.05, 0.9);
+    visorShape.lineTo(-0.78, 0.9);
+    visorShape.lineTo(-0.98, 0.56);
+    visorShape.closePath();
+    const visorGeo = new THREE.ExtrudeGeometry(visorShape, {
+      depth: 0.94,
+      bevelEnabled: true,
+      bevelThickness: 0.025,
+      bevelSize: 0.02,
+      bevelSegments: 3,
+      curveSegments: 14,
+    });
+    const windshield = new THREE.Mesh(visorGeo, windshieldMat);
+    windshield.position.set(0, 0.01, -0.47);
+    proceduralRake.add(windshield);
 
-    // Nose Lead Cabin Windows
-    for (let wx = -0.3; wx <= 1.2; wx += 0.45) {
-      const win = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.22, 0.98), cabinWindowMat);
-      win.position.set(wx, 0.6, 0);
-      trainGroup.add(win);
+    // Front Coupler Cover & Aerodynamic Lower Valance
+    const noseSkirt = new THREE.Mesh(new THREE.BoxGeometry(4.25, 0.14, 0.88), skirtMat);
+    noseSkirt.position.set(-0.32, 0.11, 0);
+    proceduralRake.add(noseSkirt);
+
+    // Lower Navy/Gold Trim Line on Nose
+    const noseLowerStripe = new THREE.Mesh(new THREE.BoxGeometry(4.15, 0.055, 0.99), stripeMat);
+    noseLowerStripe.position.set(-0.22, 0.25, 0);
+    proceduralRake.add(noseLowerStripe);
+
+    // Continuous Smoked Glass Window Band on Lead Coach
+    const leadGlassBand = new THREE.Mesh(new THREE.BoxGeometry(2.45, 0.25, 0.99), windowBandMat);
+    leadGlassBand.position.set(0.55, 0.65, 0);
+    proceduralRake.add(leadGlassBand);
+
+    for (let wx = -0.32; wx <= 1.48; wx += 0.52) {
+      const paneGlow = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.17, 1.005), cabinWindowMat);
+      paneGlow.position.set(wx, 0.65, 0);
+      proceduralRake.add(paneGlow);
+    }
+
+    // Twin Sleek LED DRL Headlamps
+    for (const dz of [-0.26, 0.26]) {
+      const drl = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.05, 0.14), drlMat);
+      drl.position.set(-2.52, 0.29, dz);
+      drl.rotation.z = 0.26;
+      proceduralRake.add(drl);
     }
 
     // Volumetric Golden Headlamp Cone + Lens Flare Sprite
@@ -438,72 +529,184 @@ export function HeroTrainScene({ isDark }: { isDark: boolean }) {
     const beamMat = new THREE.MeshBasicMaterial({
       map: beamTex,
       transparent: true,
-      opacity: themeRef.current ? 0.92 : 0.56,
+      opacity: themeRef.current ? 0.9 : 0.48,
       blending: THREE.AdditiveBlending,
       depthWrite: false,
       side: THREE.DoubleSide,
     });
-    const beamPlane1 = new THREE.Mesh(new THREE.PlaneGeometry(5.6, 1.9), beamMat);
-    beamPlane1.position.set(-5.05, 0.24, 0.02);
+    const beamPlane1 = new THREE.Mesh(new THREE.PlaneGeometry(5.6, 1.8), beamMat);
+    beamPlane1.position.set(-5.35, 0.24, 0.02);
     beamPlane1.rotation.z = 0.06;
-    trainGroup.add(beamPlane1);
+    proceduralRake.add(beamPlane1);
 
-    const beamPlane2 = new THREE.Mesh(new THREE.PlaneGeometry(5.2, 1.4), beamMat);
-    beamPlane2.position.set(-4.85, 0.24, 0.02);
+    const beamPlane2 = new THREE.Mesh(new THREE.PlaneGeometry(5.2, 1.3), beamMat);
+    beamPlane2.position.set(-5.15, 0.24, 0.02);
     beamPlane2.rotation.x = Math.PI / 2.6;
     beamPlane2.rotation.z = 0.06;
-    trainGroup.add(beamPlane2);
+    proceduralRake.add(beamPlane2);
 
-    const flareTex = createRadialGlowTexture('rgba(255,250,220,1)', 'rgba(232,193,102,0.55)');
+    const flareTex = createRadialGlowTexture('rgba(255,250,220,1)', 'rgba(234,88,12,0.52)');
     const flareSprite = new THREE.Sprite(
       new THREE.SpriteMaterial({
         map: flareTex,
         transparent: true,
-        opacity: themeRef.current ? 0.95 : 0.75,
+        opacity: themeRef.current ? 0.95 : 0.72,
         blending: THREE.AdditiveBlending,
         depthWrite: false,
       })
     );
-    flareSprite.scale.set(1.25, 1.25, 1);
-    flareSprite.position.set(-2.36, 0.26, 0.22);
-    trainGroup.add(flareSprite);
+    flareSprite.scale.set(1.2, 1.2, 1);
+    flareSprite.position.set(-2.68, 0.27, 0.26);
+    proceduralRake.add(flareSprite);
 
-    // 4 Articulated Passenger Coaches
-    const coachBodyGeo = new THREE.BoxGeometry(3.45, 0.84, 0.88);
-    const coachStripeGeo = new THREE.BoxGeometry(3.46, 0.1, 0.91);
-    const coachSkirtGeo = new THREE.BoxGeometry(3.2, 0.14, 0.82);
-    const coachWindowGeo = new THREE.BoxGeometry(0.32, 0.22, 0.91);
-    const roofPodGeo = new THREE.BoxGeometry(1.1, 0.07, 0.48);
+    // 2. Sculpted Chamfered Coach Profile (Rounded Roof + Tapered Lower Skirt)
+    const coachProfile = new THREE.Shape();
+    coachProfile.moveTo(-0.44, 0.14);
+    coachProfile.lineTo(0.44, 0.14);
+    coachProfile.quadraticCurveTo(0.49, 0.55, 0.45, 0.88);
+    coachProfile.quadraticCurveTo(0.38, 1.0, 0.0, 1.01);
+    coachProfile.quadraticCurveTo(-0.38, 1.0, -0.45, 0.88);
+    coachProfile.quadraticCurveTo(-0.49, 0.55, -0.44, 0.14);
+
+    const coachBodyGeo = new THREE.ExtrudeGeometry(coachProfile, {
+      depth: 3.52,
+      bevelEnabled: true,
+      bevelThickness: 0.03,
+      bevelSize: 0.02,
+      bevelSegments: 3,
+      curveSegments: 12,
+    });
+
+    const coachSaffronGeo = new THREE.BoxGeometry(3.56, 0.15, 0.99);
+    const coachLowerStripeGeo = new THREE.BoxGeometry(3.56, 0.055, 0.995);
+    const coachWindowBandGeo = new THREE.BoxGeometry(3.26, 0.25, 0.995);
+    const coachGlassPaneGeo = new THREE.BoxGeometry(0.42, 0.17, 1.01);
+    const coachDoorGeo = new THREE.BoxGeometry(0.24, 0.62, 1.0);
+    const coachSkirtGeo = new THREE.BoxGeometry(3.4, 0.15, 0.86);
+    const roofFairingGeo = new THREE.BoxGeometry(2.65, 0.075, 0.56);
+    const gangwayGeo = new THREE.BoxGeometry(0.24, 0.74, 0.78);
+    const wheelGeo = new THREE.CylinderGeometry(0.11, 0.11, 0.82, 16);
+
+    // Authentic Diamond/Z-Arm Pantograph reaching Overhead Catenary Wire
+    const buildPantograph = () => {
+      const pGroup = new THREE.Group();
+      const base = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.05, 0.42), skirtMat);
+      pGroup.add(base);
+      const lowerArm = new THREE.Mesh(new THREE.BoxGeometry(0.52, 0.035, 0.035), railSteelMat);
+      lowerArm.position.set(0.14, 0.16, 0);
+      lowerArm.rotation.z = 0.58;
+      pGroup.add(lowerArm);
+      const upperArm = new THREE.Mesh(new THREE.BoxGeometry(0.54, 0.03, 0.03), railSteelMat);
+      upperArm.position.set(0.12, 0.4, 0);
+      upperArm.rotation.z = -0.52;
+      pGroup.add(upperArm);
+      const panHead = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.03, 0.56), saffronLiveryMat);
+      panHead.position.set(-0.08, 0.53, 0);
+      pGroup.add(panHead);
+      return pGroup;
+    };
 
     for (let c = 0; c < 4; c++) {
-      const cx = 3.65 + c * 3.68;
+      const cx = 3.78 + c * 3.76;
       const coach = new THREE.Group();
       coach.position.set(cx, 0, 0);
 
+      const gangway = new THREE.Mesh(gangwayGeo, skirtMat);
+      gangway.position.set(-1.88, 0.54, 0);
+      coach.add(gangway);
+
       const body = new THREE.Mesh(coachBodyGeo, fuselageMat);
-      body.position.set(0, 0.54, 0);
+      body.rotation.y = Math.PI / 2;
+      body.position.set(-1.76, 0, 0);
       coach.add(body);
 
-      const stripe = new THREE.Mesh(coachStripeGeo, stripeMat);
-      stripe.position.set(0, 0.29, 0);
-      coach.add(stripe);
+      const saffronBand = new THREE.Mesh(coachSaffronGeo, saffronLiveryMat);
+      saffronBand.position.set(0, 0.44, 0);
+      coach.add(saffronBand);
 
-      const skirt = new THREE.Mesh(coachSkirtGeo, skirtMat);
-      skirt.position.set(0, 0.1, 0);
-      coach.add(skirt);
+      const lowerTrim = new THREE.Mesh(coachLowerStripeGeo, stripeMat);
+      lowerTrim.position.set(0, 0.25, 0);
+      coach.add(lowerTrim);
 
-      const pod = new THREE.Mesh(roofPodGeo, skirtMat);
-      pod.position.set(0, 0.98, 0);
-      coach.add(pod);
+      const winBand = new THREE.Mesh(coachWindowBandGeo, windowBandMat);
+      winBand.position.set(0, 0.66, 0);
+      coach.add(winBand);
 
-      for (let w = -1.25; w <= 1.25; w += 0.5) {
-        const win = new THREE.Mesh(coachWindowGeo, cabinWindowMat);
-        win.position.set(w, 0.6, 0);
-        coach.add(win);
+      for (let w = -1.26; w <= 1.26; w += 0.505) {
+        const pane = new THREE.Mesh(coachGlassPaneGeo, cabinWindowMat);
+        pane.position.set(w, 0.66, 0);
+        coach.add(pane);
       }
 
-      trainGroup.add(coach);
+      for (const dx of [-1.52, 1.52]) {
+        const door = new THREE.Mesh(coachDoorGeo, windowBandMat);
+        door.position.set(dx, 0.52, 0);
+        coach.add(door);
+      }
+
+      const skirt = new THREE.Mesh(coachSkirtGeo, skirtMat);
+      skirt.position.set(0, 0.11, 0);
+      coach.add(skirt);
+
+      for (const wx of [-1.2, -0.82, 0.82, 1.2]) {
+        const wheel = new THREE.Mesh(wheelGeo, wheelMat);
+        wheel.rotation.x = Math.PI / 2;
+        wheel.position.set(wx, 0.09, 0);
+        coach.add(wheel);
+      }
+
+      const fairing = new THREE.Mesh(roofFairingGeo, skirtMat);
+      fairing.position.set(0, 1.02, 0);
+      coach.add(fairing);
+
+      if (c === 1) {
+        const panto = buildPantograph();
+        panto.position.set(0, 1.05, 0);
+        coach.add(panto);
+      }
+
+      proceduralRake.add(coach);
     }
+
+    // Auto-Load Custom Sketchfab / Blender `.glb` Vande Bharat Model if placed at `public/models/vande-bharat.glb`
+    let disposed = false;
+    fetch('/models/vande-bharat.glb', { method: 'HEAD' })
+      .then(async (res) => {
+        if (!res.ok || disposed) return;
+        // @ts-expect-error three/examples jsm loader has no bundled .d.ts in this project
+        const mod = await import('three/examples/jsm/loaders/GLTFLoader.js');
+        if (disposed || !mod?.GLTFLoader) return;
+        const gltfLoader = new mod.GLTFLoader();
+        const ThreeAny = THREE as unknown as Record<string, new () => { setFromObject: (o: unknown) => { getSize: (v: THREE.Vector3) => void; getCenter: (v: THREE.Vector3) => void; min: { y: number } } }>;
+        gltfLoader.load(
+          '/models/vande-bharat.glb',
+          (gltf: { scene: THREE.Group }) => {
+            if (disposed) return;
+            const model = gltf.scene;
+            const box = new ThreeAny.Box3().setFromObject(model);
+            const size = new THREE.Vector3();
+            box.getSize(size);
+            const maxDim = Math.max(size.x, size.y, size.z) || 1;
+            const scale = 17.5 / maxDim;
+            model.scale.set(scale, scale, scale);
+
+            const scaledBox = new ThreeAny.Box3().setFromObject(model);
+            const center = new THREE.Vector3();
+            scaledBox.getCenter(center);
+            model.position.set(-center.x + 5.8, -scaledBox.min.y + 0.04, -center.z);
+
+            proceduralRake.visible = false;
+            trainGroup.add(model);
+          },
+          undefined,
+          () => {
+            // Keep upgraded procedural Vande Bharat rake on load error
+          }
+        );
+      })
+      .catch(() => {
+        // Keep upgraded procedural Vande Bharat rake when no custom GLB is present
+      });
 
     // Glowing Speed Light-Trails behind & beside the train
     const trailCount = 26;
@@ -597,9 +800,9 @@ export function HeroTrainScene({ isDark }: { isDark: boolean }) {
     let lastDark = themeRef.current;
     const syncThemeColors = (dark: boolean) => {
       if (scene.fog instanceof THREE.FogExp2) {
-        scene.fog.color.setHex(dark ? 0x0b1120 : 0xfaf9f6);
+        scene.fog.color.setHex(dark ? 0x060d1f : 0xf4f7fc);
       }
-      skyUniforms.uTopColor.value.setHex(dark ? 0x0b1120 : 0xfaf9f6);
+      skyUniforms.uTopColor.value.setHex(dark ? 0x060d1f : 0xf4f7fc);
       skyUniforms.uMidColor.value.setHex(dark ? 0x131e38 : 0xfbf3df);
       skyUniforms.uHorizonColor.value.setHex(dark ? 0x262642 : 0xf4e0ba);
       skyUniforms.uSunColor.value.setHex(dark ? 0xe8c166 : 0xfff7d6);
@@ -613,14 +816,16 @@ export function HeroTrainScene({ isDark }: { isDark: boolean }) {
       stoneMat.color.setHex(dark ? 0x26324d : 0x938270);
       catenaryMat.color.setHex(dark ? 0xe8c166 : 0x475569);
 
-      fuselageMat.color.setHex(dark ? 0xe2e8f0 : 0xffffff);
-      stripeMat.color.setHex(dark ? 0xe8c166 : 0x2563eb);
-      stripeMat.emissive.setHex(dark ? 0xd4a338 : 0x1e40af);
-      stripeMat.emissiveIntensity = dark ? 0.35 : 0.15;
-      cabinWindowMat.color.setHex(dark ? 0xfbbf24 : 0x172554);
-      cabinWindowMat.emissive.setHex(dark ? 0xfde68a : 0xf59e0b);
-      cabinWindowMat.emissiveIntensity = dark ? 1.85 : 0.72;
-      beamMat.opacity = dark ? 0.92 : 0.56;
+      fuselageMat.color.setHex(dark ? 0xe2e8f0 : 0xf8fafc);
+      saffronLiveryMat.emissive.setHex(dark ? 0xc2410c : 0x9a3412);
+      saffronLiveryMat.emissiveIntensity = dark ? 0.28 : 0.08;
+      stripeMat.color.setHex(dark ? 0xe8c166 : 0x0b2559);
+      stripeMat.emissive.setHex(dark ? 0xd4a338 : 0x0b2559);
+      stripeMat.emissiveIntensity = dark ? 0.28 : 0.1;
+      cabinWindowMat.color.setHex(dark ? 0xfde68a : 0x1e3a5f);
+      cabinWindowMat.emissive.setHex(dark ? 0xfbbf24 : 0x93c5fd);
+      cabinWindowMat.emissiveIntensity = dark ? 1.15 : 0.28;
+      beamMat.opacity = dark ? 0.9 : 0.48;
       flareSprite.material.opacity = dark ? 0.98 : 0.8;
       trailMat.color.setHex(dark ? 0xf3d58d : 0x60a5fa);
       trailMat.opacity = dark ? 0.85 : 0.58;
@@ -685,6 +890,7 @@ export function HeroTrainScene({ isDark }: { isDark: boolean }) {
     motionMq.addEventListener('change', onMotionPrefChange);
 
     return () => {
+      disposed = true;
       motionMq.removeEventListener('change', onMotionPrefChange);
       window.removeEventListener('pointermove', onPointerMove);
       window.removeEventListener('resize', handleResize);

@@ -55,7 +55,7 @@ export const CoachPositionWayfinding: React.FC<CoachPositionWayfindingProps> = (
             'inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-[11px] font-semibold shrink-0',
             isDark
               ? 'bg-[#0B1120]/70 border-[#E8C166]/25 text-[#E8C166]'
-              : 'bg-[#FAF9F6] border-slate-200 text-[#0F1E3D]'
+              : 'bg-[#F4F7FC] border-slate-200 text-[#0F1E3D]'
           )}
         >
           <TrainFront size={13} className={isDark ? 'text-[#E8C166]' : 'text-[#D97706]'} />
@@ -225,7 +225,7 @@ export const CoachPositionWayfinding: React.FC<CoachPositionWayfindingProps> = (
                             isUser
                               ? isDark
                                 ? '#0B1120'
-                                : '#FAF9F6'
+                                : '#F4F7FC'
                               : isDark
                                 ? '#0F172A'
                                 : '#FFFFFF'
@@ -275,7 +275,7 @@ export const CoachPositionWayfinding: React.FC<CoachPositionWayfindingProps> = (
               'mt-2.5 rounded-xl border px-4 py-2.5 flex items-center justify-between gap-4',
               isDark
                 ? 'bg-[#0B1120]/70 border-[#E8C166]/20'
-                : 'bg-[#FAF9F6] border-slate-200'
+                : 'bg-[#F4F7FC] border-slate-200'
             )}
           >
             <div className="flex items-center gap-2.5">

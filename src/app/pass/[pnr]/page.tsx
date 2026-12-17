@@ -40,7 +40,7 @@ function DigitalBoardingPassContent() {
     <div
       className={cn(
         'min-h-[100dvh] flex flex-col transition-colors',
-        isDark ? 'bg-[#0B1120] text-[#F8FAFC]' : 'bg-[#FAF9F6] text-[#0F1E3D]'
+        isDark ? 'bg-[#0B1120] text-[#F8FAFC]' : 'bg-[#F4F7FC] text-[#0F1E3D]'
       )}
     >
       <Toaster richColors position="top-center" theme={isDark ? 'dark' : 'light'} />

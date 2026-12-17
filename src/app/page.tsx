@@ -10,6 +10,7 @@ import { PremiumNavbar } from '@/components/ui/PremiumNavbar';
 import { IrctcLogo } from '@/components/IrctcLogo';
 import { HeroTrainScene } from '@/lib/three/HeroTrainScene';
 import { HomeSearchBar } from '@/components/home/HomeSearchBar';
+import { ResumeQuickJumpStrip } from '@/components/home/ResumeQuickJumpStrip';
 import { ServicesShowcase } from '@/components/home/ServicesShowcase';
 import { MobileHomeView } from '@/components/mobile/MobileHomeView';
 
@@ -83,6 +84,7 @@ export default function HomePage() {
 
           <div data-hero-enter>
             <HomeSearchBar />
+            <ResumeQuickJumpStrip />
           </div>
         </div>
       </section>

@@ -47,7 +47,7 @@ export const BoardingPassModal: React.FC<BoardingPassModalProps> = ({
           'w-full max-w-md rounded-[26px] border p-3 sm:p-4 shadow-2xl transition-all my-auto',
           isDark
             ? 'bg-[#0B1120] border-[#E8C166]/35 text-[#F8FAFC]'
-            : 'bg-[#FAF9F6] border-slate-200 text-[#0F1E3D]'
+            : 'bg-[#F4F7FC] border-slate-200 text-[#0F1E3D]'
         )}
       >
         {/* Modal Header */}

@@ -70,7 +70,7 @@ export function TelemetryDrawer({
           'relative h-full w-full max-w-lg overflow-y-auto border-l p-5 sm:p-6 shadow-2xl transition-transform duration-300',
           isDark
             ? 'bg-[#0B1120] border-[#E8C166]/25 text-[#F8FAFC]'
-            : 'bg-[#FAF9F6] border-slate-200 text-[#0F1E3D]'
+            : 'bg-[#F4F7FC] border-slate-200 text-[#0F1E3D]'
         )}
         style={{ transitionTimingFunction: 'var(--ease-drawer)' }}
       >
@@ -280,7 +280,7 @@ export function TelemetryDrawer({
           >
             <div className="flex items-center justify-between mb-2.5">
               <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider">
-                <Webhook size={14} className="text-purple-500" />
+                <Webhook size={14} className="text-[#1D5BFF] dark:text-[#38BDF8]" />
                 Idempotent Webhook Ledger
               </span>
               <span className="text-[10px] font-mono text-emerald-500">HMAC-SHA256</span>

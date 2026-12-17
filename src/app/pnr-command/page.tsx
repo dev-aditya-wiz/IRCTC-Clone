@@ -20,10 +20,18 @@ export default function PNRCommandPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-[#FAF9F6] dark:bg-[#0B1120] text-slate-900 dark:text-slate-100 transition-colors">
+    <div className="min-h-screen bg-[#F4F7FC] dark:bg-[#0B1120] text-slate-900 dark:text-slate-100 transition-colors">
       <PremiumNavbar />
 
-      <div className="mx-auto max-w-7xl px-4 py-8 pt-32">
+      <div className="mx-auto max-w-7xl px-4 py-8 pt-28">
+        <div className="mb-5">
+          <h1 className="text-2xl sm:text-[28px] font-extrabold tracking-tight text-[#0B1F47] dark:text-[#F8FAFC]">
+            PNR Status &amp; Live Journey
+          </h1>
+          <p className="mt-1 text-sm text-[#435574] dark:text-slate-400">
+            Real-time coach position, platform wayfinding, and live running status
+          </p>
+        </div>
         {/* Quick Info Row */}
         <div className="mb-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="flex items-center gap-2">

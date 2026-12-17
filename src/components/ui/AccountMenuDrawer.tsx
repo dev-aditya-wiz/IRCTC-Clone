@@ -199,7 +199,7 @@ export function AccountMenuDrawer({ open, onClose }: AccountMenuDrawerProps) {
           'relative z-10 flex h-full w-full max-w-[380px] flex-col border-l shadow-2xl transition-transform duration-300 ease-[var(--ease-drawer)] tabular-nums',
           isDark
             ? 'bg-[#0B1120] border-[#E8C166]/20 text-[#F8FAFC]'
-            : 'bg-[#FAF9F6] border-[#E5E7EB] text-[#0F1E3D]',
+            : 'bg-[#F4F7FC] border-[#E5E7EB] text-[#0F1E3D]',
           isVisible ? 'translate-x-0' : 'translate-x-full'
         )}
       >
@@ -238,7 +238,7 @@ export function AccountMenuDrawer({ open, onClose }: AccountMenuDrawerProps) {
               'inline-flex h-9 w-9 items-center justify-center rounded-full border transition-colors cursor-pointer',
               isDark
                 ? 'border-[#E8C166]/25 bg-[#0B1120] text-slate-200 hover:border-[#E8C166]/60 hover:text-[#E8C166]'
-                : 'border-[#E5E7EB] bg-[#FAF9F6] text-[#0F1E3D] hover:bg-slate-100'
+                : 'border-[#E5E7EB] bg-[#F4F7FC] text-[#0F1E3D] hover:bg-slate-100'
             )}
           >
             <X size={16} />
@@ -263,7 +263,7 @@ export function AccountMenuDrawer({ open, onClose }: AccountMenuDrawerProps) {
                       'flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-sm font-bold tracking-wide border',
                       isDark
                         ? 'bg-[#E8C166]/15 border-[#E8C166]/40 text-[#E8C166]'
-                        : 'bg-[#0F1E3D] border-[#0F1E3D] text-[#FAF9F6]'
+                        : 'bg-[#0F1E3D] border-[#0F1E3D] text-[#F4F7FC]'
                     )}
                   >
                     {getInitials(user.fullName)}
@@ -328,7 +328,7 @@ export function AccountMenuDrawer({ open, onClose }: AccountMenuDrawerProps) {
                       'flex h-10 w-10 shrink-0 items-center justify-center rounded-full border',
                       isDark
                         ? 'bg-[#0B1120] border-[#E8C166]/30 text-[#E8C166]'
-                        : 'bg-[#FAF9F6] border-[#E5E7EB] text-[#0F1E3D]'
+                        : 'bg-[#F4F7FC] border-[#E5E7EB] text-[#0F1E3D]'
                     )}
                   >
                     <User size={18} />
@@ -383,7 +383,7 @@ export function AccountMenuDrawer({ open, onClose }: AccountMenuDrawerProps) {
                     'flex h-7 w-7 items-center justify-center rounded-lg border',
                     isDark
                       ? 'bg-[#0B1120] border-[#E8C166]/30 text-[#E8C166]'
-                      : 'bg-[#FAF9F6] border-[#E5E7EB] text-[#D97706]'
+                      : 'bg-[#F4F7FC] border-[#E5E7EB] text-[#D97706]'
                   )}
                 >
                   <Wallet size={14} />
@@ -616,7 +616,7 @@ export function AccountMenuDrawer({ open, onClose }: AccountMenuDrawerProps) {
                     onClick={onClose}
                     className={cn(
                       'flex items-center justify-between gap-3 px-3.5 py-3 transition-colors group',
-                      isDark ? 'hover:bg-white/[0.04]' : 'hover:bg-[#FAF9F6]'
+                      isDark ? 'hover:bg-white/[0.04]' : 'hover:bg-[#F4F7FC]'
                     )}
                   >
                     <div className="flex items-center gap-3 min-w-0">
@@ -625,7 +625,7 @@ export function AccountMenuDrawer({ open, onClose }: AccountMenuDrawerProps) {
                           'flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border',
                           isDark
                             ? 'bg-[#0B1120] border-[#E8C166]/25 text-[#E8C166]'
-                            : 'bg-[#FAF9F6] border-[#E5E7EB] text-[#0F1E3D]'
+                            : 'bg-[#F4F7FC] border-[#E5E7EB] text-[#0F1E3D]'
                         )}
                       >
                         <Icon size={15} />
@@ -705,7 +705,7 @@ export function AccountMenuDrawer({ open, onClose }: AccountMenuDrawerProps) {
                             : 'bg-[#0F1E3D] border-[#0F1E3D] text-white'
                           : isDark
                             ? 'bg-[#0B1120]/60 border-[#E8C166]/10 text-slate-200 hover:border-[#E8C166]/30'
-                            : 'bg-[#FAF9F6] border-[#E5E7EB] text-[#0F1E3D] hover:border-slate-300'
+                            : 'bg-[#F4F7FC] border-[#E5E7EB] text-[#0F1E3D] hover:border-slate-300'
                       )}
                     >
                       <span className="truncate">{label}</span>
@@ -785,7 +785,7 @@ export function AccountMenuDrawer({ open, onClose }: AccountMenuDrawerProps) {
                 'flex items-center justify-between rounded-xl border px-3 py-2 text-xs font-semibold transition-colors',
                 isDark
                   ? 'border-[#E8C166]/20 bg-[#0B1120]/70 text-[#F8FAFC] hover:border-[#E8C166]/50'
-                  : 'border-[#E5E7EB] bg-[#FAF9F6] text-[#0F1E3D] hover:border-slate-300'
+                  : 'border-[#E5E7EB] bg-[#F4F7FC] text-[#0F1E3D] hover:border-slate-300'
               )}
             >
               <span className="inline-flex items-center gap-2">
@@ -810,7 +810,7 @@ export function AccountMenuDrawer({ open, onClose }: AccountMenuDrawerProps) {
                   'flex items-center gap-1.5 rounded-xl border px-2.5 py-2 text-[11px] font-semibold transition-colors',
                   isDark
                     ? 'border-[#E8C166]/15 bg-[#0B1120]/50 text-slate-200 hover:border-[#E8C166]/40'
-                    : 'border-[#E5E7EB] bg-[#FAF9F6] text-[#0F1E3D] hover:border-slate-300'
+                    : 'border-[#E5E7EB] bg-[#F4F7FC] text-[#0F1E3D] hover:border-slate-300'
                 )}
               >
                 <Headset size={12} className="shrink-0" />
@@ -824,7 +824,7 @@ export function AccountMenuDrawer({ open, onClose }: AccountMenuDrawerProps) {
                   'flex items-center gap-1.5 rounded-xl border px-2.5 py-2 text-[11px] font-semibold transition-colors',
                   isDark
                     ? 'border-[#E8C166]/15 bg-[#0B1120]/50 text-slate-200 hover:border-[#E8C166]/40'
-                    : 'border-[#E5E7EB] bg-[#FAF9F6] text-[#0F1E3D] hover:border-slate-300'
+                    : 'border-[#E5E7EB] bg-[#F4F7FC] text-[#0F1E3D] hover:border-slate-300'
                 )}
               >
                 <FileText size={12} className="shrink-0" />

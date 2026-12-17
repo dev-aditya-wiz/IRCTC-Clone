@@ -29,6 +29,7 @@ import { GoldenHourWindowBanner } from '@/components/booking/GoldenHourWindowBan
 import { TelemetryDrawer } from '@/components/booking/TelemetryDrawer';
 import { MobileTatkalCheckout } from '@/components/mobile/MobileTatkalCheckout';
 import { useTheme } from '@/context/ThemeContext';
+import { useLanguage } from '@/context/LanguageContext';
 import { useAuth } from '@/context/AuthContext';
 import { useWallet } from '@/context/WalletContext';
 import { MOCK_TRAINS, SAVED_PASSENGERS, STATIONS } from '@/lib/mock-data';
@@ -82,6 +83,7 @@ function formatJourneyDateLabel(iso: string): string {
 
 function BookingPageContent() {
   const { theme } = useTheme();
+  const { t } = useLanguage();
   const isDark = theme === 'dark';
   const { user } = useAuth();
   const { balance: walletBalance } = useWallet();
@@ -276,6 +278,72 @@ function BookingPageContent() {
         return { ...prev, [preferredSeat.berthNumber]: paxId };
       });
     }
+  };
+
+  // Handle 1-Tap Saved Master List quick fill (Rohan Sharma, Priya Sharma, Family Pair)
+  const applyMasterPreset = (preset: 'rohan' | 'priya' | 'family') => {
+    const presets: Record<'rohan' | 'priya', Passenger> = {
+      rohan: {
+        id: 'master_rohan_sharma',
+        name: 'Rohan Sharma',
+        age: 28,
+        gender: 'M',
+        relation: 'Self',
+        berthPreference: 'Lower Berth (LB)',
+        tags: ['1-Tap Master'],
+        selected: true,
+      },
+      priya: {
+        id: 'master_priya_sharma',
+        name: 'Priya Sharma',
+        age: 26,
+        gender: 'F',
+        relation: 'Spouse',
+        berthPreference: 'Upper Berth (UB)',
+        tags: ['1-Tap Master'],
+        selected: true,
+      },
+    };
+
+    const targets: Passenger[] =
+      preset === 'family' ? [presets.rohan, presets.priya] : [presets[preset]];
+
+    setPassengers((prev) => {
+      const next = [...prev];
+      for (const item of targets) {
+        const idx = next.findIndex((p) => p.id === item.id || p.name === item.name);
+        if (idx >= 0) {
+          next[idx] = { ...next[idx], selected: true };
+        } else {
+          next.unshift(item);
+        }
+      }
+      return next;
+    });
+
+    setSelectedAssignments((prev) => {
+      const next = { ...prev };
+      for (const item of targets) {
+        if (Object.values(next).includes(item.id)) continue;
+        const prefType = preferredBerthCode(item.berthPreference);
+        const availableSeats = baySeats.filter(
+          (s) => s.status === 'AVAILABLE' && !next[s.berthNumber]
+        );
+        const match =
+          (prefType ? availableSeats.find((s) => s.berthType === prefType) : undefined) ??
+          availableSeats[0];
+        if (match) {
+          next[match.berthNumber] = item.id;
+        }
+      }
+      return next;
+    });
+
+    toast.success(
+      preset === 'family'
+        ? 'Family Pair auto-filled in 1 tap'
+        : `${targets[0].name} auto-filled in 1 tap`
+    );
   };
 
   // Handle adding a new passenger from modal
@@ -779,6 +847,19 @@ function BookingPageContent() {
         {/* Page Heading */}
         <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
           <div>
+            <div className="flex flex-wrap items-center gap-2 mb-1.5">
+              <span
+                className={cn(
+                  'inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11px] font-bold',
+                  isDark
+                    ? 'border-emerald-500/35 bg-emerald-500/10 text-emerald-300'
+                    : 'border-emerald-200 bg-emerald-50 text-[#059669]'
+                )}
+              >
+                <ShieldCheck size={12} aria-hidden="true" />
+                <span>{t.guestPreviewBadge}</span>
+              </span>
+            </div>
             <h1
               className={cn(
                 'text-2xl sm:text-[28px] font-extrabold tracking-tight',
@@ -829,12 +910,82 @@ function BookingPageContent() {
                   <h2
                     id="saved-pax-heading"
                     className={cn(
-                      'text-[17px] font-bold tracking-tight mb-4',
+                      'text-[17px] font-bold tracking-tight mb-3',
                       isDark ? 'text-[#F8FAFC]' : 'text-[var(--text-primary)]'
                     )}
                   >
                     Quick-Select Saved Passengers (1-Click Tatkal)
                   </h2>
+
+                  {/* 1-Tap Saved Master List Pill Bar */}
+                  <div
+                    role="group"
+                    aria-label="1-Tap Saved Master List"
+                    className={cn(
+                      'mb-4 rounded-xl border px-3 py-2.5 flex flex-wrap items-center gap-2',
+                      isDark
+                        ? 'bg-[#060D1F]/65 border-[#94C5FF]/16'
+                        : 'bg-[#F4F7FC] border-[#DCE5F2]'
+                    )}
+                  >
+                    <span
+                      className={cn(
+                        'inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider shrink-0',
+                        isDark ? 'text-[#F5C451]' : 'text-[#EA580C]'
+                      )}
+                    >
+                      <Zap size={12} className="fill-current" aria-hidden="true" />
+                      {t.masterListLabel}
+                    </span>
+
+                    <button
+                      type="button"
+                      onClick={() => applyMasterPreset('rohan')}
+                      className={cn(
+                        'inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold tabular-nums transition-colors cursor-pointer',
+                        passengers.some((p) => p.id === 'master_rohan_sharma' && p.selected)
+                          ? isDark
+                            ? 'border-[#F5C451] bg-[#F5C451]/15 text-[#F5C451]'
+                            : 'border-[#1D5BFF] bg-[#1D5BFF] text-white'
+                          : isDark
+                            ? 'border-slate-700 bg-[#0E1A33] text-slate-200 hover:border-[#F5C451]/50'
+                            : 'border-[#DCE5F2] bg-white text-[#0B2559] hover:border-[#1D5BFF]'
+                      )}
+                    >
+                      <span>Rohan Sharma (M, 28, LB)</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => applyMasterPreset('priya')}
+                      className={cn(
+                        'inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold tabular-nums transition-colors cursor-pointer',
+                        passengers.some((p) => p.id === 'master_priya_sharma' && p.selected)
+                          ? isDark
+                            ? 'border-[#F5C451] bg-[#F5C451]/15 text-[#F5C451]'
+                            : 'border-[#1D5BFF] bg-[#1D5BFF] text-white'
+                          : isDark
+                            ? 'border-slate-700 bg-[#0E1A33] text-slate-200 hover:border-[#F5C451]/50'
+                            : 'border-[#DCE5F2] bg-white text-[#0B2559] hover:border-[#1D5BFF]'
+                      )}
+                    >
+                      <span>Priya Sharma (F, 26, UB)</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => applyMasterPreset('family')}
+                      className={cn(
+                        'inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-bold transition-colors cursor-pointer',
+                        isDark
+                          ? 'border-[#F5C451]/45 bg-[#F5C451]/12 text-[#F5C451] hover:bg-[#F5C451]/20'
+                          : 'border-[#EA580C]/40 bg-orange-50 text-[#EA580C] hover:bg-orange-100/80'
+                      )}
+                    >
+                      <UserPlus size={12} aria-hidden="true" />
+                      <span>{t.addFamilyPair}</span>
+                    </button>
+                  </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-3">
                     {passengers.map((p) => {

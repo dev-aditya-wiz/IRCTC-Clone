@@ -222,7 +222,7 @@ export function AiAssistantSheet() {
             'mt-2.5 rounded-xl border p-3 space-y-2.5',
             isDark
               ? 'bg-[#0B1120]/85 border-[#E8C166]/25'
-              : 'bg-[#FAF9F6] border-slate-200'
+              : 'bg-[#F4F7FC] border-slate-200'
           )}
         >
           <div className="flex items-center justify-between gap-2">
@@ -341,7 +341,7 @@ export function AiAssistantSheet() {
           key={`catering_${idx}`}
           className={cn(
             'mt-2.5 rounded-xl border p-3 space-y-2.5',
-            isDark ? 'bg-[#0B1120]/85 border-[#E8C166]/25' : 'bg-[#FAF9F6] border-slate-200'
+            isDark ? 'bg-[#0B1120]/85 border-[#E8C166]/25' : 'bg-[#F4F7FC] border-slate-200'
           )}
         >
           <div className="flex items-center justify-between">
@@ -395,7 +395,7 @@ export function AiAssistantSheet() {
           key={`hub_${idx}`}
           className={cn(
             'mt-2.5 rounded-xl border p-3.5 space-y-2.5',
-            isDark ? 'bg-[#0B1120]/85 border-[#E8C166]/25' : 'bg-[#FAF9F6] border-slate-200'
+            isDark ? 'bg-[#0B1120]/85 border-[#E8C166]/25' : 'bg-[#F4F7FC] border-slate-200'
           )}
         >
           <div className="flex items-start justify-between gap-2">
@@ -437,7 +437,7 @@ export function AiAssistantSheet() {
           key={`conn_${idx}`}
           className={cn(
             'mt-2.5 rounded-xl border p-3.5 space-y-2',
-            isDark ? 'bg-[#0B1120]/85 border-[#E8C166]/25' : 'bg-[#FAF9F6] border-slate-200'
+            isDark ? 'bg-[#0B1120]/85 border-[#E8C166]/25' : 'bg-[#F4F7FC] border-slate-200'
           )}
         >
           <div className="flex items-center justify-between">
@@ -477,7 +477,7 @@ export function AiAssistantSheet() {
         key={`vac_${idx}`}
         className={cn(
           'mt-2.5 rounded-xl border p-3.5 space-y-2',
-          isDark ? 'bg-[#0B1120]/85 border-[#E8C166]/25' : 'bg-[#FAF9F6] border-slate-200'
+          isDark ? 'bg-[#0B1120]/85 border-[#E8C166]/25' : 'bg-[#F4F7FC] border-slate-200'
         )}
       >
         <div className="flex items-center justify-between">
@@ -593,7 +593,7 @@ export function AiAssistantSheet() {
               data-vaul-no-drag=""
               className={cn(
                 'flex items-center gap-2 overflow-x-auto no-scrollbar px-4 py-2.5 border-b',
-                isDark ? 'border-[#E8C166]/10 bg-[#0B1120]/40' : 'border-slate-100 bg-[#FAF9F6]'
+                isDark ? 'border-[#E8C166]/10 bg-[#0B1120]/40' : 'border-slate-100 bg-[#F4F7FC]'
               )}
             >
               {QUICK_SUGGESTIONS.map((chip) => (
@@ -698,7 +698,7 @@ export function AiAssistantSheet() {
                   'flex-1 rounded-xl border px-3.5 py-2.5 text-base md:text-sm outline-none transition-colors',
                   isDark
                     ? 'bg-[#131C31] border-[#E8C166]/25 text-white placeholder:text-slate-400 focus:border-[#E8C166]'
-                    : 'bg-[#FAF9F6] border-slate-200 text-[#0F1E3D] placeholder:text-slate-400 focus:border-[#2563EB] focus:bg-white'
+                    : 'bg-[#F4F7FC] border-slate-200 text-[#0F1E3D] placeholder:text-slate-400 focus:border-[#2563EB] focus:bg-white'
                 )}
               />
 

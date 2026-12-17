@@ -96,7 +96,7 @@ export function MobileTatkalCheckout({
     <div
       className={cn(
         'md:hidden min-h-[100dvh] flex flex-col pt-safe pb-safe transition-colors',
-        isDark ? 'bg-[#0B1120] text-[#F8FAFC]' : 'bg-[#FAF9F6] text-[#0F1E3D]'
+        isDark ? 'bg-[#0B1120] text-[#F8FAFC]' : 'bg-[#F4F7FC] text-[#0F1E3D]'
       )}
     >
       {/* Mobile Top Header matching Mobile.png Screen 03 */}

@@ -22,11 +22,13 @@ import {
 import { Toaster, toast } from 'sonner';
 
 import { PremiumNavbar } from '@/components/ui/PremiumNavbar';
+import { SmartInfoDisplayBoard } from '@/components/ui/SmartInfoDisplayBoard';
 import { BoardingPassModal } from '@/components/pnr/BoardingPassModal';
 import { CoachPositionWayfinding } from '@/components/pnr/CoachPositionWayfinding';
 import { ECateringSection } from '@/components/pnr/ECateringSection';
 import { RailMadadDrawer } from '@/components/pnr/RailMadadDrawer';
 import { useTheme } from '@/context/ThemeContext';
+import { useLanguage } from '@/context/LanguageContext';
 import {
   LIVE_TIMELINE_STOPS,
   buildBoardingPassIcs,
@@ -44,12 +46,14 @@ function PnrCommandContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const { theme } = useTheme();
+  const { t } = useLanguage();
   const isDark = theme === 'dark';
 
   const rawPnrParam = typeof params?.pnr === 'string' ? params.pnr : '4829104821';
   const details = useMemo(() => getPnrCommandDetails(rawPnrParam), [rawPnrParam]);
 
   const [activeTab, setActiveTab] = useState<CommandTab>('tracking');
+  const [platformDisplayMode, setPlatformDisplayMode] = useState<boolean>(false);
   const [qrModalOpen, setQrModalOpen] = useState<boolean>(false);
   const [railMadadOpen, setRailMadadOpen] = useState<boolean>(false);
   const [heroImgError, setHeroImgError] = useState<boolean>(false);
@@ -209,31 +213,76 @@ function PnrCommandContent() {
             })}
           </nav>
 
-          {/* Surat • 28°C Weather Pill */}
-          <div
-            className={cn(
-              'hidden sm:flex items-center gap-2 rounded-full border px-3 py-1 text-left whitespace-nowrap shrink-0',
-              isDark
-                ? 'bg-[#0E1A33]/90 border-[#94C5FF]/20'
-                : 'bg-white border-[#DCE5F2] shadow-2xs'
-            )}
-          >
-            <Sun
-              size={14}
-              className={cn('shrink-0', isDark ? 'text-[#F5C451]' : 'text-[#EA580C]')}
-            />
-            <div className="flex items-center gap-1.5 leading-none whitespace-nowrap">
+          {/* Right: Platform Display Mode Toggle + Surat Weather Pill */}
+          <div className="flex items-center gap-2.5 shrink-0">
+            <label className="inline-flex items-center gap-2 cursor-pointer select-none whitespace-nowrap">
               <span
                 className={cn(
-                  'text-[11px] font-bold font-mono-num tabular-nums',
-                  isDark ? 'text-[#F8FAFC]' : 'text-[var(--text-primary)]'
+                  'text-[11px] font-bold tracking-tight',
+                  platformDisplayMode
+                    ? isDark
+                      ? 'text-[#F5C451]'
+                      : 'text-[#1D5BFF]'
+                    : isDark
+                      ? 'text-slate-300'
+                      : 'text-[#435574]'
                 )}
               >
-                Surat • 28°C
+                {t.platformDisplayMode}
               </span>
-              <span className={cn('text-[10px]', isDark ? 'text-slate-400' : 'text-[var(--text-muted)]')}>
-                Sunny
-              </span>
+              <button
+                type="button"
+                role="switch"
+                aria-checked={platformDisplayMode}
+                aria-label={t.platformDisplayMode}
+                onClick={() => setPlatformDisplayMode((v) => !v)}
+                className={cn(
+                  'relative inline-flex h-5 w-9 shrink-0 items-center rounded-full p-0.5 transition-colors cursor-pointer',
+                  platformDisplayMode
+                    ? isDark
+                      ? 'bg-[#F5C451]'
+                      : 'bg-[#1D5BFF]'
+                    : isDark
+                      ? 'bg-slate-700'
+                      : 'bg-slate-300'
+                )}
+              >
+                <span
+                  className={cn(
+                    'pointer-events-none block h-4 w-4 rounded-full bg-white shadow-xs transition-transform duration-200',
+                    platformDisplayMode ? 'translate-x-4' : 'translate-x-0',
+                    isDark && platformDisplayMode && 'bg-[#060D1F]'
+                  )}
+                />
+              </button>
+            </label>
+
+            {/* Surat • 28°C Weather Pill */}
+            <div
+              className={cn(
+                'hidden sm:flex items-center gap-2 rounded-full border px-3 py-1 text-left whitespace-nowrap shrink-0',
+                isDark
+                  ? 'bg-[#0E1A33]/90 border-[#94C5FF]/20'
+                  : 'bg-white border-[#DCE5F2] shadow-2xs'
+              )}
+            >
+              <Sun
+                size={14}
+                className={cn('shrink-0', isDark ? 'text-[#F5C451]' : 'text-[#EA580C]')}
+              />
+              <div className="flex items-center gap-1.5 leading-none whitespace-nowrap">
+                <span
+                  className={cn(
+                    'text-[11px] font-bold font-mono-num tabular-nums',
+                    isDark ? 'text-[#F8FAFC]' : 'text-[var(--text-primary)]'
+                  )}
+                >
+                  Surat • 28°C
+                </span>
+                <span className={cn('text-[10px]', isDark ? 'text-slate-400' : 'text-[var(--text-muted)]')}>
+                  Sunny
+                </span>
+              </div>
             </div>
           </div>
         </div>
@@ -299,9 +348,48 @@ function PnrCommandContent() {
         />
 
         {/* ===================================================================
-            6-COLUMN HERO PNR SUMMARY CARD + OFFLINE QR / .ICS BOARDING PASS
+            6-COLUMN HERO PNR SUMMARY CARD + SID PLATFORM DISPLAY MODE
            =================================================================== */}
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-6 pb-3">
+          {platformDisplayMode ? (
+            <div className="space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h1
+                  className={cn(
+                    'font-display text-xl sm:text-2xl font-bold tracking-tight tabular-nums',
+                    isDark ? 'text-[#F8FAFC]' : 'text-[var(--text-primary)]'
+                  )}
+                >
+                  PNR {details.formattedPnr} · {details.trainNumber} {details.trainName}
+                </h1>
+                <span
+                  className={cn(
+                    'inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[11px] font-bold tracking-wide',
+                    isDark
+                      ? 'bg-emerald-500/20 text-emerald-300 border-emerald-400/35'
+                      : 'bg-[#059669] text-white border-transparent'
+                  )}
+                >
+                  <Check size={11} strokeWidth={3} />
+                  {details.status}
+                </span>
+              </div>
+
+              <SmartInfoDisplayBoard
+                trainNumber={details.trainNumber}
+                trainName={details.trainName}
+                routeLabel={`${details.fromCode} → ${details.toCode}`}
+                nextStation={details.nextHalt}
+                etaTime={details.nextHaltEta}
+                initialCountdownSeconds={42 * 60}
+                platformNumber={details.platform.replace(/[^0-9]/g, '') || '4'}
+                coachCode={details.coach}
+                escalatorDistanceMeters={35}
+                connectingHref={`/connecting-routes?from=${details.fromCode}&to=${details.toCode}`}
+                isDark={isDark}
+              />
+            </div>
+          ) : (
           <section
             aria-label="PNR Hero Summary"
             style={{ animationDelay: '0ms' }}
@@ -606,6 +694,7 @@ function PnrCommandContent() {
               </div>
             </div>
           </section>
+          )}
         </div>
       </div>
 
