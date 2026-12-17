@@ -276,7 +276,7 @@ export function PremiumSearchWidget() {
                   }`}
                 >
                   <div className="min-w-0">
-                    <span className={`block text-[13px] font-bold truncate ${isDark ? 'text-white' : 'text-[#0F1E3D]'}`}>
+                    <span className={`block text-[13px] font-bold truncate ${isDark ? 'text-white' : 'text-[#0B2559]'}`}>
                       {quota}
                     </span>
                     <span className={`block text-[11px] truncate ${isDark ? 'text-slate-400' : 'text-slate-400'}`}>
@@ -289,13 +289,13 @@ export function PremiumSearchWidget() {
                     aria-checked={quota === 'Tatkal'}
                     aria-label="Toggle Tatkal quota"
                     onClick={() => setQuota(quota === 'General' ? 'Tatkal' : 'General')}
-                    className={`relative w-11 h-6 rounded-full transition-colors duration-300 flex-shrink-0 ${
-                      quota === 'Tatkal' ? 'bg-[#D97706]' : isDark ? 'bg-slate-700' : 'bg-slate-200'
+                    className={`relative inline-flex h-6 w-11 shrink-0 items-center rounded-full p-0.5 transition-colors duration-300 cursor-pointer ${
+                      quota === 'Tatkal' ? 'bg-[#EA580C]' : isDark ? 'bg-slate-700' : 'bg-slate-200'
                     }`}
                   >
                     <span
-                      className={`absolute top-0.5 h-5 w-5 rounded-full bg-white shadow transition-all duration-300 ${
-                        quota === 'Tatkal' ? 'left-[22px]' : 'left-0.5'
+                      className={`pointer-events-none block h-5 w-5 rounded-full bg-white shadow transition-transform duration-300 ${
+                        quota === 'Tatkal' ? 'translate-x-5' : 'translate-x-0'
                       }`}
                     />
                   </button>

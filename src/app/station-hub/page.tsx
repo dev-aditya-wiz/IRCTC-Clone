@@ -173,8 +173,7 @@ function StationHubContent() {
   return (
     <div
       className={cn(
-        'min-h-screen flex flex-col transition-colors duration-200',
-        isDark ? 'bg-[#0B1120] text-[#F8FAFC]' : 'bg-[#FAF9F6] text-[#0F1E3D]'
+        'min-h-screen flex flex-col transition-colors duration-200 text-[var(--text-primary)]'
       )}
     >
       <Toaster richColors position="top-right" theme={isDark ? 'dark' : 'light'} />
@@ -188,8 +187,8 @@ function StationHubContent() {
         className={cn(
           'sticky top-16 z-30 border-b backdrop-blur-xl transition-colors',
           isDark
-            ? 'bg-[#0B1120]/90 border-[#E8C166]/20'
-            : 'bg-white/95 border-[#E5E7EB]'
+            ? 'bg-[#060D1F]/90 border-[#94C5FF]/15'
+            : 'bg-white/95 border-[#DCE5F2]'
         )}
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 h-12 flex items-center justify-between gap-4">
@@ -197,7 +196,7 @@ function StationHubContent() {
             <span
               className={cn(
                 'text-[13.5px] font-extrabold tracking-tight',
-                isDark ? 'text-[#F8FAFC]' : 'text-[#0F1E3D]'
+                isDark ? 'text-[#F8FAFC]' : 'text-[var(--text-primary)]'
               )}
             >
               IRCTC Station Hub
@@ -205,7 +204,7 @@ function StationHubContent() {
             <span
               className={cn(
                 'hidden sm:inline text-xs font-medium',
-                isDark ? 'text-[#E8C166]' : 'text-slate-500'
+                isDark ? 'text-[#F5C451]' : 'text-[var(--text-muted)]'
               )}
             >
               · Indian Railways Hospitality
@@ -223,11 +222,11 @@ function StationHubContent() {
                 'inline-flex items-center px-2.5 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer whitespace-nowrap shrink-0',
                 highlightedCategory === 'LOUNGE'
                   ? isDark
-                    ? 'text-[#E8C166] bg-white/5'
-                    : 'text-[#D96B27] bg-[#FFF5EB]'
+                    ? 'text-[#F5C451] bg-white/5'
+                    : 'text-[#EA580C] bg-orange-50'
                   : isDark
                     ? 'text-slate-300 hover:text-white hover:bg-white/5'
-                    : 'text-slate-600 hover:text-[#0F1E3D] hover:bg-slate-50'
+                    : 'text-[#435574] hover:text-[#0B2559] hover:bg-[var(--bg-canvas)]'
               )}
             >
               Executive Lounges
@@ -239,11 +238,11 @@ function StationHubContent() {
                 'inline-flex items-center px-2.5 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer whitespace-nowrap shrink-0',
                 highlightedCategory === 'RETIRING_ROOM'
                   ? isDark
-                    ? 'text-[#E8C166] bg-white/5'
-                    : 'text-[#D96B27] bg-[#FFF5EB]'
+                    ? 'text-[#F5C451] bg-white/5'
+                    : 'text-[#EA580C] bg-orange-50'
                   : isDark
                     ? 'text-slate-300 hover:text-white hover:bg-white/5'
-                    : 'text-slate-600 hover:text-[#0F1E3D] hover:bg-slate-50'
+                    : 'text-[#435574] hover:text-[#0B2559] hover:bg-[var(--bg-canvas)]'
               )}
             >
               Retiring Rooms
@@ -255,11 +254,11 @@ function StationHubContent() {
                 'inline-flex items-center px-2.5 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer whitespace-nowrap shrink-0',
                 highlightedCategory === 'CLOAKROOM'
                   ? isDark
-                    ? 'text-[#E8C166] bg-white/5'
-                    : 'text-[#D96B27] bg-[#FFF5EB]'
+                    ? 'text-[#F5C451] bg-white/5'
+                    : 'text-[#EA580C] bg-orange-50'
                   : isDark
                     ? 'text-slate-300 hover:text-white hover:bg-white/5'
-                    : 'text-slate-600 hover:text-[#0F1E3D] hover:bg-slate-50'
+                    : 'text-[#435574] hover:text-[#0B2559] hover:bg-[var(--bg-canvas)]'
               )}
             >
               Cloakroom &amp; Assist
@@ -271,7 +270,7 @@ function StationHubContent() {
                 'hidden md:inline-flex items-center px-2.5 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer whitespace-nowrap shrink-0',
                 isDark
                   ? 'text-slate-300 hover:text-white hover:bg-white/5'
-                  : 'text-slate-600 hover:text-[#0F1E3D] hover:bg-slate-50'
+                  : 'text-[#435574] hover:text-[#0B2559] hover:bg-[var(--bg-canvas)]'
               )}
             >
               Station Amenities
@@ -282,8 +281,8 @@ function StationHubContent() {
               className={cn(
                 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold border transition-colors cursor-pointer whitespace-nowrap shrink-0',
                 isDark
-                  ? 'border-[#E8C166]/35 bg-[#E8C166]/10 text-[#E8C166] hover:bg-[#E8C166]/20'
-                  : 'border-[#D97706]/35 bg-amber-50 text-[#B45309] hover:bg-amber-100/70'
+                  ? 'border-[#F5C451]/35 bg-[#F5C451]/10 text-[#F5C451] hover:bg-[#F5C451]/20'
+                  : 'border-[#EA580C]/35 bg-orange-50 text-[#EA580C] hover:bg-orange-100/70'
               )}
             >
               <QrCode size={13} />
@@ -296,7 +295,7 @@ function StationHubContent() {
                 'inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer whitespace-nowrap shrink-0',
                 isDark
                   ? 'text-slate-300 hover:text-white hover:bg-white/5'
-                  : 'text-slate-600 hover:text-[#0F1E3D] hover:bg-slate-50'
+                  : 'text-[#435574] hover:text-[#0B2559] hover:bg-[var(--bg-canvas)]'
               )}
             >
               <span>My Bookings</span>
@@ -305,8 +304,8 @@ function StationHubContent() {
                   className={cn(
                     'inline-flex h-4 min-w-4 items-center justify-center rounded-full px-1 text-[10px] font-bold tabular-nums shrink-0',
                     isDark
-                      ? 'bg-[#E8C166] text-[#0B1120]'
-                      : 'bg-[#D96B27] text-white'
+                      ? 'bg-[#F5C451] text-[#060D1F]'
+                      : 'bg-[#EA580C] text-white'
                   )}
                 >
                   {bookings.length}
@@ -318,14 +317,14 @@ function StationHubContent() {
       </div>
 
       {/* ================================================================
-          WARM HOSPITALITY HERO + ARCHITECTURAL CONCOURSE ILLUSTRATION
+          HOSPITALITY HERO + ARCHITECTURAL CONCOURSE ILLUSTRATION
          ================================================================ */}
       <section
         className={cn(
           'relative overflow-hidden transition-colors',
           isDark
-            ? 'bg-gradient-to-b from-[#0E172A] via-[#0B1120] to-[#0B1120]'
-            : 'bg-gradient-to-r from-[#F7EFE6] via-[#F6ECE1] to-[#EFE0CE]'
+            ? 'bg-gradient-to-b from-[#0E1A33] via-[#060D1F] to-[#060D1F]'
+            : 'bg-gradient-to-r from-[#EAF0FA] via-[#F4F7FC] to-[#FFEFE3]'
         )}
       >
         {/* Full-bleed Architectural Railway Concourse Scene */}
@@ -339,8 +338,8 @@ function StationHubContent() {
           className={cn(
             'absolute inset-0 pointer-events-none',
             isDark
-              ? 'bg-gradient-to-r from-[#0B1120] via-[#0B1120]/82 via-35% to-transparent'
-              : 'bg-gradient-to-r from-[#F6ECE1] via-[#F6ECE1]/85 via-35% to-transparent'
+              ? 'bg-gradient-to-r from-[#060D1F] via-[#060D1F]/82 via-35% to-transparent'
+              : 'bg-gradient-to-r from-[#F4F7FC] via-[#F4F7FC]/85 via-35% to-transparent'
           )}
         />
 
@@ -349,7 +348,7 @@ function StationHubContent() {
             <h1
               className={cn(
                 'text-3xl sm:text-[42px] font-extrabold tracking-tight leading-[1.12]',
-                isDark ? 'text-[#F8FAFC]' : 'text-[#0F1E3D]'
+                isDark ? 'text-[#F8FAFC]' : 'text-[var(--text-primary)]'
               )}
             >
               Rest &amp; Rejuvenate
@@ -359,7 +358,7 @@ function StationHubContent() {
             <p
               className={cn(
                 'mt-4 text-sm sm:text-[15.5px] leading-relaxed max-w-md',
-                isDark ? 'text-slate-300' : 'text-slate-600'
+                isDark ? 'text-slate-300' : 'text-[var(--text-secondary)]'
               )}
             >
               Book premium executive lounges, AC retiring suites, and transit assist at major
@@ -378,8 +377,8 @@ function StationHubContent() {
           className={cn(
             'rounded-2xl border p-4 sm:p-5 transition-colors',
             isDark
-              ? 'bg-[#131C31]/95 backdrop-blur-xl border-[#E8C166]/25 shadow-[0_18px_50px_rgba(0,0,0,0.55)]'
-              : 'bg-white border-[#E5E7EB] shadow-[0_14px_40px_rgba(15,30,61,0.08)]'
+              ? 'bg-[#0E1A33]/95 backdrop-blur-xl border-[#94C5FF]/20 shadow-[0_18px_50px_rgba(0,0,0,0.55)]'
+              : 'bg-white border-[#DCE5F2] shadow-[0_14px_40px_rgba(11,37,89,0.08)]'
           )}
         >
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 xl:flex xl:items-center gap-4 xl:gap-5">
@@ -387,7 +386,7 @@ function StationHubContent() {
             <div
               className={cn(
                 'lg:col-span-4 xl:flex-1 xl:min-w-[180px] xl:pr-4 xl:border-r',
-                isDark ? 'xl:border-white/10' : 'xl:border-slate-200'
+                isDark ? 'xl:border-white/10' : 'xl:border-[#DCE5F2]'
               )}
             >
               <label
@@ -401,7 +400,7 @@ function StationHubContent() {
                   size={16}
                   className={cn(
                     'shrink-0',
-                    isDark ? 'text-[#E8C166]' : 'text-[#0F1E3D]'
+                    isDark ? 'text-[#F5C451]' : 'text-[#0B2559]'
                   )}
                 />
                 <select
@@ -410,14 +409,14 @@ function StationHubContent() {
                   onChange={(e) => setStationCode(e.target.value as StationCode)}
                   className={cn(
                     'w-full appearance-none bg-transparent pr-6 text-sm font-semibold focus:outline-none cursor-pointer truncate',
-                    isDark ? 'text-white' : 'text-[#0F1E3D]'
+                    isDark ? 'text-white' : 'text-[var(--text-primary)]'
                   )}
                 >
                   {STATION_HUB_STATIONS.map((st) => (
                     <option
                       key={st.code}
                       value={st.code}
-                      className={isDark ? 'bg-[#131C31] text-white' : 'bg-white text-[#0F1E3D]'}
+                      className={isDark ? 'bg-[#0E1A33] text-white' : 'bg-white text-[var(--text-primary)]'}
                     >
                       {st.name} ({st.code})
                     </option>
@@ -434,7 +433,7 @@ function StationHubContent() {
             <div
               className={cn(
                 'lg:col-span-4 shrink-0 min-w-[185px] xl:pr-4 xl:border-r',
-                isDark ? 'xl:border-white/10' : 'xl:border-slate-200'
+                isDark ? 'xl:border-white/10' : 'xl:border-[#DCE5F2]'
               )}
             >
               <label
@@ -448,7 +447,7 @@ function StationHubContent() {
                   size={16}
                   className={cn(
                     'shrink-0',
-                    isDark ? 'text-[#E8C166]' : 'text-[#0F1E3D]'
+                    isDark ? 'text-[#F5C451]' : 'text-[#0B2559]'
                   )}
                 />
                 <select
@@ -457,14 +456,14 @@ function StationHubContent() {
                   onChange={(e) => setCheckInTime(e.target.value)}
                   className={cn(
                     'min-w-[165px] w-full appearance-none bg-transparent pr-6 text-sm font-semibold focus:outline-none cursor-pointer whitespace-nowrap',
-                    isDark ? 'text-white' : 'text-[#0F1E3D]'
+                    isDark ? 'text-white' : 'text-[var(--text-primary)]'
                   )}
                 >
                   {CHECKIN_TIME_OPTIONS.map((slot) => (
                     <option
                       key={slot}
                       value={slot}
-                      className={isDark ? 'bg-[#131C31] text-white' : 'bg-white text-[#0F1E3D]'}
+                      className={isDark ? 'bg-[#0E1A33] text-white' : 'bg-white text-[var(--text-primary)]'}
                     >
                       {slot}
                     </option>
@@ -481,7 +480,7 @@ function StationHubContent() {
             <div
               className={cn(
                 'lg:col-span-7 shrink-0 xl:pr-4 xl:border-r',
-                isDark ? 'xl:border-white/10' : 'xl:border-slate-200'
+                isDark ? 'xl:border-white/10' : 'xl:border-[#DCE5F2]'
               )}
             >
               <span className="block text-[10px] font-bold uppercase tracking-[0.14em] text-[var(--text-muted)] mb-1.5 whitespace-nowrap">
@@ -505,11 +504,11 @@ function StationHubContent() {
                         'rounded-full px-2.5 py-1 text-xs font-semibold transition-all cursor-pointer tabular-nums border whitespace-nowrap shrink-0',
                         selected
                           ? isDark
-                            ? 'border-[#E8C166] bg-[#E8C166]/15 text-[#E8C166]'
-                            : 'border-[#0F1E3D] bg-[#FAF9F6] text-[#0F1E3D] shadow-xs'
+                            ? 'border-[#F5C451] bg-[#F5C451]/15 text-[#F5C451]'
+                            : 'border-[#0B2559] bg-[var(--bg-canvas)] text-[#0B2559] shadow-xs'
                           : isDark
-                            ? 'border-white/15 text-slate-300 hover:border-[#E8C166]/40'
-                            : 'border-slate-200 text-slate-600 hover:border-slate-300'
+                            ? 'border-white/15 text-slate-300 hover:border-[#F5C451]/40'
+                            : 'border-[#DCE5F2] text-[#435574] hover:border-[#C2D0E5]'
                       )}
                     >
                       {opt.label}
@@ -532,7 +531,7 @@ function StationHubContent() {
                   size={16}
                   className={cn(
                     'shrink-0',
-                    isDark ? 'text-[#E8C166]' : 'text-[#0F1E3D]'
+                    isDark ? 'text-[#F5C451]' : 'text-[#0B2559]'
                   )}
                 />
                 <select
@@ -541,14 +540,14 @@ function StationHubContent() {
                   onChange={(e) => setGuestsCount(Number(e.target.value))}
                   className={cn(
                     'w-full appearance-none bg-transparent pr-6 text-sm font-semibold focus:outline-none cursor-pointer whitespace-nowrap',
-                    isDark ? 'text-white' : 'text-[#0F1E3D]'
+                    isDark ? 'text-white' : 'text-[var(--text-primary)]'
                   )}
                 >
                   {GUEST_COUNT_OPTIONS.map((count) => (
                     <option
                       key={count}
                       value={count}
-                      className={isDark ? 'bg-[#131C31] text-white' : 'bg-white text-[#0F1E3D]'}
+                      className={isDark ? 'bg-[#0E1A33] text-white' : 'bg-white text-[var(--text-primary)]'}
                     >
                       {count} {count === 1 ? 'Guest' : 'Guests'}
                     </option>
@@ -566,10 +565,8 @@ function StationHubContent() {
               <button
                 type="submit"
                 className={cn(
-                  'w-full xl:w-auto inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3.5 text-[13px] font-bold transition-all cursor-pointer active:scale-[0.98] whitespace-nowrap shrink-0',
-                  isDark
-                    ? 'bg-[#D96B27] text-white hover:bg-[#EA7B3C] shadow-[0_6px_20px_rgba(217,107,39,0.35)]'
-                    : 'bg-[#D96B27] text-white hover:bg-[#C25B1D] shadow-sm'
+                  'w-full xl:w-auto inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3.5 text-[13px] font-bold cursor-pointer whitespace-nowrap shrink-0',
+                  isDark ? 'gold-gradient-btn' : 'saffron-tatkal-btn'
                 )}
               >
                 <span>Search Lounges &amp; Rooms</span>
@@ -593,7 +590,7 @@ function StationHubContent() {
             <h2
               className={cn(
                 'text-xl sm:text-2xl font-extrabold tracking-tight',
-                isDark ? 'text-[#F8FAFC]' : 'text-[#0F1E3D]'
+                isDark ? 'text-[#F8FAFC]' : 'text-[var(--text-primary)]'
               )}
             >
               Available Services at {selectedStation.name} {selectedStation.code}
@@ -610,8 +607,8 @@ function StationHubContent() {
               className={cn(
                 'self-start sm:self-auto rounded-full border px-3 py-1 text-xs font-semibold cursor-pointer transition-colors',
                 isDark
-                  ? 'border-[#E8C166]/35 text-[#E8C166] hover:bg-white/5'
-                  : 'border-slate-200 text-slate-600 hover:bg-slate-100'
+                  ? 'border-[#F5C451]/35 text-[#F5C451] hover:bg-white/5'
+                  : 'border-[#DCE5F2] text-[#435574] hover:bg-white'
               )}
             >
               Show All Amenities
@@ -628,12 +625,12 @@ function StationHubContent() {
             const badgeClass =
               service.badgeTone === 'popular'
                 ? isDark
-                  ? 'bg-[#E8C166]/15 text-[#E8C166] border border-[#E8C166]/30'
-                  : 'bg-[#FFF3DC] text-[#B45309] border border-transparent'
+                  ? 'bg-[#F5C451]/15 text-[#F5C451] border border-[#F5C451]/30'
+                  : 'bg-[#FFF7ED] text-[#EA580C] border border-transparent'
                 : service.badgeTone === 'comfort'
                   ? isDark
-                    ? 'bg-[#D96B27]/20 text-[#FDBA74] border border-[#D96B27]/35'
-                    : 'bg-[#FDECE2] text-[#C2410C] border border-transparent'
+                    ? 'bg-[#F97316]/20 text-[#FDBA74] border border-[#F97316]/35'
+                    : 'bg-[#FFEDD5] text-[#C2410C] border border-transparent'
                   : isDark
                     ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30'
                     : 'bg-[#E2F4F3] text-[#0F766E] border border-transparent';
@@ -645,8 +642,8 @@ function StationHubContent() {
                   'premium-card flex flex-col justify-between p-6 transition-all',
                   isHighlighted &&
                     (isDark
-                      ? 'ring-2 ring-[#E8C166] border-[#E8C166]'
-                      : 'ring-2 ring-[#D96B27] border-[#D96B27]')
+                      ? 'ring-2 ring-[#F5C451] border-[#F5C451]'
+                      : 'ring-2 ring-[#EA580C] border-[#EA580C]')
                 )}
               >
                 <div>
@@ -682,7 +679,7 @@ function StationHubContent() {
                     <h3
                       className={cn(
                         'text-base sm:text-[17px] font-bold leading-snug',
-                        isDark ? 'text-white' : 'text-[#0F1E3D]'
+                        isDark ? 'text-white' : 'text-[var(--text-primary)]'
                       )}
                     >
                       {service.title}
@@ -691,7 +688,7 @@ function StationHubContent() {
                       <div
                         className={cn(
                           'font-mono text-base sm:text-[17px] font-extrabold tabular-nums whitespace-nowrap',
-                          isDark ? 'text-[#E8C166]' : 'text-[#0F1E3D]'
+                          isDark ? 'text-[#F5C451]' : 'text-[#0B2559]'
                         )}
                       >
                         {service.pricePrefix ? `${service.pricePrefix} ` : ''}
@@ -707,7 +704,7 @@ function StationHubContent() {
                   <div
                     className={cn(
                       'my-4 h-px w-full',
-                      isDark ? 'bg-white/10' : 'bg-slate-100'
+                      isDark ? 'bg-white/10' : 'bg-[#DCE5F2]/70'
                     )}
                   />
 
@@ -718,13 +715,13 @@ function StationHubContent() {
                         key={feat.label}
                         className={cn(
                           'flex items-center gap-2.5 text-[13px]',
-                          isDark ? 'text-slate-300' : 'text-slate-600'
+                          isDark ? 'text-slate-300' : 'text-[var(--text-secondary)]'
                         )}
                       >
                         <span
                           className={cn(
                             'shrink-0',
-                            isDark ? 'text-[#E8C166]' : 'text-slate-500'
+                            isDark ? 'text-[#F5C451]' : 'text-slate-500'
                           )}
                         >
                           {renderFeatureIcon(feat.iconKey)}
@@ -743,7 +740,7 @@ function StationHubContent() {
                     'mt-6 w-full rounded-xl border py-3 text-sm font-bold cursor-pointer transition-all active:scale-[0.98]',
                     isDark
                       ? 'gold-gradient-btn border-transparent'
-                      : 'navy-btn border-[#D4A338]/40'
+                      : 'navy-btn border-transparent'
                   )}
                 >
                   Instant Reserve
@@ -761,8 +758,8 @@ function StationHubContent() {
         className={cn(
           'border-t py-6 transition-colors',
           isDark
-            ? 'border-[#E8C166]/15 bg-[#0B1120] text-slate-400'
-            : 'border-[#E5E7EB] bg-[#FAF9F6] text-slate-500'
+            ? 'border-[#94C5FF]/15 bg-[#060D1F] text-slate-400'
+            : 'border-[#DCE5F2] bg-[var(--bg-canvas)] text-[var(--text-muted)]'
         )}
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">

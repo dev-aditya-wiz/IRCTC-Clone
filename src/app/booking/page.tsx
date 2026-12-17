@@ -617,8 +617,7 @@ function BookingPageContent() {
   return (
     <div
       className={cn(
-        'min-h-screen flex flex-col transition-colors duration-200',
-        isDark ? 'bg-[#0B1120] text-[#F8FAFC]' : 'bg-[#FAF9F6] text-[#0F1E3D]'
+        'min-h-screen flex flex-col transition-colors duration-200 text-[var(--text-primary)]'
       )}
     >
       <Toaster richColors position="bottom-right" />
@@ -651,7 +650,7 @@ function BookingPageContent() {
       <div
         className={cn(
           'sticky top-16 z-30 border-b py-3 backdrop-blur-xl transition-colors',
-          isDark ? 'border-[#E8C166]/15 bg-[#0D1426]/92' : 'border-slate-200/70 bg-white/90'
+          isDark ? 'border-[#94C5FF]/15 bg-[#060D1F]/92' : 'border-[#DCE5F2] bg-white/92'
         )}
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex flex-wrap items-center justify-between gap-3">
@@ -674,12 +673,12 @@ function BookingPageContent() {
                       'inline-flex items-center gap-1.5 rounded-full border px-3 py-1 transition-colors',
                       isActive
                         ? isDark
-                          ? 'bg-[#E8C166]/15 border-[#E8C166]/50 text-[#F3D58D] font-bold'
-                          : 'bg-[#E8F4F2] border-[#BBE2DC] text-[#0F1E3D] font-bold shadow-xs'
+                          ? 'bg-[#F5C451]/15 border-[#F5C451]/50 text-[#FDE08D] font-bold'
+                          : 'bg-[#E8F4F2] border-[#BBE2DC] text-[#0B2559] font-bold shadow-xs'
                         : isDone
                           ? isDark
                             ? 'border-transparent text-slate-300 font-medium'
-                            : 'border-transparent text-slate-600 font-medium'
+                            : 'border-transparent text-[#435574] font-medium'
                           : isDark
                             ? 'border-transparent text-slate-500 font-medium'
                             : 'border-transparent text-slate-400 font-medium',
@@ -689,7 +688,7 @@ function BookingPageContent() {
                     {isActive ? (
                       <CheckCircle2
                         size={14}
-                        className={isDark ? 'text-[#E8C166]' : 'text-[#10B981]'}
+                        className={isDark ? 'text-[#F5C451]' : 'text-[#10B981]'}
                       />
                     ) : null}
                     <span>
@@ -714,11 +713,11 @@ function BookingPageContent() {
               className={cn(
                 'hidden lg:inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold tabular-nums whitespace-nowrap shrink-0',
                 isDark
-                  ? 'border-[#E8C166]/40 bg-amber-500/15 text-[#F3D58D]'
-                  : 'border-amber-200 bg-[#FEF7E6] text-[#92400E]'
+                  ? 'border-[#F5C451]/40 bg-orange-500/15 text-[#FDE08D]'
+                  : 'border-orange-200 bg-[#FFF7ED] text-[#EA580C]'
               )}
             >
-              <Zap size={13} className="fill-amber-500 text-amber-500 shrink-0" />
+              <Zap size={13} className="fill-[#EA580C] text-[#EA580C] shrink-0" />
               <span>
                 Tatkal <span className="hidden 2xl:inline">Window </span>Active
               </span>
@@ -734,12 +733,12 @@ function BookingPageContent() {
               className={cn(
                 'relative flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition-colors cursor-pointer',
                 isDark
-                  ? 'border-[#E8C166]/25 bg-[#131C31] text-[#E8C166] hover:border-[#E8C166]/60'
-                  : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
+                  ? 'border-[#94C5FF]/20 bg-[#0E1A33] text-[#F5C451] hover:border-[#F5C451]/60'
+                  : 'border-[#DCE5F2] bg-white text-[#435574] hover:bg-[var(--bg-canvas)]'
               )}
             >
               <Bell size={14} />
-              <span className="absolute top-1 right-1 h-1.5 w-1.5 rounded-full bg-amber-500 animate-pulse-dot" />
+              <span className="absolute top-1 right-1 h-1.5 w-1.5 rounded-full bg-[#EA580C] animate-pulse-dot" />
             </button>
 
             <button
@@ -748,8 +747,8 @@ function BookingPageContent() {
               className={cn(
                 'inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0',
                 isDark
-                  ? 'border-[#E8C166]/30 bg-[#131C31] text-[#E8C166] hover:bg-[#1A253A]'
-                  : 'border-slate-200 bg-white text-[#0F1E3D] hover:bg-slate-50'
+                  ? 'border-[#94C5FF]/25 bg-[#0E1A33] text-[#F5C451] hover:bg-[#13254D]'
+                  : 'border-[#DCE5F2] bg-white text-[#0B2559] hover:bg-[var(--bg-canvas)]'
               )}
             >
               <Activity size={13} className="text-emerald-500 shrink-0" />
@@ -762,11 +761,11 @@ function BookingPageContent() {
               className={cn(
                 'inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-bold tabular-nums whitespace-nowrap shrink-0 transition-colors',
                 isDark
-                  ? 'border-[#E8C166]/25 bg-[#131C31] text-[#F8FAFC] hover:border-[#E8C166]/55'
-                  : 'border-slate-200 bg-white text-[#0F1E3D] hover:border-slate-300'
+                  ? 'border-[#94C5FF]/20 bg-[#0E1A33] text-[#F8FAFC] hover:border-[#F5C451]/55'
+                  : 'border-[#DCE5F2] bg-white text-[#0B2559] hover:border-[#C2D0E5]'
               )}
             >
-              <Wallet size={13} className={cn('shrink-0', isDark ? 'text-[#E8C166]' : 'text-slate-600')} />
+              <Wallet size={13} className={cn('shrink-0', isDark ? 'text-[#F5C451]' : 'text-[#435574]')} />
               <span>₹{walletBalance.toLocaleString('en-IN')}</span>
             </Link>
           </div>
@@ -783,12 +782,12 @@ function BookingPageContent() {
             <h1
               className={cn(
                 'text-2xl sm:text-[28px] font-extrabold tracking-tight',
-                isDark ? 'text-[#F8FAFC]' : 'text-[#0F1E3D]'
+                isDark ? 'text-[#F8FAFC]' : 'text-[var(--text-primary)]'
               )}
             >
               Passenger Details &amp; Seat Preference
             </h1>
-            <p className={cn('mt-1 text-sm', isDark ? 'text-slate-400' : 'text-slate-500')}>
+            <p className={cn('mt-1 text-sm', isDark ? 'text-slate-400' : 'text-[var(--text-muted)]')}>
               Confirm traveler information and pick coach berths for Tatkal Booking
             </p>
           </div>
@@ -800,7 +799,7 @@ function BookingPageContent() {
               className={cn(
                 'inline-flex items-center gap-2 rounded-xl border px-3.5 py-2 text-xs font-bold cursor-pointer',
                 isDark
-                  ? 'border-[#E8C166]/40 bg-[#131C31] text-[#E8C166]'
+                  ? 'border-[#F5C451]/40 bg-[#0E1A33] text-[#F5C451]'
                   : 'border-emerald-200 bg-emerald-50 text-emerald-800'
               )}
             >
@@ -823,15 +822,15 @@ function BookingPageContent() {
                   className={cn(
                     'rounded-2xl border p-5 sm:p-6 transition-colors',
                     isDark
-                      ? 'bg-[#131C31]/85 backdrop-blur-xl border-[#E8C166]/20 shadow-[0_8px_32px_rgba(0,0,0,0.45)]'
-                      : 'bg-white border-[#E5E7EB] shadow-[0_4px_20px_rgba(15,30,61,0.04)]'
+                      ? 'bg-[#0E1A33]/88 backdrop-blur-xl border-[#94C5FF]/16 shadow-[var(--shadow-card)]'
+                      : 'bg-white border-[#DCE5F2] shadow-[var(--shadow-card)]'
                   )}
                 >
                   <h2
                     id="saved-pax-heading"
                     className={cn(
                       'text-[17px] font-bold tracking-tight mb-4',
-                      isDark ? 'text-[#F8FAFC]' : 'text-[#0F1E3D]'
+                      isDark ? 'text-[#F8FAFC]' : 'text-[var(--text-primary)]'
                     )}
                   >
                     Quick-Select Saved Passengers (1-Click Tatkal)
@@ -850,11 +849,11 @@ function BookingPageContent() {
                             'relative flex flex-col justify-between rounded-xl border p-3.5 text-left transition-all cursor-pointer min-h-[104px]',
                             isSelected
                               ? isDark
-                                ? 'border-2 border-[#E8C166] bg-[#16284C]/90 shadow-[0_6px_18px_rgba(232,193,102,0.16)]'
-                                : 'border-2 border-[#0F1E3D] bg-white shadow-sm'
+                                ? 'border-2 border-[#F5C451] bg-[#13254D]/90 shadow-[0_6px_18px_rgba(245,196,81,0.16)]'
+                                : 'border-2 border-[#0B2559] bg-white shadow-sm'
                               : isDark
-                                ? 'border-slate-700/80 bg-[#0B1120]/60 hover:border-[#E8C166]/45'
-                                : 'border-slate-200 bg-white hover:border-slate-300'
+                                ? 'border-slate-700/80 bg-[#060D1F]/60 hover:border-[#F5C451]/45'
+                                : 'border-[#DCE5F2] bg-white hover:border-[#C2D0E5]'
                           )}
                         >
                           <div>
@@ -862,7 +861,7 @@ function BookingPageContent() {
                               <span
                                 className={cn(
                                   'text-[13px] font-bold leading-snug',
-                                  isDark ? 'text-[#F8FAFC]' : 'text-[#0F1E3D]'
+                                  isDark ? 'text-[#F8FAFC]' : 'text-[var(--text-primary)]'
                                 )}
                               >
                                 {p.name}
@@ -890,7 +889,7 @@ function BookingPageContent() {
                             <p
                               className={cn(
                                 'mt-0.5 text-[11px] font-medium',
-                                isDark ? 'text-slate-400' : 'text-slate-500'
+                                isDark ? 'text-slate-400' : 'text-[var(--text-muted)]'
                               )}
                             >
                               {p.age} {p.gender} • {p.relation ?? 'Traveler'}
@@ -902,8 +901,8 @@ function BookingPageContent() {
                               className={cn(
                                 'inline-flex items-center rounded border px-1.5 py-0.5 text-[10px] font-semibold',
                                 isDark
-                                  ? 'border-slate-700 bg-[#0B1120]/80 text-slate-300'
-                                  : 'border-slate-200 bg-slate-50 text-slate-600'
+                                  ? 'border-slate-700 bg-[#060D1F]/80 text-slate-300'
+                                  : 'border-[#DCE5F2] bg-[var(--bg-canvas)] text-[#435574]'
                               )}
                             >
                               {p.berthPreference}
@@ -915,7 +914,7 @@ function BookingPageContent() {
                                 className={cn(
                                   'inline-flex items-center rounded border px-1.5 py-0.5 text-[10px] font-semibold',
                                   isDark
-                                    ? 'border-[#E8C166]/35 bg-[#E8C166]/10 text-[#E8C166]'
+                                    ? 'border-[#F5C451]/35 bg-[#F5C451]/10 text-[#F5C451]'
                                     : 'border-teal-200 bg-[#E6F7F4] text-[#0E746B]'
                                 )}
                               >
@@ -934,8 +933,8 @@ function BookingPageContent() {
                       className={cn(
                         'flex flex-col items-center justify-center gap-1.5 rounded-xl border-2 border-dashed p-3.5 text-center transition-colors cursor-pointer min-h-[104px]',
                         isDark
-                          ? 'border-slate-700 bg-[#0B1120]/40 text-slate-300 hover:border-[#E8C166]/60 hover:text-[#E8C166]'
-                          : 'border-slate-300 bg-slate-50/40 text-slate-600 hover:border-[#0F1E3D] hover:text-[#0F1E3D]'
+                          ? 'border-slate-700 bg-[#060D1F]/40 text-slate-300 hover:border-[#F5C451]/60 hover:text-[#F5C451]'
+                          : 'border-[#C2D0E5] bg-[var(--bg-canvas)]/50 text-[#435574] hover:border-[#0B2559] hover:text-[#0B2559]'
                       )}
                     >
                       <UserPlus size={18} />
@@ -982,15 +981,15 @@ function BookingPageContent() {
                   className={cn(
                     'rounded-2xl border p-5 sm:p-6 transition-colors',
                     isDark
-                      ? 'bg-[#131C31]/85 backdrop-blur-xl border-[#E8C166]/20 shadow-[0_8px_32px_rgba(0,0,0,0.45)]'
-                      : 'bg-white border-[#E5E7EB] shadow-[0_4px_20px_rgba(15,30,61,0.04)]'
+                      ? 'bg-[#0E1A33]/88 backdrop-blur-xl border-[#94C5FF]/16 shadow-[var(--shadow-card)]'
+                      : 'bg-white border-[#DCE5F2] shadow-[var(--shadow-card)]'
                   )}
                 >
                   <h2
                     id="prefs-heading"
                     className={cn(
                       'text-[17px] font-bold tracking-tight mb-4',
-                      isDark ? 'text-[#F8FAFC]' : 'text-[#0F1E3D]'
+                      isDark ? 'text-[#F8FAFC]' : 'text-[var(--text-primary)]'
                     )}
                   >
                     Preferences &amp; Contact
@@ -1005,10 +1004,10 @@ function BookingPageContent() {
                         aria-checked={autoUpgrade}
                         onClick={() => setAutoUpgrade((v) => !v)}
                         className={cn(
-                          'relative inline-flex h-5 w-9 shrink-0 items-center rounded-full transition-colors cursor-pointer',
+                          'relative inline-flex h-5 w-9 shrink-0 items-center rounded-full p-0.5 transition-colors cursor-pointer',
                           autoUpgrade
                             ? isDark
-                              ? 'bg-[#E8C166]'
+                              ? 'bg-[#F5C451]'
                               : 'bg-[#0F766E]'
                             : isDark
                               ? 'bg-slate-700'
@@ -1017,13 +1016,13 @@ function BookingPageContent() {
                       >
                         <span
                           className={cn(
-                            'inline-block h-3.5 w-3.5 transform rounded-full bg-white transition-transform',
-                            autoUpgrade ? 'translate-x-4.5' : 'translate-x-1',
-                            isDark && autoUpgrade && 'bg-[#0B1120]'
+                            'pointer-events-none block h-4 w-4 rounded-full bg-white shadow-xs transition-transform duration-200',
+                            autoUpgrade ? 'translate-x-4' : 'translate-x-0',
+                            isDark && autoUpgrade && 'bg-[#060D1F]'
                           )}
                         />
                       </button>
-                      <span className={cn('text-sm font-medium', isDark ? 'text-slate-200' : 'text-slate-700')}>
+                      <span className={cn('text-sm font-medium', isDark ? 'text-slate-200' : 'text-[#435574]')}>
                         Consider for Auto-Upgradation
                       </span>
                     </label>
@@ -1034,9 +1033,9 @@ function BookingPageContent() {
                         type="checkbox"
                         checked={lowerBerthOnly}
                         onChange={(e) => setLowerBerthOnly(e.target.checked)}
-                        className="h-4 w-4 rounded border-slate-300 accent-[#0F1E3D] dark:accent-[#E8C166]"
+                        className="h-4 w-4 rounded border-slate-300 accent-[#0B2559] dark:accent-[#F5C451]"
                       />
-                      <span className={cn('text-sm font-medium', isDark ? 'text-slate-200' : 'text-slate-700')}>
+                      <span className={cn('text-sm font-medium', isDark ? 'text-slate-200' : 'text-[#435574]')}>
                         Book only if lower berths are allotted
                       </span>
                     </label>
@@ -1047,9 +1046,9 @@ function BookingPageContent() {
                         type="checkbox"
                         checked={insuranceOpted}
                         onChange={(e) => setInsuranceOpted(e.target.checked)}
-                        className="h-4 w-4 rounded border-slate-300 accent-[#0F1E3D] dark:accent-[#E8C166]"
+                        className="h-4 w-4 rounded border-slate-300 accent-[#0B2559] dark:accent-[#F5C451]"
                       />
-                      <span className={cn('text-sm font-medium', isDark ? 'text-slate-200' : 'text-slate-700')}>
+                      <span className={cn('text-sm font-medium', isDark ? 'text-slate-200' : 'text-[#435574]')}>
                         Add Travel Insurance (₹0.35/pax) • Cover up to ₹10 Lakhs
                       </span>
                     </label>
@@ -1066,8 +1065,8 @@ function BookingPageContent() {
                             className={cn(
                               'w-36 rounded-lg border px-2.5 py-1.5 text-xs font-mono outline-none',
                               isDark
-                                ? 'bg-[#0B1120] border-[#E8C166]/30 text-white'
-                                : 'bg-white border-slate-300 text-[#0F1E3D]'
+                                ? 'bg-[#060D1F] border-[#94C5FF]/25 text-white'
+                                : 'bg-white border-[#C2D0E5] text-[var(--text-primary)]'
                             )}
                           />
                           <input
@@ -1078,8 +1077,8 @@ function BookingPageContent() {
                             className={cn(
                               'flex-1 min-w-[160px] rounded-lg border px-2.5 py-1.5 text-xs outline-none',
                               isDark
-                                ? 'bg-[#0B1120] border-[#E8C166]/30 text-white'
-                                : 'bg-white border-slate-300 text-[#0F1E3D]'
+                                ? 'bg-[#060D1F] border-[#94C5FF]/25 text-white'
+                                : 'bg-white border-[#C2D0E5] text-[var(--text-primary)]'
                             )}
                           />
                           <button
@@ -1095,15 +1094,15 @@ function BookingPageContent() {
                         </div>
                       ) : (
                         <>
-                          <span className={isDark ? 'text-slate-400' : 'text-slate-500'}>
-                            <strong className={isDark ? 'text-slate-200' : 'text-[#0F1E3D]'}>
+                          <span className={isDark ? 'text-slate-400' : 'text-[var(--text-muted)]'}>
+                            <strong className={isDark ? 'text-slate-200' : 'text-[var(--text-primary)]'}>
                               Mobile:
                             </strong>{' '}
                             <span className="tabular-nums">{mobile}</span>
                           </span>
                           <span className="opacity-40">•</span>
-                          <span className={isDark ? 'text-slate-400' : 'text-slate-500'}>
-                            <strong className={isDark ? 'text-slate-200' : 'text-[#0F1E3D]'}>
+                          <span className={isDark ? 'text-slate-400' : 'text-[var(--text-muted)]'}>
+                            <strong className={isDark ? 'text-slate-200' : 'text-[var(--text-primary)]'}>
                               Email:
                             </strong>{' '}
                             {email}
@@ -1115,8 +1114,8 @@ function BookingPageContent() {
                             className={cn(
                               'inline-flex items-center gap-1 rounded-md p-1 transition-colors cursor-pointer',
                               isDark
-                                ? 'text-[#E8C166] hover:bg-white/5'
-                                : 'text-slate-500 hover:text-[#0F1E3D] hover:bg-slate-100'
+                                ? 'text-[#F5C451] hover:bg-white/5'
+                                : 'text-slate-500 hover:text-[#0B2559] hover:bg-slate-100'
                             )}
                           >
                             <Pencil size={13} />
@@ -1133,11 +1132,11 @@ function BookingPageContent() {
                 className={cn(
                   'rounded-2xl border p-6 space-y-5',
                   isDark
-                    ? 'bg-[#131C31]/85 backdrop-blur-xl border-[#E8C166]/25 shadow-[0_8px_32px_rgba(0,0,0,0.45)]'
-                    : 'bg-white border-[#E5E7EB] shadow-[0_4px_20px_rgba(15,30,61,0.06)]'
+                    ? 'bg-[#0E1A33]/88 backdrop-blur-xl border-[#94C5FF]/20 shadow-[var(--shadow-card)]'
+                    : 'bg-white border-[#DCE5F2] shadow-[var(--shadow-card)]'
                 )}
               >
-                <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-200 dark:border-[#E8C166]/20">
+                <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#DCE5F2] dark:border-[#94C5FF]/15">
                   <div>
                     <span
                       className={cn(
@@ -1145,8 +1144,8 @@ function BookingPageContent() {
                         activeBooking?.status === 'CONFIRMED'
                           ? 'bg-emerald-500/15 text-emerald-500'
                           : activeBooking?.status === 'REFUND_INITIATED'
-                            ? 'bg-amber-500/15 text-amber-500'
-                            : 'bg-blue-500/15 text-blue-500'
+                            ? 'bg-orange-500/15 text-[#EA580C]'
+                            : 'bg-blue-500/15 text-[#1D5BFF] dark:text-[#38BDF8]'
                       )}
                     >
                       {activeBooking?.status === 'CONFIRMED'
@@ -1157,7 +1156,7 @@ function BookingPageContent() {
                     </span>
                     <h2 className="mt-2 text-xl font-extrabold tracking-tight">
                       PNR:{' '}
-                      <span className="font-mono text-[#2563EB] dark:text-[#E8C166]">
+                      <span className="font-mono text-[#1D5BFF] dark:text-[#F5C451]">
                         {activeBooking?.pnr}
                       </span>
                     </h2>
@@ -1299,8 +1298,8 @@ function BookingPageContent() {
                         className={cn(
                           'inline-flex items-center gap-1.5 rounded-xl border px-4 py-3 text-xs font-bold cursor-pointer',
                           isDark
-                            ? 'border-[#E8C166]/35 text-[#E8C166] hover:bg-white/5'
-                            : 'border-slate-200 bg-slate-50 text-[#0F1E3D] hover:bg-slate-100'
+                            ? 'border-[#F5C451]/35 text-[#F5C451] hover:bg-white/5'
+                            : 'border-[#DCE5F2] bg-[var(--bg-canvas)] text-[#0B2559] hover:bg-slate-100'
                         )}
                       >
                         <Activity size={14} />
@@ -1311,7 +1310,7 @@ function BookingPageContent() {
 
                   {activeBooking?.status === 'REFUND_INITIATED' && (
                     <div className="flex flex-wrap items-center gap-3">
-                      <span className="text-xs font-semibold text-amber-500">
+                      <span className="text-xs font-semibold text-[#EA580C]">
                         {activeBooking.message}
                       </span>
                       <button
@@ -1340,14 +1339,14 @@ function BookingPageContent() {
               className={cn(
                 'rounded-2xl border p-5 sm:p-6 transition-colors',
                 isDark
-                  ? 'bg-[#131C31]/90 backdrop-blur-xl border-[#E8C166]/25 shadow-[0_12px_40px_rgba(0,0,0,0.55)]'
-                  : 'bg-white border-[#E5E7EB] shadow-[0_8px_30px_rgba(15,30,61,0.07)]'
+                  ? 'bg-[#0E1A33]/90 backdrop-blur-xl border-[#94C5FF]/20 shadow-[0_12px_40px_rgba(0,0,0,0.55)]'
+                  : 'bg-white border-[#DCE5F2] shadow-[var(--shadow-card)]'
               )}
             >
               <h2
                 className={cn(
                   'text-lg font-extrabold tracking-tight mb-3',
-                  isDark ? 'text-[#F8FAFC]' : 'text-[#0F1E3D]'
+                  isDark ? 'text-[#F8FAFC]' : 'text-[var(--text-primary)]'
                 )}
               >
                 Trip Summary
@@ -1359,12 +1358,12 @@ function BookingPageContent() {
                   <p
                     className={cn(
                       'text-sm font-extrabold tracking-tight tabular-nums',
-                      isDark ? 'text-[#F8FAFC]' : 'text-[#0F1E3D]'
+                      isDark ? 'text-[#F8FAFC]' : 'text-[var(--text-primary)]'
                     )}
                   >
                     {trainInfo.number} • {trainInfo.name}
                   </p>
-                  <p className={cn('text-xs mt-0.5', isDark ? 'text-slate-400' : 'text-slate-500')}>
+                  <p className={cn('text-xs mt-0.5', isDark ? 'text-slate-400' : 'text-[var(--text-muted)]')}>
                     {trainInfo.type} • AC {classCode === '2A' ? '2 Tier' : '3 Tier'} ({classCode}) •{' '}
                     {quotaLabel} Quota
                   </p>
@@ -1373,8 +1372,8 @@ function BookingPageContent() {
                   className={cn(
                     'flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border',
                     isDark
-                      ? 'border-[#E8C166]/25 bg-[#0B1120] text-[#E8C166]'
-                      : 'border-slate-200 bg-slate-50 text-[#0F1E3D]'
+                      ? 'border-[#F5C451]/25 bg-[#060D1F] text-[#F5C451]'
+                      : 'border-[#DCE5F2] bg-[var(--bg-canvas)] text-[#0B2559]'
                   )}
                 >
                   <TrainIcon size={16} />
@@ -1384,36 +1383,36 @@ function BookingPageContent() {
               {/* Timeline */}
               <div className="mt-4 flex items-center justify-between gap-2">
                 <div>
-                  <p className={cn('text-base font-extrabold tabular-nums', isDark ? 'text-white' : 'text-[#0F1E3D]')}>
+                  <p className={cn('text-base font-extrabold tabular-nums', isDark ? 'text-white' : 'text-[var(--text-primary)]')}>
                     {trainInfo.departureTime}
                   </p>
-                  <p className={cn('text-[11px] font-medium', isDark ? 'text-slate-400' : 'text-slate-500')}>
+                  <p className={cn('text-[11px] font-medium', isDark ? 'text-slate-400' : 'text-[var(--text-muted)]')}>
                     {fromStation?.city ?? trainInfo.departureStationName} ({fromCode})
                   </p>
                 </div>
 
                 <div className="flex-1 flex flex-col items-center px-2">
-                  <span className={cn('text-[11px] font-medium tabular-nums mb-1', isDark ? 'text-slate-400' : 'text-slate-500')}>
+                  <span className={cn('text-[11px] font-medium tabular-nums mb-1', isDark ? 'text-slate-400' : 'text-[var(--text-muted)]')}>
                     {trainInfo.duration}
                   </span>
                   <div className="flex w-full items-center gap-1">
                     <span className="h-1.5 w-1.5 rounded-full bg-slate-400" />
-                    <span className={cn('h-px flex-1', isDark ? 'bg-[#E8C166]/30' : 'bg-slate-200')} />
-                    <span className={cn('h-1.5 w-1.5 rounded-full', isDark ? 'bg-[#E8C166]' : 'bg-[#0F1E3D]')} />
+                    <span className={cn('h-px flex-1', isDark ? 'bg-[#F5C451]/30' : 'bg-[#DCE5F2]')} />
+                    <span className={cn('h-1.5 w-1.5 rounded-full', isDark ? 'bg-[#F5C451]' : 'bg-[#0B2559]')} />
                   </div>
                 </div>
 
                 <div className="text-right">
-                  <p className={cn('text-base font-extrabold tabular-nums', isDark ? 'text-white' : 'text-[#0F1E3D]')}>
+                  <p className={cn('text-base font-extrabold tabular-nums', isDark ? 'text-white' : 'text-[var(--text-primary)]')}>
                     {trainInfo.arrivalTime}
                   </p>
-                  <p className={cn('text-[11px] font-medium', isDark ? 'text-slate-400' : 'text-slate-500')}>
+                  <p className={cn('text-[11px] font-medium', isDark ? 'text-slate-400' : 'text-[var(--text-muted)]')}>
                     {toStation?.city ?? trainInfo.arrivalStationName} ({toCode})
                   </p>
                 </div>
               </div>
 
-              <p className={cn('mt-3 mb-4 text-xs font-medium', isDark ? 'text-slate-400' : 'text-slate-500')}>
+              <p className={cn('mt-3 mb-4 text-xs font-medium', isDark ? 'text-slate-400' : 'text-[var(--text-muted)]')}>
                 {formatJourneyDateLabel(journeyDate)} • Platform 3 • Run Status:{' '}
                 <span className="font-bold text-emerald-600 dark:text-emerald-400">On Time</span>
               </p>
@@ -1424,7 +1423,7 @@ function BookingPageContent() {
               {/* Transparent Itemized Fare Breakdown */}
               <div className="space-y-2 text-xs sm:text-[13px] mb-4">
                 <div className="flex items-center justify-between">
-                  <span className={isDark ? 'text-slate-300' : 'text-slate-600'}>
+                  <span className={isDark ? 'text-slate-300' : 'text-[var(--text-secondary)]'}>
                     Base Fare ({fareBreakdown.paxCount}{' '}
                     {fareBreakdown.paxCount === 1 ? 'Adult' : 'Adults'})
                   </span>
@@ -1435,7 +1434,7 @@ function BookingPageContent() {
 
                 {fareBreakdown.tatkalCharges > 0 && (
                   <div className="flex items-center justify-between">
-                    <span className={isDark ? 'text-slate-300' : 'text-slate-600'}>
+                    <span className={isDark ? 'text-slate-300' : 'text-[var(--text-secondary)]'}>
                       Tatkal Charges
                     </span>
                     <span className="font-semibold tabular-nums">
@@ -1446,7 +1445,7 @@ function BookingPageContent() {
 
                 {fareBreakdown.cateringCharges > 0 && (
                   <div className="flex items-center justify-between">
-                    <span className={isDark ? 'text-slate-300' : 'text-slate-600'}>
+                    <span className={isDark ? 'text-slate-300' : 'text-[var(--text-secondary)]'}>
                       Catering Charges (Opted)
                     </span>
                     <span className="font-semibold tabular-nums">
@@ -1456,7 +1455,7 @@ function BookingPageContent() {
                 )}
 
                 <div className="flex items-center justify-between">
-                  <span className={isDark ? 'text-slate-300' : 'text-slate-600'}>
+                  <span className={isDark ? 'text-slate-300' : 'text-[var(--text-secondary)]'}>
                     IRCTC Convenience Fee &amp; GST
                   </span>
                   <span className="font-semibold tabular-nums">
@@ -1466,7 +1465,7 @@ function BookingPageContent() {
 
                 {insuranceOpted && (
                   <div className="flex items-center justify-between">
-                    <span className={isDark ? 'text-slate-300' : 'text-slate-600'}>
+                    <span className={isDark ? 'text-slate-300' : 'text-[var(--text-secondary)]'}>
                       Travel Insurance ({fareBreakdown.paxCount} × ₹0.35)
                     </span>
                     <span className="font-semibold tabular-nums">
@@ -1478,7 +1477,7 @@ function BookingPageContent() {
                 <div
                   className={cn(
                     'pt-3 mt-2 border-t flex items-baseline justify-between',
-                    isDark ? 'border-[#E8C166]/20' : 'border-slate-200'
+                    isDark ? 'border-[#94C5FF]/20' : 'border-[#DCE5F2]'
                   )}
                 >
                   <div>
@@ -1490,7 +1489,7 @@ function BookingPageContent() {
                   <span
                     className={cn(
                       'text-2xl font-extrabold tabular-nums tracking-tight',
-                      isDark ? 'text-[#E8C166]' : 'text-[#0F1E3D]'
+                      isDark ? 'text-[#F5C451]' : 'text-[#0B2559]'
                     )}
                   >
                     {formatInr(fareBreakdown.totalAmount)}
@@ -1505,7 +1504,11 @@ function BookingPageContent() {
                 onClick={() => void handlePrimaryPayClick()}
                 className={cn(
                   'w-full rounded-xl px-4 py-3.5 text-sm font-bold flex items-center justify-between gap-3 cursor-pointer disabled:opacity-60',
-                  isDark ? 'gold-gradient-btn' : 'navy-btn'
+                  isDark
+                    ? 'gold-gradient-btn'
+                    : quotaLabel.toLowerCase().includes('tatkal')
+                      ? 'saffron-tatkal-btn'
+                      : 'navy-btn'
                 )}
               >
                 <span className="inline-flex items-center gap-2">
@@ -1524,10 +1527,10 @@ function BookingPageContent() {
                 </span>
 
                 <span className="flex items-center gap-1 shrink-0">
-                  <span className="rounded bg-white/90 px-1.5 py-0.5 text-[9px] font-extrabold text-[#0F1E3D]">
+                  <span className="rounded bg-white/90 px-1.5 py-0.5 text-[9px] font-extrabold text-[#0B2559]">
                     UPI
                   </span>
-                  <span className="rounded bg-white/90 px-1.5 py-0.5 text-[9px] font-extrabold text-[#1D4ED8]">
+                  <span className="rounded bg-white/90 px-1.5 py-0.5 text-[9px] font-extrabold text-[#1D5BFF]">
                     GPay
                   </span>
                   <span className="rounded bg-white/90 px-1.5 py-0.5 text-[9px] font-extrabold text-[#6D28D9]">
@@ -1542,11 +1545,11 @@ function BookingPageContent() {
                   className={cn(
                     'inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs',
                     isDark
-                      ? 'border-[#E8C166]/35 bg-amber-500/10 text-[#F3D58D]'
-                      : 'border-amber-200 bg-[#FEF7E6] text-[#92400E]'
+                      ? 'border-[#F5C451]/35 bg-orange-500/10 text-[#FDE08D]'
+                      : 'border-orange-200 bg-[#FFF7ED] text-[#EA580C]'
                   )}
                 >
-                  <Clock size={13} className="text-amber-600 dark:text-[#E8C166]" />
+                  <Clock size={13} className="text-[#EA580C] dark:text-[#F5C451]" />
                   <span>Tatkal session expires in</span>
                   <CountdownTimer
                     key={activeBooking?.lockToken ?? 'prelock'}
@@ -1561,7 +1564,7 @@ function BookingPageContent() {
                 onClick={() => void handlePrimaryPayClick()}
                 className={cn(
                   'mt-3 w-full text-center text-xs font-medium hover:underline cursor-pointer',
-                  isDark ? 'text-slate-400 hover:text-[#E8C166]' : 'text-slate-500 hover:text-[#0F1E3D]'
+                  isDark ? 'text-slate-400 hover:text-[#F5C451]' : 'text-[var(--text-muted)] hover:text-[#0B2559]'
                 )}
               >
                 Pay via Net Banking, Debit/Credit Card, or Wallets →

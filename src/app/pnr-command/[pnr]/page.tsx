@@ -139,8 +139,7 @@ function PnrCommandContent() {
   return (
     <div
       className={cn(
-        'min-h-screen transition-colors duration-200',
-        isDark ? 'bg-[#0B1120] text-[#F8FAFC]' : 'bg-[#FAF9F6] text-[#0F1E3D]'
+        'min-h-screen transition-colors duration-200 text-[var(--text-primary)]'
       )}
     >
       <Toaster richColors position="top-right" theme={isDark ? 'dark' : 'light'} />
@@ -157,8 +156,8 @@ function PnrCommandContent() {
         className={cn(
           'sticky top-16 z-30 border-b backdrop-blur-xl transition-colors',
           isDark
-            ? 'bg-[#0B1120]/90 border-[#E8C166]/20'
-            : 'bg-[#FAF9F6]/92 border-[#E5E7EB]'
+            ? 'bg-[#060D1F]/90 border-[#94C5FF]/15'
+            : 'bg-[var(--bg-canvas)]/92 border-[#DCE5F2]'
         )}
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 h-12 flex items-center justify-between gap-4">
@@ -177,17 +176,17 @@ function PnrCommandContent() {
                     'relative h-full px-2.5 sm:px-3.5 flex items-center gap-1.5 text-xs whitespace-nowrap transition-colors cursor-pointer shrink-0',
                     isActive
                       ? isDark
-                        ? 'text-[#E8C166] font-bold'
-                        : 'text-[#0F1E3D] font-bold'
+                        ? 'text-[#F5C451] font-bold'
+                        : 'text-[#0B2559] font-bold'
                       : isDark
-                        ? 'text-slate-300 hover:text-[#E8C166] font-medium'
-                        : 'text-slate-600 hover:text-[#0F1E3D] font-medium'
+                        ? 'text-slate-300 hover:text-[#F5C451] font-medium'
+                        : 'text-[#435574] hover:text-[#0B2559] font-medium'
                   )}
                 >
                   <span
                     className={cn(
                       'transition-colors',
-                      isActive && (isDark ? 'text-[#E8C166]' : 'text-[#D97706]')
+                      isActive && (isDark ? 'text-[#F5C451]' : 'text-[#EA580C]')
                     )}
                   >
                     {tab.icon}
@@ -200,8 +199,8 @@ function PnrCommandContent() {
                       'absolute bottom-0 left-2 right-2 h-[2.5px] rounded-full transition-all duration-300 ease-[var(--ease-out)] origin-center',
                       isActive
                         ? isDark
-                          ? 'bg-[#E8C166] scale-x-100 opacity-100 shadow-[0_0_8px_rgba(232,193,102,0.5)]'
-                          : 'bg-[#D97706] scale-x-100 opacity-100'
+                          ? 'bg-[#F5C451] scale-x-100 opacity-100 shadow-[0_0_8px_rgba(245,196,81,0.5)]'
+                          : 'bg-[#EA580C] scale-x-100 opacity-100'
                         : 'scale-x-0 opacity-0'
                     )}
                   />
@@ -215,24 +214,24 @@ function PnrCommandContent() {
             className={cn(
               'hidden sm:flex items-center gap-2 rounded-full border px-3 py-1 text-left whitespace-nowrap shrink-0',
               isDark
-                ? 'bg-[#131C31]/90 border-[#E8C166]/25'
-                : 'bg-white border-slate-200 shadow-2xs'
+                ? 'bg-[#0E1A33]/90 border-[#94C5FF]/20'
+                : 'bg-white border-[#DCE5F2] shadow-2xs'
             )}
           >
             <Sun
               size={14}
-              className={cn('shrink-0', isDark ? 'text-[#E8C166]' : 'text-[#D97706]')}
+              className={cn('shrink-0', isDark ? 'text-[#F5C451]' : 'text-[#EA580C]')}
             />
             <div className="flex items-center gap-1.5 leading-none whitespace-nowrap">
               <span
                 className={cn(
                   'text-[11px] font-bold font-mono-num tabular-nums',
-                  isDark ? 'text-[#F8FAFC]' : 'text-[#0F1E3D]'
+                  isDark ? 'text-[#F8FAFC]' : 'text-[var(--text-primary)]'
                 )}
               >
                 Surat • 28°C
               </span>
-              <span className={cn('text-[10px]', isDark ? 'text-slate-400' : 'text-slate-500')}>
+              <span className={cn('text-[10px]', isDark ? 'text-slate-400' : 'text-[var(--text-muted)]')}>
                 Sunny
               </span>
             </div>
@@ -262,8 +261,8 @@ function PnrCommandContent() {
             className={cn(
               'pointer-events-none absolute inset-0',
               isDark
-                ? 'bg-gradient-to-br from-[#131C31] via-[#0B1120] to-[#1A2742]'
-                : 'bg-gradient-to-br from-[#F3E8D2]/50 via-[#FAF9F6] to-[#E2E8F0]/45'
+                ? 'bg-gradient-to-br from-[#0E1A33] via-[#060D1F] to-[#13254D]'
+                : 'bg-gradient-to-br from-[#EAF0FA]/60 via-[#F4F7FC] to-[#FFF1E6]/45'
             )}
           >
             <svg
@@ -274,14 +273,14 @@ function PnrCommandContent() {
               <path
                 d="M0 210 Q 420 140 1200 180"
                 fill="none"
-                stroke={isDark ? '#E8C166' : '#0F1E3D'}
+                stroke={isDark ? '#F5C451' : '#0B2559'}
                 strokeWidth="2"
                 strokeDasharray="10 8"
               />
               <path
                 d="M0 226 Q 420 156 1200 196"
                 fill="none"
-                stroke={isDark ? '#E8C166' : '#D97706'}
+                stroke={isDark ? '#F5C451' : '#EA580C'}
                 strokeWidth="1.5"
               />
             </svg>
@@ -294,8 +293,8 @@ function PnrCommandContent() {
           className={cn(
             'pointer-events-none absolute inset-0',
             isDark
-              ? 'bg-gradient-to-b from-[#0B1120]/50 via-[#0B1120]/80 to-[#0B1120]'
-              : 'bg-gradient-to-b from-[#FAF9F6]/55 via-[#FAF9F6]/82 to-[#FAF9F6]'
+              ? 'bg-gradient-to-b from-[#060D1F]/50 via-[#060D1F]/80 to-[#060D1F]'
+              : 'bg-gradient-to-b from-[#F4F7FC]/55 via-[#F4F7FC]/82 to-[#F4F7FC]'
           )}
         />
 
@@ -309,8 +308,8 @@ function PnrCommandContent() {
             className={cn(
               'premium-card animate-fade-up overflow-hidden transition-all',
               isDark
-                ? 'bg-[#131C31]/88 border-[#E8C166]/25'
-                : 'bg-white/95 border-[#E5E7EB] backdrop-blur-md'
+                ? 'bg-[#0E1A33]/88 border-[#94C5FF]/20'
+                : 'bg-white/95 border-[#DCE5F2] backdrop-blur-md'
             )}
           >
             <div className="p-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1.8fr_auto_1fr_1fr_0.9fr_1.4fr] gap-4 lg:gap-5 items-center">
@@ -319,7 +318,7 @@ function PnrCommandContent() {
                 <p
                   className={cn(
                     'eyebrow mb-1',
-                    isDark ? 'text-[#E8C166]' : 'text-[#D97706]'
+                    isDark ? 'text-[#F5C451]' : 'text-[#EA580C]'
                   )}
                 >
                   LIVE JOURNEY MANIFEST • {details.passengerName}
@@ -328,7 +327,7 @@ function PnrCommandContent() {
                   <h1
                     className={cn(
                       'font-display text-2xl sm:text-[26px] font-bold tracking-tight tabular-nums leading-tight',
-                      isDark ? 'text-[#F8FAFC]' : 'text-[#0F1E3D]'
+                      isDark ? 'text-[#F8FAFC]' : 'text-[var(--text-primary)]'
                     )}
                   >
                     PNR {details.formattedPnr}
@@ -348,12 +347,12 @@ function PnrCommandContent() {
                 <p
                   className={cn(
                     'mt-1 text-[13.5px] font-bold truncate tabular-nums',
-                    isDark ? 'text-slate-100' : 'text-[#0F1E3D]'
+                    isDark ? 'text-slate-100' : 'text-[var(--text-primary)]'
                   )}
                 >
                   {details.trainNumber} • {details.trainName}
                 </p>
-                <p className={cn('text-xs mt-0.5', isDark ? 'text-slate-400' : 'text-slate-500')}>
+                <p className={cn('text-xs mt-0.5', isDark ? 'text-slate-400' : 'text-[var(--text-muted)]')}>
                   {details.fromName} → {details.toName}
                 </p>
               </div>
@@ -362,13 +361,13 @@ function PnrCommandContent() {
               <div
                 className={cn(
                   'flex lg:flex-col items-center lg:items-center gap-2.5 lg:gap-1.5 lg:border-l lg:pl-5',
-                  isDark ? 'lg:border-[#E8C166]/15' : 'lg:border-slate-200'
+                  isDark ? 'lg:border-[#94C5FF]/15' : 'lg:border-[#DCE5F2]'
                 )}
               >
                 <span
                   className={cn(
                     'eyebrow !text-[10px]',
-                    isDark ? 'text-slate-400' : 'text-slate-500'
+                    isDark ? 'text-slate-400' : 'text-[var(--text-muted)]'
                   )}
                 >
                   COACH
@@ -377,8 +376,8 @@ function PnrCommandContent() {
                   className={cn(
                     'inline-flex h-10 w-11 items-center justify-center rounded-lg text-base font-extrabold font-mono-num tabular-nums shadow-xs',
                     isDark
-                      ? 'bg-gradient-to-br from-[#F3D58D] to-[#D4A338] text-[#0B1120]'
-                      : 'bg-[#0F1E3D] text-white ring-1 ring-[#D97706]/50'
+                      ? 'bg-gradient-to-br from-[#FDE08D] to-[#E0A82E] text-[#060D1F]'
+                      : 'bg-[#0B2559] text-white ring-1 ring-[#EA580C]/50'
                   )}
                 >
                   {details.coach}
@@ -390,7 +389,7 @@ function PnrCommandContent() {
                 <span
                   className={cn(
                     'eyebrow !text-[10px] block',
-                    isDark ? 'text-slate-400' : 'text-slate-500'
+                    isDark ? 'text-slate-400' : 'text-[var(--text-muted)]'
                   )}
                 >
                   BERTH
@@ -398,12 +397,12 @@ function PnrCommandContent() {
                 <p
                   className={cn(
                     'mt-0.5 text-[14.5px] font-bold font-mono-num tabular-nums',
-                    isDark ? 'text-[#F8FAFC]' : 'text-[#0F1E3D]'
+                    isDark ? 'text-[#F8FAFC]' : 'text-[var(--text-primary)]'
                   )}
                 >
                   {details.berth} • {details.berthType}
                 </p>
-                <p className={cn('text-[11px] mt-0.5', isDark ? 'text-slate-400' : 'text-slate-500')}>
+                <p className={cn('text-[11px] mt-0.5', isDark ? 'text-slate-400' : 'text-[var(--text-muted)]')}>
                   {details.tierLabel}
                 </p>
               </div>
@@ -413,7 +412,7 @@ function PnrCommandContent() {
                 <span
                   className={cn(
                     'eyebrow !text-[10px] block',
-                    isDark ? 'text-slate-400' : 'text-slate-500'
+                    isDark ? 'text-slate-400' : 'text-[var(--text-muted)]'
                   )}
                 >
                   PLATFORM
@@ -421,12 +420,12 @@ function PnrCommandContent() {
                 <p
                   className={cn(
                     'mt-0.5 text-[14.5px] font-bold tabular-nums',
-                    isDark ? 'text-[#F8FAFC]' : 'text-[#0F1E3D]'
+                    isDark ? 'text-[#F8FAFC]' : 'text-[var(--text-primary)]'
                   )}
                 >
                   {details.platform}
                 </p>
-                <p className={cn('text-[11px] mt-0.5', isDark ? 'text-slate-400' : 'text-slate-500')}>
+                <p className={cn('text-[11px] mt-0.5', isDark ? 'text-slate-400' : 'text-[var(--text-muted)]')}>
                   {details.platformNote}
                 </p>
               </div>
@@ -436,7 +435,7 @@ function PnrCommandContent() {
                 <span
                   className={cn(
                     'eyebrow !text-[10px] block',
-                    isDark ? 'text-slate-400' : 'text-slate-500'
+                    isDark ? 'text-slate-400' : 'text-[var(--text-muted)]'
                   )}
                 >
                   NEXT HALT
@@ -444,7 +443,7 @@ function PnrCommandContent() {
                 <p
                   className={cn(
                     'mt-0.5 text-[14.5px] font-bold',
-                    isDark ? 'text-[#F8FAFC]' : 'text-[#0F1E3D]'
+                    isDark ? 'text-[#F8FAFC]' : 'text-[var(--text-primary)]'
                   )}
                 >
                   {details.nextHalt}
@@ -452,7 +451,7 @@ function PnrCommandContent() {
                 <p
                   className={cn(
                     'text-[11px] mt-0.5 font-mono-num tabular-nums font-semibold',
-                    isDark ? 'text-[#E8C166]' : 'text-[#D97706]'
+                    isDark ? 'text-[#F5C451]' : 'text-[#EA580C]'
                   )}
                 >
                   ETA {details.nextHaltEta}
@@ -463,14 +462,14 @@ function PnrCommandContent() {
               <div
                 className={cn(
                   'grid grid-cols-2 gap-3 lg:border-l lg:pl-5',
-                  isDark ? 'lg:border-[#E8C166]/15' : 'lg:border-slate-200'
+                  isDark ? 'lg:border-[#94C5FF]/15' : 'lg:border-[#DCE5F2]'
                 )}
               >
                 <div>
                   <span
                     className={cn(
                       'eyebrow !text-[10px] block',
-                      isDark ? 'text-slate-400' : 'text-slate-500'
+                      isDark ? 'text-slate-400' : 'text-[var(--text-muted)]'
                     )}
                   >
                     STATUS
@@ -487,7 +486,7 @@ function PnrCommandContent() {
                   <p
                     className={cn(
                       'text-[11px] mt-0.5 font-mono-num tabular-nums',
-                      isDark ? 'text-slate-400' : 'text-slate-500'
+                      isDark ? 'text-slate-400' : 'text-[var(--text-muted)]'
                     )}
                   >
                     • Running {details.speedKmh} km/h
@@ -498,7 +497,7 @@ function PnrCommandContent() {
                   <span
                     className={cn(
                       'eyebrow !text-[10px] block',
-                      isDark ? 'text-slate-400' : 'text-slate-500'
+                      isDark ? 'text-slate-400' : 'text-[var(--text-muted)]'
                     )}
                   >
                     HALT TIME
@@ -506,7 +505,7 @@ function PnrCommandContent() {
                   <p
                     className={cn(
                       'mt-0.5 text-[14px] font-bold font-mono-num tabular-nums',
-                      isDark ? 'text-[#F8FAFC]' : 'text-[#0F1E3D]'
+                      isDark ? 'text-[#F8FAFC]' : 'text-[var(--text-primary)]'
                     )}
                   >
                     {details.haltDuration}
@@ -520,18 +519,18 @@ function PnrCommandContent() {
               className={cn(
                 'px-5 py-2.5 border-t flex flex-wrap items-center justify-between gap-3 text-xs',
                 isDark
-                  ? 'bg-[#0B1120]/55 border-[#E8C166]/15'
-                  : 'bg-[#FAF9F6] border-slate-100'
+                  ? 'bg-[#060D1F]/55 border-[#94C5FF]/15'
+                  : 'bg-[var(--bg-canvas)] border-[#DCE5F2]'
               )}
             >
               <div className="flex items-center gap-2">
                 <span
                   className={cn(
                     'inline-flex h-2 w-2 rounded-full',
-                    isDark ? 'bg-[#E8C166]' : 'bg-[#10B981]'
+                    isDark ? 'bg-[#F5C451]' : 'bg-[#10B981]'
                   )}
                 />
-                <span className={isDark ? 'text-slate-300' : 'text-slate-600'}>
+                <span className={isDark ? 'text-slate-300' : 'text-[var(--text-secondary)]'}>
                   Offline Boarding Pass ready for low-signal corridors &amp; TTE verification
                 </span>
               </div>
@@ -543,8 +542,8 @@ function PnrCommandContent() {
                   className={cn(
                     'inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-bold transition-colors cursor-pointer',
                     isDark
-                      ? 'bg-[#E8C166]/12 border-[#E8C166]/45 text-[#E8C166] hover:bg-[#E8C166]/22'
-                      : 'bg-amber-50 border-[#D97706]/40 text-[#B45309] hover:bg-amber-100/70'
+                      ? 'bg-[#F5C451]/12 border-[#F5C451]/45 text-[#F5C451] hover:bg-[#F5C451]/22'
+                      : 'bg-orange-50 border-[#EA580C]/40 text-[#EA580C] hover:bg-orange-100/70'
                   )}
                 >
                   <LifeBuoy size={14} />
@@ -557,13 +556,13 @@ function PnrCommandContent() {
                   className={cn(
                     'rail-track-btn inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-bold',
                     isDark
-                      ? 'bg-[#131C31] border-[#E8C166]/35 text-[#E8C166] hover:bg-[#E8C166]/15'
-                      : 'bg-white border-slate-200 text-[#0F1E3D] hover:bg-[#FAF9F6]'
+                      ? 'bg-[#0E1A33] border-[#F5C451]/35 text-[#F5C451] hover:bg-[#F5C451]/15'
+                      : 'bg-white border-[#DCE5F2] text-[#0B2559] hover:bg-[var(--bg-canvas)]'
                   )}
                 >
                   {passingBtn?.id === 'pass' && (
                     <span key={passingBtn.key} className="rail-train-runner" aria-hidden="true">
-                      <TrainFront size={12} className={isDark ? 'text-[#E8C166]' : 'text-[#D97706]'} />
+                      <TrainFront size={12} className={isDark ? 'text-[#F5C451]' : 'text-[#EA580C]'} />
                     </span>
                   )}
                   <span className="relative z-10 inline-flex items-center gap-1.5">
@@ -578,8 +577,8 @@ function PnrCommandContent() {
                   className={cn(
                     'inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-bold transition-colors cursor-pointer',
                     isDark
-                      ? 'bg-[#131C31] border-[#E8C166]/35 text-[#E8C166] hover:bg-[#E8C166]/15'
-                      : 'bg-white border-slate-200 text-[#0F1E3D] hover:bg-slate-50'
+                      ? 'bg-[#0E1A33] border-[#F5C451]/35 text-[#F5C451] hover:bg-[#F5C451]/15'
+                      : 'bg-white border-[#DCE5F2] text-[#0B2559] hover:bg-[var(--bg-canvas)]'
                   )}
                 >
                   <QrCode size={14} />
@@ -596,7 +595,7 @@ function PnrCommandContent() {
                 >
                   {passingBtn?.id === 'ics' && (
                     <span key={passingBtn.key} className="rail-train-runner" aria-hidden="true">
-                      <TrainFront size={12} className={isDark ? 'text-[#0B1120]' : 'text-[#F3D58D]'} />
+                      <TrainFront size={12} className={isDark ? 'text-[#060D1F]' : 'text-[#FDE08D]'} />
                     </span>
                   )}
                   <span className="relative z-10 inline-flex items-center gap-1.5">
@@ -626,15 +625,15 @@ function PnrCommandContent() {
             className={cn(
               'premium-card animate-fade-up p-5 transition-all',
               isDark
-                ? 'bg-[#131C31]/85 border-[#E8C166]/20'
-                : 'bg-white border-[#E5E7EB]'
+                ? 'bg-[#0E1A33]/85 border-[#94C5FF]/16'
+                : 'bg-white border-[#DCE5F2]'
             )}
           >
             <div>
               <p
                 className={cn(
                   'eyebrow',
-                  isDark ? 'text-[#E8C166]' : 'text-[#D97706]'
+                  isDark ? 'text-[#F5C451]' : 'text-[#EA580C]'
                 )}
               >
                 TELEMETRY • GPS CORRIDOR
@@ -642,12 +641,12 @@ function PnrCommandContent() {
               <h2
                 className={cn(
                   'font-display text-lg font-bold tracking-tight mt-0.5',
-                  isDark ? 'text-[#F8FAFC]' : 'text-[#0F1E3D]'
+                  isDark ? 'text-[#F8FAFC]' : 'text-[var(--text-primary)]'
                 )}
               >
                 Live Route Timeline
               </h2>
-              <p className={cn('text-xs mt-0.5 tabular-nums', isDark ? 'text-slate-300' : 'text-slate-600')}>
+              <p className={cn('text-xs mt-0.5 tabular-nums', isDark ? 'text-slate-300' : 'text-[var(--text-secondary)]')}>
                 {details.trainNumber} Mumbai Rajdhani • Running {details.runningStatus}
               </p>
             </div>
@@ -657,8 +656,8 @@ function PnrCommandContent() {
               className={cn(
                 'mt-3.5 rounded-xl border p-3 flex items-start gap-2.5',
                 isDark
-                  ? 'bg-[#0B1120]/70 border-[#E8C166]/25'
-                  : 'bg-[#FAF9F6] border-slate-200/90'
+                  ? 'bg-[#060D1F]/70 border-[#94C5FF]/20'
+                  : 'bg-[var(--bg-canvas)] border-[#DCE5F2]'
               )}
             >
               <Activity
@@ -666,7 +665,7 @@ function PnrCommandContent() {
                 className={cn('mt-0.5 shrink-0', isDark ? 'text-emerald-400' : 'text-[#10B981]')}
               />
               <div className="min-w-0">
-                <p className={cn('text-xs font-bold leading-snug', isDark ? 'text-[#F8FAFC]' : 'text-[#0F1E3D]')}>
+                <p className={cn('text-xs font-bold leading-snug', isDark ? 'text-[#F8FAFC]' : 'text-[var(--text-primary)]')}>
                   Crossed Vadodara Jn •{' '}
                   <span className={isDark ? 'text-emerald-300' : 'text-[#059669]'}>
                     On Time
@@ -729,7 +728,7 @@ function PnrCommandContent() {
                           className={cn(
                             'relative flex h-6 w-6 items-center justify-center rounded-full border-2 shadow-sm',
                             isDark
-                              ? 'bg-[#0B1120] border-emerald-400 text-emerald-300'
+                              ? 'bg-[#060D1F] border-emerald-400 text-emerald-300'
                               : 'bg-emerald-50 border-[#10B981] text-emerald-700'
                           )}
                         >
@@ -741,7 +740,7 @@ function PnrCommandContent() {
                         className={cn(
                           'absolute left-[4px] top-1.5 flex h-4 w-4 items-center justify-center rounded-full border-2',
                           isDark
-                            ? 'bg-[#0B1120] border-emerald-400'
+                            ? 'bg-[#060D1F] border-emerald-400'
                             : 'bg-white border-emerald-600'
                         )}
                       >
@@ -777,7 +776,7 @@ function PnrCommandContent() {
                             <span
                               className={cn(
                                 'text-[13px] font-bold',
-                                isDark ? 'text-[#F8FAFC]' : 'text-[#0F1E3D]'
+                                isDark ? 'text-[#F8FAFC]' : 'text-[var(--text-primary)]'
                               )}
                             >
                               {stop.stationName}
@@ -838,10 +837,10 @@ function PnrCommandContent() {
                               isCurrent
                                 ? isDark
                                   ? 'font-bold text-emerald-300'
-                                  : 'font-bold text-[#0F1E3D]'
+                                  : 'font-bold text-[var(--text-primary)]'
                                 : isDark
                                   ? 'font-bold text-slate-100'
-                                  : 'font-bold text-[#0F1E3D]'
+                                  : 'font-bold text-[var(--text-primary)]'
                             )}
                           >
                             {stop.stationName}

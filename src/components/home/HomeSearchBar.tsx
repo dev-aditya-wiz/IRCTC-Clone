@@ -123,11 +123,11 @@ export function HomeSearchBar() {
               className={`relative inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 text-[13.5px] font-semibold transition-colors cursor-pointer rounded-t-xl border-t border-x whitespace-nowrap ${
                 active
                   ? isDark
-                    ? 'bg-[#131C31]/95 text-[#F8FAFC] border-[#E8C166]/30'
-                    : 'bg-[#0F1E3D] text-white border-transparent shadow-sm'
+                    ? 'bg-[#0E1A33]/95 text-[#F8FAFC] border-[#F5C451]/35'
+                    : 'bg-[#0B2559] text-white border-transparent shadow-sm'
                   : isDark
                     ? 'text-slate-400 hover:text-slate-200 border-transparent'
-                    : 'bg-white/80 text-slate-600 hover:text-[#0F1E3D] border-slate-200/70'
+                    : 'bg-white/85 text-[#435574] hover:text-[#0B2559] border-[#DCE5F2]'
               }`}
             >
               {tab.icon}
@@ -135,7 +135,7 @@ export function HomeSearchBar() {
               {active && (
                 <span
                   className={`absolute bottom-0 left-3 right-3 h-[2px] rounded-full ${
-                    isDark ? 'bg-[#E8C166]' : 'bg-[#D97706]'
+                    isDark ? 'bg-[#F5C451]' : 'bg-[#EA580C]'
                   }`}
                 />
               )}
@@ -148,8 +148,8 @@ export function HomeSearchBar() {
       <div
         className={`rounded-b-2xl rounded-tr-2xl transition-colors ${
           isDark
-            ? 'glass-card border border-[#E8C166]/25'
-            : 'bg-white border border-[#E5E7EB] shadow-[0_14px_40px_rgba(15,30,61,0.08)]'
+            ? 'glass-card border border-[#F5C451]/25'
+            : 'bg-white border border-[#DCE5F2] shadow-[0_14px_40px_rgba(11,37,89,0.08)]'
         }`}
       >
         <form onSubmit={handleSubmit} className="p-4 sm:p-5">
@@ -161,8 +161,8 @@ export function HomeSearchBar() {
                 <div
                   className={`rounded-xl border px-3.5 py-2.5 flex flex-col justify-center transition-colors ${
                     isDark
-                      ? 'bg-[#0B1120]/80 border-[#E8C166]/20 focus-within:border-[#E8C166]/60'
-                      : 'bg-white border-slate-200 focus-within:border-[#2563EB]'
+                      ? 'bg-[#060D1F]/80 border-[#94C5FF]/20 focus-within:border-[#38BDF8]/70'
+                      : 'bg-white border-[#DCE5F2] focus-within:border-[#1D5BFF]'
                   }`}
                 >
                   <label
@@ -182,7 +182,7 @@ export function HomeSearchBar() {
                         <option
                           key={s.code}
                           value={s.code}
-                          className={isDark ? 'bg-[#0F172A] text-white' : 'bg-white text-[#0F1E3D]'}
+                          className={isDark ? 'bg-[#0E1A33] text-white' : 'bg-white text-[#0B1F47]'}
                         >
                           {s.city} ({s.code})
                         </option>
@@ -203,8 +203,8 @@ export function HomeSearchBar() {
                     aria-label="Swap origin and destination stations"
                     className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full border transition-transform duration-200 hover:scale-105 active:scale-95 cursor-pointer ${
                       isDark
-                        ? 'bg-gradient-to-br from-[#F3D58D] to-[#D4A338] text-[#0B1120] border-transparent shadow-md'
-                        : 'bg-white text-[#D97706] border-slate-200 shadow-xs hover:border-[#D97706]/50'
+                        ? 'bg-gradient-to-br from-[#FDE08D] to-[#E0A82E] text-[#060D1F] border-transparent shadow-md'
+                        : 'bg-white text-[#EA580C] border-[#DCE5F2] shadow-xs hover:border-[#EA580C]/60'
                     }`}
                   >
                     <ArrowLeftRight size={14} />
@@ -215,8 +215,8 @@ export function HomeSearchBar() {
                 <div
                   className={`rounded-xl border px-3.5 py-2.5 flex flex-col justify-center transition-colors ${
                     isDark
-                      ? 'bg-[#0B1120]/80 border-[#E8C166]/20 focus-within:border-[#E8C166]/60'
-                      : 'bg-white border-slate-200 focus-within:border-[#2563EB]'
+                      ? 'bg-[#060D1F]/80 border-[#94C5FF]/20 focus-within:border-[#38BDF8]/70'
+                      : 'bg-white border-[#DCE5F2] focus-within:border-[#1D5BFF]'
                   }`}
                 >
                   <label
@@ -236,7 +236,7 @@ export function HomeSearchBar() {
                         <option
                           key={s.code}
                           value={s.code}
-                          className={isDark ? 'bg-[#0F172A] text-white' : 'bg-white text-[#0F1E3D]'}
+                          className={isDark ? 'bg-[#0E1A33] text-white' : 'bg-white text-[#0B1F47]'}
                         >
                           {s.city} ({s.code})
                         </option>
@@ -254,8 +254,8 @@ export function HomeSearchBar() {
               <div
                 className={`lg:col-span-3 xl:col-span-1 rounded-xl border px-3.5 py-2.5 flex flex-col justify-center transition-colors ${
                   isDark
-                    ? 'bg-[#0B1120]/80 border-[#E8C166]/20 focus-within:border-[#E8C166]/60'
-                    : 'bg-white border-slate-200 focus-within:border-[#2563EB]'
+                    ? 'bg-[#060D1F]/80 border-[#94C5FF]/20 focus-within:border-[#38BDF8]/70'
+                    : 'bg-white border-[#DCE5F2] focus-within:border-[#1D5BFF]'
                 }`}
               >
                 <label
@@ -282,8 +282,8 @@ export function HomeSearchBar() {
               <div
                 className={`lg:col-span-3 xl:col-span-1 rounded-xl border px-3.5 py-2.5 flex flex-col justify-center transition-colors ${
                   isDark
-                    ? 'bg-[#0B1120]/80 border-[#E8C166]/20 focus-within:border-[#E8C166]/60'
-                    : 'bg-white border-slate-200 focus-within:border-[#2563EB]'
+                    ? 'bg-[#060D1F]/80 border-[#94C5FF]/20 focus-within:border-[#38BDF8]/70'
+                    : 'bg-white border-[#DCE5F2] focus-within:border-[#1D5BFF]'
                 }`}
               >
                 <label
@@ -303,7 +303,7 @@ export function HomeSearchBar() {
                       <option
                         key={c.code}
                         value={c.code}
-                        className={isDark ? 'bg-[#0F172A] text-white' : 'bg-white text-[#0F1E3D]'}
+                        className={isDark ? 'bg-[#0E1A33] text-white' : 'bg-white text-[#0B1F47]'}
                       >
                         {c.label}
                       </option>
@@ -321,11 +321,11 @@ export function HomeSearchBar() {
                 className={`lg:col-span-6 xl:col-span-1 rounded-xl border px-3.5 py-2.5 flex items-center justify-between gap-2.5 transition-colors duration-200 ${
                   isTatkal
                     ? isDark
-                      ? 'bg-[#E8C166]/12 border-[#E8C166]/55'
-                      : 'bg-amber-50/90 border-[#D97706]/50'
+                      ? 'bg-[#F5C451]/12 border-[#F5C451]/55'
+                      : 'bg-orange-50/90 border-[#EA580C]/50'
                     : isDark
-                      ? 'bg-[#0B1120]/80 border-[#E8C166]/20'
-                      : 'bg-white border-slate-200'
+                      ? 'bg-[#060D1F]/80 border-[#94C5FF]/20'
+                      : 'bg-white border-[#DCE5F2]'
                 }`}
               >
                 <div className="min-w-0">
@@ -336,8 +336,8 @@ export function HomeSearchBar() {
                     className={`block text-[14px] font-bold truncate ${
                       isTatkal
                         ? isDark
-                          ? 'text-[#E8C166]'
-                          : 'text-[#B45309]'
+                          ? 'text-[#F5C451]'
+                          : 'text-[#EA580C]'
                         : ''
                     }`}
                   >
@@ -353,17 +353,17 @@ export function HomeSearchBar() {
                   aria-checked={isTatkal}
                   aria-label="Toggle Tatkal quota"
                   onClick={() => setQuota(isTatkal ? 'General' : 'Tatkal')}
-                  className={`relative h-6 w-11 shrink-0 rounded-full transition-colors duration-200 cursor-pointer ${
+                  className={`relative inline-flex h-6 w-11 shrink-0 items-center rounded-full p-0.5 transition-colors duration-200 cursor-pointer ${
                     isTatkal
-                      ? 'bg-[#D97706]'
+                      ? 'bg-[#EA580C]'
                       : isDark
                         ? 'bg-slate-700'
                         : 'bg-slate-200'
                   }`}
                 >
                   <span
-                    className={`absolute top-0.5 h-5 w-5 rounded-full bg-white shadow transition-transform duration-200 ${
-                      isTatkal ? 'translate-x-[22px]' : 'translate-x-0.5'
+                    className={`pointer-events-none block h-5 w-5 rounded-full bg-white shadow-sm transition-transform duration-200 ${
+                      isTatkal ? 'translate-x-5' : 'translate-x-0'
                     }`}
                   />
                 </button>
@@ -376,7 +376,7 @@ export function HomeSearchBar() {
                   isDark
                     ? 'gold-gradient-btn'
                     : isTatkal
-                      ? 'bg-[#D97706] hover:bg-[#B45309] text-white transition-colors'
+                      ? 'saffron-tatkal-btn'
                       : 'navy-btn'
                 }`}
               >
@@ -404,8 +404,8 @@ export function HomeSearchBar() {
                   maxLength={12}
                   className={`w-full rounded-xl border px-4 h-[50px] text-[15px] font-mono font-semibold tabular-nums outline-none ${
                     isDark
-                      ? 'bg-[#0B1120] border-[#E8C166]/25 text-white focus:border-[#E8C166]'
-                      : 'bg-white border-slate-200 text-[#0F1E3D] focus:border-[#2563EB]'
+                      ? 'bg-[#060D1F] border-[#94C5FF]/25 text-white focus:border-[#38BDF8]'
+                      : 'bg-white border-[#DCE5F2] text-[#0B1F47] focus:border-[#1D5BFF]'
                   }`}
                 />
               </div>
@@ -438,8 +438,8 @@ export function HomeSearchBar() {
                   placeholder="e.g. 12952 or Mumbai Rajdhani"
                   className={`w-full rounded-xl border px-4 h-[50px] text-[15px] font-semibold outline-none ${
                     isDark
-                      ? 'bg-[#0B1120] border-[#E8C166]/25 text-white focus:border-[#E8C166]'
-                      : 'bg-white border-slate-200 text-[#0F1E3D] focus:border-[#2563EB]'
+                      ? 'bg-[#060D1F] border-[#94C5FF]/25 text-white focus:border-[#38BDF8]'
+                      : 'bg-white border-[#DCE5F2] text-[#0B1F47] focus:border-[#1D5BFF]'
                   }`}
                 />
               </div>
@@ -460,11 +460,11 @@ export function HomeSearchBar() {
         <div
           className={`flex flex-wrap items-center gap-2.5 px-5 py-3 border-t text-xs ${
             isDark
-              ? 'border-[#E8C166]/15 bg-[#0B1120]/45 text-slate-300'
-              : 'border-slate-100 bg-slate-50/70 text-slate-600'
+              ? 'border-[#94C5FF]/15 bg-[#060D1F]/45 text-slate-300'
+              : 'border-[#DCE5F2]/70 bg-[var(--bg-canvas)]/60 text-[#435574]'
           }`}
         >
-          <span className="inline-flex items-center gap-1.5 font-semibold text-[#D97706] dark:text-[#E8C166]">
+          <span className="inline-flex items-center gap-1.5 font-semibold text-[#EA580C] dark:text-[#F5C451]">
             <Star size={13} className="fill-current" />
             {t.popularRoutes}
           </span>
@@ -475,8 +475,8 @@ export function HomeSearchBar() {
               onClick={() => applyRoute(route.from, route.to)}
               className={`px-2.5 py-1 rounded-full font-medium transition-colors cursor-pointer ${
                 isDark
-                  ? 'bg-white/5 hover:bg-[#E8C166]/15 hover:text-[#E8C166] border border-white/10'
-                  : 'bg-white hover:bg-slate-100 border border-slate-200 text-[#0F1E3D]'
+                  ? 'bg-white/5 hover:bg-[#F5C451]/15 hover:text-[#F5C451] border border-white/10'
+                  : 'bg-white hover:bg-[#EDF2FA] border border-[#DCE5F2] text-[#0B2559]'
               }`}
             >
               {route.label}

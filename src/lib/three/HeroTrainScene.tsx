@@ -726,8 +726,8 @@ export function HeroTrainScene({ isDark }: { isDark: boolean }) {
       <div
         className={`absolute inset-0 transition-colors duration-500 ${
           isDark
-            ? 'bg-gradient-to-br from-[#0B1120] via-[#131C35] to-[#1E1B3A]'
-            : 'bg-gradient-to-br from-[#FAF9F6] via-[#FBF4E4] to-[#EFE2C8]'
+            ? 'bg-gradient-to-br from-[#060D1F] via-[#0E1A33] to-[#13254D]'
+            : 'bg-gradient-to-br from-[#F4F7FC] via-[#EAF0FA] to-[#FFF1E6]'
         }`}
       />
 
@@ -755,15 +755,15 @@ export function HeroTrainScene({ isDark }: { isDark: boolean }) {
       <div
         className={`absolute inset-0 ${
           isDark
-            ? 'bg-gradient-to-r from-[#0B1120] via-[#0B1120]/75 via-30% to-transparent'
-            : 'bg-gradient-to-r from-[#FAF9F6] via-[#FAF9F6]/78 via-30% to-transparent'
+            ? 'bg-gradient-to-r from-[#060D1F] via-[#060D1F]/75 via-30% to-transparent'
+            : 'bg-gradient-to-r from-[#F4F7FC] via-[#F4F7FC]/78 via-30% to-transparent'
         }`}
       />
       <div
         className={`absolute inset-x-0 bottom-0 h-28 ${
           isDark
-            ? 'bg-gradient-to-t from-[#0B1120] to-transparent'
-            : 'bg-gradient-to-t from-[#FAF9F6] to-transparent'
+            ? 'bg-gradient-to-t from-[#060D1F] to-transparent'
+            : 'bg-gradient-to-t from-[#F4F7FC] to-transparent'
         }`}
       />
     </div>

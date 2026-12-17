@@ -141,8 +141,8 @@ function TrainCardSkeleton({ isDark }: { isDark?: boolean }) {
         isDark === undefined
           ? 'bg-[var(--bg-surface)] border-[var(--border-card)]'
           : isDark
-            ? 'bg-[#131C31]/85 border-[#E8C166]/20'
-            : 'bg-white border-[#E5E7EB]'
+            ? 'bg-[#0E1A33]/88 border-[#94C5FF]/16'
+            : 'bg-white border-[#DCE5F2]'
       )}
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -346,8 +346,8 @@ function TrainCard({
       className={cn(
         'rounded-2xl border p-5 sm:p-6 transition-all duration-200',
         isDark
-          ? 'bg-[#131C31]/85 backdrop-blur-xl border-[#E8C166]/20 shadow-[0_8px_32px_rgba(0,0,0,0.45)] hover:border-[#E8C166]/45'
-          : 'bg-white border-[#E5E7EB] shadow-[0_4px_20px_rgba(15,30,61,0.04)] hover:shadow-[0_10px_28px_rgba(15,30,61,0.08)]'
+          ? 'bg-[#0E1A33]/88 backdrop-blur-xl border-[#94C5FF]/16 shadow-[0_8px_32px_rgba(0,0,0,0.45)] hover:border-[#F5C451]/40'
+          : 'bg-white border-[#DCE5F2] shadow-[var(--shadow-card)] hover:shadow-[var(--shadow-card-hover)]'
       )}
     >
       {/* Top Header Row */}
@@ -356,7 +356,7 @@ function TrainCard({
           <h2
             className={cn(
               'text-[16px] sm:text-[17px] font-extrabold tracking-tight tabular-nums',
-              isDark ? 'text-[#F8FAFC]' : 'text-[#0F1E3D]'
+              isDark ? 'text-[#F8FAFC]' : 'text-[var(--text-primary)]'
             )}
           >
             {train.number} <span className="mx-0.5 opacity-50">•</span> {train.name}
@@ -365,8 +365,8 @@ function TrainCard({
             className={cn(
               'inline-flex items-center rounded border px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider',
               isDark
-                ? 'bg-[#D96B27]/90 text-white border-[#E8C166]/30'
-                : 'bg-[#D96B27] text-white border-transparent'
+                ? 'bg-[#EA580C]/90 text-white border-[#F5C451]/30'
+                : 'bg-[#EA580C] text-white border-transparent'
             )}
           >
             {train.typeTag}
@@ -374,7 +374,7 @@ function TrainCard({
           <span
             className={cn(
               'text-xs font-medium',
-              isDark ? 'text-slate-400' : 'text-slate-500'
+              isDark ? 'text-slate-400' : 'text-[var(--text-muted)]'
             )}
           >
             {train.runsOn}
@@ -382,11 +382,11 @@ function TrainCard({
         </div>
 
         <div className="inline-flex items-center gap-1 text-xs sm:text-[13px]">
-          <span className={cn('font-bold tabular-nums', isDark ? 'text-white' : 'text-[#0F1E3D]')}>
+          <span className={cn('font-bold tabular-nums', isDark ? 'text-white' : 'text-[var(--text-primary)]')}>
             {train.rating.toFixed(1)}
           </span>
           <Star size={14} className="fill-amber-400 text-amber-400" />
-          <span className={isDark ? 'text-slate-400' : 'text-slate-500'}>
+          <span className={isDark ? 'text-slate-400' : 'text-[var(--text-muted)]'}>
             ({train.reviewsCount.toLocaleString('en-IN')} reviews)
           </span>
         </div>
@@ -397,8 +397,8 @@ function TrainCard({
         className={cn(
           'mt-5 rounded-xl border px-3.5 py-3.5 sm:px-4 sm:py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-5',
           isDark
-            ? 'border-slate-700/70 bg-[#0B1120]/55'
-            : 'border-slate-200/80 bg-[#FAF9F6]/70'
+            ? 'border-slate-700/70 bg-[#060D1F]/55'
+            : 'border-[#DCE5F2] bg-[var(--bg-canvas)]/75'
         )}
       >
         {/* Departure Block */}
@@ -407,7 +407,7 @@ function TrainCard({
             <p
               className={cn(
                 'text-2xl sm:text-[28px] font-extrabold leading-none tracking-tight tabular-nums',
-                isDark ? 'text-[#F8FAFC]' : 'text-[#0F1E3D]'
+                isDark ? 'text-[#F8FAFC]' : 'text-[var(--text-primary)]'
               )}
             >
               {train.departureTime}
@@ -416,14 +416,14 @@ function TrainCard({
               className={cn(
                 'inline-flex items-center rounded px-1.5 py-0.5 text-[10px] font-mono font-bold tracking-wider',
                 isDark
-                  ? 'bg-[#16284C] text-[#E8C166]'
-                  : 'bg-[#0F1E3D] text-white'
+                  ? 'bg-[#16284C] text-[#F5C451]'
+                  : 'bg-[#0B2559] text-white'
               )}
             >
               {train.departureStationCode}
             </span>
           </div>
-          <p className={cn('mt-1.5 text-xs font-medium truncate', isDark ? 'text-slate-400' : 'text-slate-500')}>
+          <p className={cn('mt-1.5 text-xs font-medium truncate', isDark ? 'text-slate-400' : 'text-[var(--text-muted)]')}>
             {train.departureStationName}
           </p>
         </div>
@@ -434,7 +434,7 @@ function TrainCard({
             <span
               className={cn(
                 'text-[11.5px] font-bold tabular-nums tracking-tight whitespace-nowrap',
-                isDark ? 'text-slate-200' : 'text-[#0F1E3D]'
+                isDark ? 'text-slate-200' : 'text-[var(--text-primary)]'
               )}
             >
               {train.duration} <span className="opacity-45 mx-0.5">·</span> {haltsLabel}
@@ -447,7 +447,7 @@ function TrainCard({
               aria-hidden="true"
               className={cn(
                 'h-2.5 w-2.5 rounded-full border-2 shrink-0 z-10',
-                isDark ? 'border-[#E8C166] bg-[#0B1120]' : 'border-[#0F1E3D] bg-white'
+                isDark ? 'border-[#F5C451] bg-[#060D1F]' : 'border-[#0B2559] bg-white'
               )}
             />
 
@@ -457,7 +457,7 @@ function TrainCard({
                 aria-hidden="true"
                 className={cn(
                   'absolute inset-x-0 top-1/2 -translate-y-1/2 h-[2px] rounded-full',
-                  isDark ? 'bg-[#E8C166]/35' : 'bg-slate-300'
+                  isDark ? 'bg-[#F5C451]/35' : 'bg-[#C2D0E5]'
                 )}
               />
               {haltDotsCount > 0 ? (
@@ -468,8 +468,8 @@ function TrainCard({
                     className={cn(
                       'relative z-10 h-1.5 w-1.5 rounded-full ring-2',
                       isDark
-                        ? 'bg-[#E8C166] ring-[#0B1120]'
-                        : 'bg-slate-500 ring-[#FAF9F6]'
+                        ? 'bg-[#F5C451] ring-[#060D1F]'
+                        : 'bg-slate-500 ring-[var(--bg-canvas)]'
                     )}
                   />
                 ))
@@ -478,7 +478,7 @@ function TrainCard({
                   aria-hidden="true"
                   className={cn(
                     'relative z-10 px-1.5 text-[9px] font-bold uppercase tracking-widest rounded',
-                    isDark ? 'bg-[#0B1120] text-[#E8C166]' : 'bg-[#FAF9F6] text-emerald-700'
+                    isDark ? 'bg-[#060D1F] text-[#F5C451]' : 'bg-[var(--bg-canvas)] text-emerald-700'
                   )}
                 >
                   Express
@@ -491,7 +491,7 @@ function TrainCard({
               aria-hidden="true"
               className={cn(
                 'h-2.5 w-2.5 rounded-full shrink-0 z-10',
-                isDark ? 'bg-[#E8C166]' : 'bg-[#0F1E3D]'
+                isDark ? 'bg-[#F5C451]' : 'bg-[#0B2559]'
               )}
             />
           </div>
@@ -513,7 +513,7 @@ function TrainCard({
                 'rounded-full px-2 py-0.5',
                 isDark
                   ? 'bg-white/5 text-slate-300'
-                  : 'bg-slate-200/70 text-slate-600'
+                  : 'bg-slate-200/70 text-[#435574]'
               )}
             >
               PF {platform}
@@ -528,8 +528,8 @@ function TrainCard({
               className={cn(
                 'inline-flex items-center rounded px-1.5 py-0.5 text-[10px] font-mono font-bold tracking-wider sm:order-1',
                 isDark
-                  ? 'bg-[#16284C] text-[#E8C166]'
-                  : 'bg-[#0F1E3D] text-white'
+                  ? 'bg-[#16284C] text-[#F5C451]'
+                  : 'bg-[#0B2559] text-white'
               )}
             >
               {train.arrivalStationCode}
@@ -537,7 +537,7 @@ function TrainCard({
             <p
               className={cn(
                 'text-2xl sm:text-[28px] font-extrabold leading-none tracking-tight tabular-nums',
-                isDark ? 'text-[#F8FAFC]' : 'text-[#0F1E3D]'
+                isDark ? 'text-[#F8FAFC]' : 'text-[var(--text-primary)]'
               )}
             >
               {train.arrivalTime}
@@ -545,7 +545,7 @@ function TrainCard({
                 <span
                   className={cn(
                     'ml-1 text-[11px] font-bold align-super',
-                    isDark ? 'text-[#E8C166]' : 'text-[#D97706]'
+                    isDark ? 'text-[#F5C451]' : 'text-[#EA580C]'
                   )}
                 >
                   +1d
@@ -553,7 +553,7 @@ function TrainCard({
               ) : null}
             </p>
           </div>
-          <p className={cn('mt-1.5 text-xs font-medium truncate', isDark ? 'text-slate-400' : 'text-slate-500')}>
+          <p className={cn('mt-1.5 text-xs font-medium truncate', isDark ? 'text-slate-400' : 'text-[var(--text-muted)]')}>
             {train.arrivalStationName}
           </p>
         </div>
@@ -581,8 +581,8 @@ function TrainCard({
                     ? 'border-amber-500/35 bg-amber-500/10'
                     : 'border-amber-200 bg-[#FFFBEB]/85'
                   : isDark
-                    ? 'border-slate-700/90 bg-[#0B1120]/65'
-                    : 'border-slate-200/90 bg-[#F8FAFC]';
+                    ? 'border-slate-700/90 bg-[#060D1F]/65'
+                    : 'border-[#DCE5F2] bg-[var(--bg-canvas)]';
 
             const statusTextClass =
               c.status === 'AVL'
@@ -629,8 +629,8 @@ function TrainCard({
                   statusColorClasses,
                   isSelected
                     ? isDark
-                      ? 'ring-2 ring-[#E8C166] border-[#E8C166]'
-                      : 'ring-2 ring-[#2563EB] border-[#2563EB]'
+                      ? 'ring-2 ring-[#F5C451] border-[#F5C451]'
+                      : 'ring-2 ring-[#1D5BFF] border-[#1D5BFF]'
                     : 'hover:brightness-[0.98] dark:hover:brightness-110'
                 )}
               >
@@ -646,7 +646,7 @@ function TrainCard({
                   <span
                     className={cn(
                       'text-xs font-semibold truncate',
-                      isDark ? 'text-slate-100' : 'text-[#0F1E3D]'
+                      isDark ? 'text-slate-100' : 'text-[var(--text-primary)]'
                     )}
                   >
                     {c.code} • {c.name}
@@ -661,7 +661,7 @@ function TrainCard({
                     <span
                       className={cn(
                         'text-sm font-extrabold tabular-nums',
-                        isDark ? 'text-white' : 'text-[#0F1E3D]'
+                        isDark ? 'text-white' : 'text-[var(--text-primary)]'
                       )}
                     >
                       ₹{c.price.toLocaleString('en-IN')}
@@ -678,8 +678,8 @@ function TrainCard({
                       className={cn(
                         'inline-flex h-4 w-4 items-center justify-center rounded-full transition-colors cursor-pointer',
                         isDark
-                          ? 'text-slate-400 hover:bg-white/10 hover:text-[#E8C166]'
-                          : 'text-slate-400 hover:bg-slate-200/80 hover:text-[#0F1E3D]'
+                          ? 'text-slate-400 hover:bg-white/10 hover:text-[#F5C451]'
+                          : 'text-slate-400 hover:bg-slate-200/80 hover:text-[#0B2559]'
                       )}
                     >
                       <Info size={12} aria-hidden="true" />
@@ -693,8 +693,8 @@ function TrainCard({
                         className={cn(
                           'absolute right-0 bottom-full mb-2 z-40 w-60 rounded-xl border p-3 text-[11px] shadow-2xl',
                           isDark
-                            ? 'bg-[#0F172A] border-[#E8C166]/35 text-[#F8FAFC]'
-                            : 'bg-white border-slate-200 text-[#0F1E3D]'
+                            ? 'bg-[#0E1A33] border-[#94C5FF]/25 text-[#F8FAFC]'
+                            : 'bg-white border-[#DCE5F2] text-[var(--text-primary)]'
                         )}
                       >
                         <div className="flex items-center justify-between gap-2 pb-1.5 border-b border-slate-200 dark:border-slate-700/80">
@@ -728,7 +728,7 @@ function TrainCard({
                           <div
                             className={cn(
                               'pt-1.5 mt-1 border-t flex items-center justify-between font-extrabold',
-                              isDark ? 'border-slate-700/80 text-[#E8C166]' : 'border-slate-200 text-[#0F1E3D]'
+                              isDark ? 'border-slate-700/80 text-[#F5C451]' : 'border-[#DCE5F2] text-[#0B2559]'
                             )}
                           >
                             <span>Total Payable</span>
@@ -779,7 +779,9 @@ function TrainCard({
               'w-full h-11 lg:h-full min-h-[46px] rounded-xl px-5 text-sm font-bold cursor-pointer transition-all flex items-center justify-center gap-1.5',
               isDark
                 ? 'gold-gradient-btn'
-                : 'bg-[#2563EB] text-white shadow-sm hover:bg-blue-700 active:scale-[0.98]'
+                : quota === 'Tatkal' || quota === 'Premium Tatkal'
+                  ? 'saffron-tatkal-btn'
+                  : 'bg-[#1D5BFF] text-white shadow-sm hover:bg-[#1548D9] active:scale-[0.98]'
             )}
           >
             <span>Book Now</span>
@@ -791,7 +793,7 @@ function TrainCard({
       <div
         className={cn(
           'mt-4 pt-3.5 border-t flex flex-wrap items-center justify-between gap-2 text-xs',
-          isDark ? 'border-[#E8C166]/15 text-slate-400' : 'border-slate-100 text-slate-500'
+          isDark ? 'border-[#94C5FF]/14 text-slate-400' : 'border-[#DCE5F2]/70 text-[var(--text-muted)]'
         )}
       >
         <ul className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
@@ -812,7 +814,7 @@ function TrainCard({
           href={`/vacancy?train=${encodeURIComponent(train.number)}&date=${encodeURIComponent(date)}`}
           className={cn(
             'inline-flex items-center gap-1 font-semibold hover:underline',
-            isDark ? 'text-[#E8C166]' : 'text-[#2563EB]'
+            isDark ? 'text-[#38BDF8]' : 'text-[#1D5BFF]'
           )}
         >
           <span>Live Coach Map</span>
@@ -984,8 +986,7 @@ function SearchPageContent() {
   return (
     <div
       className={cn(
-        'min-h-screen flex flex-col transition-colors duration-200',
-        isDark ? 'bg-[#0B1120] text-[#F8FAFC]' : 'bg-[#FAF9F6] text-[#0F1E3D]'
+        'min-h-screen flex flex-col transition-colors duration-200 text-[var(--text-primary)]'
       )}
     >
       <PremiumNavbar />
@@ -995,30 +996,30 @@ function SearchPageContent() {
         className={cn(
           'sticky top-16 z-30 border-b backdrop-blur-xl transition-colors',
           isDark
-            ? 'bg-[#0D1528]/95 border-[#E8C166]/20'
-            : 'bg-white/95 border-[#E5E7EB]'
+            ? 'bg-[#060D1F]/92 border-[#94C5FF]/16'
+            : 'bg-white/95 border-[#DCE5F2]'
         )}
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-2 sm:gap-3 text-sm">
-            <span className={cn('font-bold', isDark ? 'text-white' : 'text-[#0F1E3D]')}>
+            <span className={cn('font-bold', isDark ? 'text-white' : 'text-[var(--text-primary)]')}>
               {fromCity} ({fromCode})
             </span>
             <ArrowLeftRight
               size={14}
-              className={isDark ? 'text-[#E8C166]' : 'text-slate-400'}
+              className={isDark ? 'text-[#F5C451]' : 'text-slate-400'}
             />
-            <span className={cn('font-bold', isDark ? 'text-white' : 'text-[#0F1E3D]')}>
+            <span className={cn('font-bold', isDark ? 'text-white' : 'text-[var(--text-primary)]')}>
               {toCity} ({toCode})
             </span>
 
             <span className="opacity-30">•</span>
-            <span className={cn('font-medium', isDark ? 'text-slate-300' : 'text-slate-600')}>
+            <span className={cn('font-medium', isDark ? 'text-slate-300' : 'text-[var(--text-secondary)]')}>
               {formatFullDateDisplay(date)}
             </span>
 
             <span className="opacity-30">•</span>
-            <span className={cn('font-medium', isDark ? 'text-slate-300' : 'text-slate-600')}>
+            <span className={cn('font-medium', isDark ? 'text-slate-300' : 'text-[var(--text-secondary)]')}>
               {adults} {adults === 1 ? 'Adult' : 'Adults'} • {quota} Quota
             </span>
 
@@ -1028,8 +1029,8 @@ function SearchPageContent() {
               className={cn(
                 'ml-1 rounded-lg border px-3 py-1.5 text-xs font-bold transition-colors cursor-pointer',
                 isDark
-                  ? 'border-[#E8C166]/45 text-[#E8C166] hover:bg-[#E8C166]/10'
-                  : 'border-[#2563EB]/30 text-[#2563EB] bg-blue-50/50 hover:bg-blue-50'
+                  ? 'border-[#38BDF8]/45 text-[#38BDF8] hover:bg-[#38BDF8]/10'
+                  : 'border-[#1D5BFF]/30 text-[#1D5BFF] bg-blue-50/60 hover:bg-blue-50'
               )}
             >
               {modifyOpen ? 'Close' : 'Modify Search'}
@@ -1039,10 +1040,10 @@ function SearchPageContent() {
           <div
             className={cn(
               'text-xs sm:text-sm font-medium tabular-nums',
-              isDark ? 'text-slate-300' : 'text-slate-600'
+              isDark ? 'text-slate-300' : 'text-[var(--text-secondary)]'
             )}
           >
-            <span className={cn('font-bold', isDark ? 'text-[#E8C166]' : 'text-[#0F1E3D]')}>
+            <span className={cn('font-bold', isDark ? 'text-[#F5C451]' : 'text-[#0B2559]')}>
               {trains.length} {trains.length === 1 ? 'Train' : 'Trains'} Found
             </span>
             {fastestDuration ? (
@@ -1050,7 +1051,7 @@ function SearchPageContent() {
                 <span className="mx-2 opacity-40">•</span>
                 <span>
                   Fastest:{' '}
-                  <strong className={isDark ? 'text-emerald-400' : 'text-[#0F1E3D]'}>
+                  <strong className={isDark ? 'text-emerald-400' : 'text-[#0B2559]'}>
                     {fastestDuration}
                   </strong>
                 </span>
@@ -1064,7 +1065,7 @@ function SearchPageContent() {
           <div
             className={cn(
               'border-t px-4 sm:px-6 lg:px-8 py-4',
-              isDark ? 'border-[#E8C166]/15 bg-[#0B1120]/95' : 'border-slate-100 bg-[#FAF9F6]'
+              isDark ? 'border-[#94C5FF]/15 bg-[#060D1F]/95' : 'border-[#DCE5F2] bg-[var(--bg-canvas)]'
             )}
           >
             <form
@@ -1081,8 +1082,8 @@ function SearchPageContent() {
                   className={cn(
                     'h-10 rounded-xl border px-3 text-sm font-semibold outline-none',
                     isDark
-                      ? 'bg-[#131C31] border-[#E8C166]/25 text-white'
-                      : 'bg-white border-slate-200 text-[#0F1E3D]'
+                      ? 'bg-[#0E1A33] border-[#94C5FF]/20 text-white'
+                      : 'bg-white border-[#DCE5F2] text-[var(--text-primary)]'
                   )}
                 >
                   {STATIONS.map((s) => (
@@ -1104,8 +1105,8 @@ function SearchPageContent() {
                   className={cn(
                     'h-10 w-10 rounded-full border flex items-center justify-center transition hover:rotate-180 cursor-pointer',
                     isDark
-                      ? 'border-[#E8C166]/35 text-[#E8C166] hover:bg-white/5'
-                      : 'border-slate-200 bg-white text-[#0F1E3D] hover:border-[#2563EB]'
+                      ? 'border-[#F5C451]/35 text-[#F5C451] hover:bg-white/5'
+                      : 'border-[#DCE5F2] bg-white text-[#0B2559] hover:border-[#1D5BFF]'
                   )}
                 >
                   <ArrowLeftRight size={15} />
@@ -1122,8 +1123,8 @@ function SearchPageContent() {
                   className={cn(
                     'h-10 rounded-xl border px-3 text-sm font-semibold outline-none',
                     isDark
-                      ? 'bg-[#131C31] border-[#E8C166]/25 text-white'
-                      : 'bg-white border-slate-200 text-[#0F1E3D]'
+                      ? 'bg-[#0E1A33] border-[#94C5FF]/20 text-white'
+                      : 'bg-white border-[#DCE5F2] text-[var(--text-primary)]'
                   )}
                 >
                   {STATIONS.map((s) => (
@@ -1150,8 +1151,8 @@ function SearchPageContent() {
                     className={cn(
                       'h-10 w-full rounded-xl border pl-8 pr-2 text-sm font-semibold outline-none',
                       isDark
-                        ? 'bg-[#131C31] border-[#E8C166]/25 text-white'
-                        : 'bg-white border-slate-200 text-[#0F1E3D]'
+                        ? 'bg-[#0E1A33] border-[#94C5FF]/20 text-white'
+                        : 'bg-white border-[#DCE5F2] text-[var(--text-primary)]'
                     )}
                   />
                 </div>
@@ -1167,8 +1168,8 @@ function SearchPageContent() {
                   className={cn(
                     'h-10 rounded-xl border px-2 text-sm font-semibold outline-none',
                     isDark
-                      ? 'bg-[#131C31] border-[#E8C166]/25 text-white'
-                      : 'bg-white border-slate-200 text-[#0F1E3D]'
+                      ? 'bg-[#0E1A33] border-[#94C5FF]/20 text-white'
+                      : 'bg-white border-[#DCE5F2] text-[var(--text-primary)]'
                   )}
                 >
                   {[1, 2, 3, 4, 5, 6].map((n) => (
@@ -1186,7 +1187,7 @@ function SearchPageContent() {
                     'w-full h-10 rounded-xl px-4 text-sm font-bold flex items-center justify-center gap-2 cursor-pointer',
                     isDark
                       ? 'gold-gradient-btn'
-                      : 'bg-[#2563EB] text-white hover:bg-blue-700'
+                      : 'navy-btn'
                   )}
                 >
                   <SearchIcon size={15} />
@@ -1206,18 +1207,18 @@ function SearchPageContent() {
             className={cn(
               'h-fit rounded-2xl border p-5 lg:sticky lg:top-32 transition-colors',
               isDark
-                ? 'bg-[#131C31]/85 backdrop-blur-xl border-[#E8C166]/20 shadow-[0_8px_32px_rgba(0,0,0,0.45)]'
-                : 'bg-white border-[#E5E7EB] shadow-[0_4px_20px_rgba(15,30,61,0.04)]'
+                ? 'bg-[#0E1A33]/88 backdrop-blur-xl border-[#94C5FF]/16 shadow-[var(--shadow-card)]'
+                : 'bg-white border-[#DCE5F2] shadow-[var(--shadow-card)]'
             )}
           >
             <div className="flex items-center justify-between">
               <h2
                 className={cn(
                   'inline-flex items-center gap-2 text-[15px] font-bold',
-                  isDark ? 'text-white' : 'text-[#0F1E3D]'
+                  isDark ? 'text-white' : 'text-[var(--text-primary)]'
                 )}
               >
-                <SlidersHorizontal size={15} className={isDark ? 'text-[#E8C166]' : 'text-[#0F1E3D]'} />
+                <SlidersHorizontal size={15} className={isDark ? 'text-[#F5C451]' : 'text-[#0B2559]'} />
                 <span>Filters</span>
               </h2>
               <button
@@ -1225,7 +1226,7 @@ function SearchPageContent() {
                 onClick={handleClearFilters}
                 className={cn(
                   'text-xs font-bold hover:underline cursor-pointer',
-                  isDark ? 'text-[#E8C166]' : 'text-[#2563EB]'
+                  isDark ? 'text-[#38BDF8]' : 'text-[#1D5BFF]'
                 )}
               >
                 Clear All
@@ -1234,7 +1235,7 @@ function SearchPageContent() {
 
             {/* Departure Time */}
             <div className="mt-5">
-              <h3 className={cn('text-xs font-bold uppercase tracking-wider', isDark ? 'text-slate-300' : 'text-slate-700')}>
+              <h3 className={cn('text-xs font-bold uppercase tracking-wider', isDark ? 'text-slate-300' : 'text-[#435574]')}>
                 Departure Time
               </h3>
               <div className="mt-2.5 grid grid-cols-2 gap-2">
@@ -1247,11 +1248,11 @@ function SearchPageContent() {
                         'flex cursor-pointer items-start gap-2 rounded-xl border p-2.5 text-xs transition-colors',
                         checked
                           ? isDark
-                            ? 'border-[#E8C166]/45 bg-[#E8C166]/10'
-                            : 'border-[#2563EB]/35 bg-blue-50/40'
+                            ? 'border-[#F5C451]/45 bg-[#F5C451]/10'
+                            : 'border-[#1D5BFF]/35 bg-blue-50/50'
                           : isDark
-                            ? 'border-slate-700/70 bg-[#0B1120]/40'
-                            : 'border-slate-200 bg-white'
+                            ? 'border-slate-700/70 bg-[#060D1F]/40'
+                            : 'border-[#DCE5F2] bg-white'
                       )}
                     >
                       <input
@@ -1260,14 +1261,14 @@ function SearchPageContent() {
                         onChange={() => toggleInSet(setDepSlots, slot.id)}
                         className={cn(
                           'mt-0.5 h-3.5 w-3.5 rounded cursor-pointer',
-                          isDark ? 'accent-[#E8C166]' : 'accent-[#2563EB]'
+                          isDark ? 'accent-[#F5C451]' : 'accent-[#1D5BFF]'
                         )}
                       />
                       <span className="leading-tight">
                         <span
                           className={cn(
                             'block font-semibold',
-                            isDark ? 'text-slate-100' : 'text-[#0F1E3D]'
+                            isDark ? 'text-slate-100' : 'text-[var(--text-primary)]'
                           )}
                         >
                           {slot.label}
@@ -1284,7 +1285,7 @@ function SearchPageContent() {
 
             {/* Train Type */}
             <div className="mt-5">
-              <h3 className={cn('text-xs font-bold uppercase tracking-wider', isDark ? 'text-slate-300' : 'text-slate-700')}>
+              <h3 className={cn('text-xs font-bold uppercase tracking-wider', isDark ? 'text-slate-300' : 'text-[#435574]')}>
                 Train Type
               </h3>
               <div className="mt-2.5 space-y-2.5">
@@ -1301,16 +1302,16 @@ function SearchPageContent() {
                         onChange={() => toggleInSet(setTypeFilter, t.tag)}
                         className={cn(
                           'h-4 w-4 rounded cursor-pointer',
-                          isDark ? 'accent-[#E8C166]' : 'accent-[#2563EB]'
+                          isDark ? 'accent-[#F5C451]' : 'accent-[#1D5BFF]'
                         )}
                       />
                       {t.hasTrainIcon ? (
                         <TrainIcon
                           size={14}
-                          className={isDark ? 'text-[#E8C166]' : 'text-[#0F1E3D]/75'}
+                          className={isDark ? 'text-[#F5C451]' : 'text-[#0B2559]/75'}
                         />
                       ) : null}
-                      <span className={cn('font-medium', isDark ? 'text-slate-200' : 'text-slate-700')}>
+                      <span className={cn('font-medium', isDark ? 'text-slate-200' : 'text-[#435574]')}>
                         {t.label}
                       </span>
                     </label>
@@ -1321,7 +1322,7 @@ function SearchPageContent() {
 
             {/* Quota */}
             <div className="mt-5">
-              <h3 className={cn('text-xs font-bold uppercase tracking-wider', isDark ? 'text-slate-300' : 'text-slate-700')}>
+              <h3 className={cn('text-xs font-bold uppercase tracking-wider', isDark ? 'text-slate-300' : 'text-[#435574]')}>
                 Quota
               </h3>
               <div className="mt-2.5 space-y-2">
@@ -1337,10 +1338,10 @@ function SearchPageContent() {
                       onChange={() => setQuota(q)}
                       className={cn(
                         'h-4 w-4 cursor-pointer',
-                        isDark ? 'accent-[#E8C166]' : 'accent-[#2563EB]'
+                        isDark ? 'accent-[#F5C451]' : 'accent-[#1D5BFF]'
                       )}
                     />
-                    <span className={cn('font-medium', isDark ? 'text-slate-200' : 'text-slate-700')}>
+                    <span className={cn('font-medium', isDark ? 'text-slate-200' : 'text-[#435574]')}>
                       {q}
                     </span>
                   </label>
@@ -1350,7 +1351,7 @@ function SearchPageContent() {
 
             {/* Journey Duration Slider */}
             <div className="mt-5">
-              <h3 className={cn('text-xs font-bold uppercase tracking-wider', isDark ? 'text-slate-300' : 'text-slate-700')}>
+              <h3 className={cn('text-xs font-bold uppercase tracking-wider', isDark ? 'text-slate-300' : 'text-[#435574]')}>
                 Journey Duration
               </h3>
               <input
@@ -1363,12 +1364,12 @@ function SearchPageContent() {
                 aria-label="Maximum journey duration in hours"
                 className={cn(
                   'mt-3 w-full cursor-pointer',
-                  isDark ? 'accent-[#E8C166]' : 'accent-[#2563EB]'
+                  isDark ? 'accent-[#F5C451]' : 'accent-[#1D5BFF]'
                 )}
               />
               <div className="mt-1 flex items-center justify-between text-[11px] font-medium tabular-nums text-slate-400">
                 <span>15h</span>
-                <span className={cn('font-semibold', isDark ? 'text-[#E8C166]' : 'text-[#0F1E3D]')}>
+                <span className={cn('font-semibold', isDark ? 'text-[#F5C451]' : 'text-[#0B2559]')}>
                   15h 40m – {maxDurationHours}h
                 </span>
                 <span>24h</span>
@@ -1377,7 +1378,7 @@ function SearchPageContent() {
 
             {/* Arrival Time Icon Chips */}
             <div className="mt-5">
-              <h3 className={cn('text-xs font-bold uppercase tracking-wider', isDark ? 'text-slate-300' : 'text-slate-700')}>
+              <h3 className={cn('text-xs font-bold uppercase tracking-wider', isDark ? 'text-slate-300' : 'text-[#435574]')}>
                 Arrival Time
               </h3>
               <div className="mt-2.5 grid grid-cols-4 gap-1.5">
@@ -1396,11 +1397,11 @@ function SearchPageContent() {
                         'flex flex-col items-center justify-center rounded-xl border py-2.5 transition-colors cursor-pointer',
                         active
                           ? isDark
-                            ? 'border-[#E8C166]/60 bg-[#E8C166]/15 text-[#E8C166]'
-                            : 'border-[#2563EB]/40 bg-blue-50 text-[#2563EB]'
+                            ? 'border-[#F5C451]/60 bg-[#F5C451]/15 text-[#F5C451]'
+                            : 'border-[#1D5BFF]/40 bg-blue-50 text-[#1D5BFF]'
                           : isDark
                             ? 'border-slate-700/70 text-slate-400 hover:text-slate-200'
-                            : 'border-slate-200 text-slate-400 hover:text-slate-600'
+                            : 'border-[#DCE5F2] text-slate-400 hover:text-[#435574]'
                       )}
                     >
                       <Icon size={16} />
@@ -1418,8 +1419,8 @@ function SearchPageContent() {
               className={cn(
                 'rounded-2xl border p-2 flex items-center gap-1.5 transition-colors',
                 isDark
-                  ? 'bg-[#131C31]/85 backdrop-blur-xl border-[#E8C166]/20 shadow-[0_8px_32px_rgba(0,0,0,0.45)]'
-                  : 'bg-white border-[#E5E7EB] shadow-[0_4px_20px_rgba(15,30,61,0.04)]'
+                  ? 'bg-[#0E1A33]/88 backdrop-blur-xl border-[#94C5FF]/16 shadow-[var(--shadow-card)]'
+                  : 'bg-white border-[#DCE5F2] shadow-[var(--shadow-card)]'
               )}
             >
               <button
@@ -1429,8 +1430,8 @@ function SearchPageContent() {
                 className={cn(
                   'h-16 w-8 shrink-0 rounded-xl flex items-center justify-center transition-colors cursor-pointer',
                   isDark
-                    ? 'text-slate-300 hover:bg-white/5 hover:text-[#E8C166]'
-                    : 'text-slate-500 hover:bg-slate-100 hover:text-[#0F1E3D]'
+                    ? 'text-slate-300 hover:bg-white/5 hover:text-[#F5C451]'
+                    : 'text-slate-500 hover:bg-[var(--bg-canvas)] hover:text-[#0B2559]'
                 )}
               >
                 <ChevronLeft size={16} />
@@ -1462,11 +1463,11 @@ function SearchPageContent() {
                         'rounded-xl border px-2.5 py-2 text-center transition-all cursor-pointer',
                         isActive
                           ? isDark
-                            ? 'border-[#E8C166] bg-[#1C2845] ring-1 ring-[#E8C166]'
-                            : 'border-[#0F1E3D] bg-slate-50/70 ring-1 ring-[#0F1E3D]'
+                            ? 'border-[#F5C451] bg-[#162952] ring-1 ring-[#F5C451]'
+                            : 'border-[#0B2559] bg-[var(--bg-canvas)] ring-1 ring-[#0B2559]'
                           : isDark
                             ? 'border-transparent hover:bg-white/5'
-                            : 'border-transparent hover:bg-slate-50'
+                            : 'border-transparent hover:bg-[var(--bg-canvas)]'
                       )}
                     >
                       <p
@@ -1474,11 +1475,11 @@ function SearchPageContent() {
                           'text-xs font-semibold truncate',
                           isActive
                             ? isDark
-                              ? 'text-[#E8C166]'
-                              : 'text-[#0F1E3D]'
+                              ? 'text-[#F5C451]'
+                              : 'text-[#0B2559]'
                             : isDark
                               ? 'text-slate-300'
-                              : 'text-slate-600'
+                              : 'text-[#435574]'
                         )}
                       >
                         {d.label}
@@ -1496,7 +1497,7 @@ function SearchPageContent() {
                       <p
                         className={cn(
                           'mt-1.5 text-xs font-bold tabular-nums',
-                          isDark ? 'text-white' : 'text-[#0F1E3D]'
+                          isDark ? 'text-white' : 'text-[var(--text-primary)]'
                         )}
                       >
                         ₹{d.lowestFare.toLocaleString('en-IN')}
@@ -1513,8 +1514,8 @@ function SearchPageContent() {
                 className={cn(
                   'h-16 w-8 shrink-0 rounded-xl flex items-center justify-center transition-colors cursor-pointer',
                   isDark
-                    ? 'text-slate-300 hover:bg-white/5 hover:text-[#E8C166]'
-                    : 'text-slate-500 hover:bg-slate-100 hover:text-[#0F1E3D]'
+                    ? 'text-slate-300 hover:bg-white/5 hover:text-[#F5C451]'
+                    : 'text-slate-500 hover:bg-[var(--bg-canvas)] hover:text-[#0B2559]'
                 )}
               >
                 <ChevronRight size={16} />
@@ -1547,11 +1548,11 @@ function SearchPageContent() {
                         'inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 font-semibold transition-colors cursor-pointer',
                         isActive
                           ? isDark
-                            ? 'border-[#E8C166] bg-[#E8C166]/15 text-[#E8C166]'
-                            : 'border-[#0F1E3D]/30 bg-white text-[#0F1E3D] shadow-xs'
+                            ? 'border-[#F5C451] bg-[#F5C451]/15 text-[#F5C451]'
+                            : 'border-[#0B2559]/30 bg-white text-[#0B2559] shadow-xs'
                           : isDark
-                            ? 'border-slate-700/80 bg-[#131C31]/70 text-slate-300 hover:border-[#E8C166]/40'
-                            : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300'
+                            ? 'border-slate-700/80 bg-[#0E1A33]/70 text-slate-300 hover:border-[#F5C451]/40'
+                            : 'border-[#DCE5F2] bg-white text-[#435574] hover:border-[#C2D0E5]'
                       )}
                     >
                       <span>{opt.label}</span>
@@ -1575,7 +1576,7 @@ function SearchPageContent() {
                   className={cn(
                     'rounded-2xl border border-dashed p-10 text-center',
                     isDark
-                      ? 'bg-[#131C31]/70 border-[#E8C166]/30'
+                      ? 'bg-[#0E1A33]/70 border-[#F5C451]/30'
                       : 'bg-white border-slate-300'
                   )}
                 >
@@ -1583,16 +1584,16 @@ function SearchPageContent() {
                     className={cn(
                       'mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-2xl border',
                       isDark
-                        ? 'border-[#E8C166]/30 bg-[#0B1120] text-[#E8C166]'
-                        : 'border-slate-200 bg-[#FAF9F6] text-[#0F1E3D]'
+                        ? 'border-[#F5C451]/30 bg-[#060D1F] text-[#F5C451]'
+                        : 'border-[#DCE5F2] bg-[var(--bg-canvas)] text-[#0B2559]'
                     )}
                   >
                     <TrainIcon size={20} aria-hidden="true" />
                   </div>
-                  <p className={cn('text-base font-bold', isDark ? 'text-white' : 'text-[#0F1E3D]')}>
+                  <p className={cn('text-base font-bold', isDark ? 'text-white' : 'text-[var(--text-primary)]')}>
                     No direct trains match your active filters
                   </p>
-                  <p className={cn('mt-1 text-sm max-w-md mx-auto', isDark ? 'text-slate-400' : 'text-slate-500')}>
+                  <p className={cn('mt-1 text-sm max-w-md mx-auto', isDark ? 'text-slate-400' : 'text-[var(--text-muted)]')}>
                     Try clearing train type or time-window filters, or explore guaranteed 1-stop connections.
                   </p>
                   <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
@@ -1602,8 +1603,8 @@ function SearchPageContent() {
                       className={cn(
                         'rounded-xl border px-4 py-2 text-xs font-bold cursor-pointer',
                         isDark
-                          ? 'border-[#E8C166]/40 text-[#E8C166] hover:bg-[#E8C166]/10'
-                          : 'border-slate-300 text-[#0F1E3D] hover:bg-slate-50'
+                          ? 'border-[#F5C451]/40 text-[#F5C451] hover:bg-[#F5C451]/10'
+                          : 'border-[#C2D0E5] text-[#0B2559] hover:bg-[var(--bg-canvas)]'
                       )}
                     >
                       Reset All Filters
@@ -1614,7 +1615,7 @@ function SearchPageContent() {
                         'rounded-xl px-4 py-2 text-xs font-bold inline-flex items-center gap-1.5',
                         isDark
                           ? 'gold-gradient-btn'
-                          : 'bg-[#2563EB] text-white hover:bg-blue-700'
+                          : 'navy-btn'
                       )}
                     >
                       <span>No direct seats? View Smart 1-Stop Connections →</span>
@@ -1643,8 +1644,8 @@ function SearchPageContent() {
               className={cn(
                 'mt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-2xl border p-5 transition-all group',
                 isDark
-                  ? 'bg-gradient-to-r from-[#131C31]/95 via-[#182442]/95 to-[#131C31]/95 border-[#E8C166]/35 hover:border-[#E8C166]/70 shadow-[0_8px_30px_rgba(0,0,0,0.45)]'
-                  : 'bg-gradient-to-r from-[#FFFBEB] via-white to-[#EFF6FF] border-amber-300/80 hover:border-[#2563EB]/50 shadow-[0_4px_18px_rgba(15,30,61,0.05)]'
+                  ? 'bg-gradient-to-r from-[#0E1A33]/95 via-[#13254D]/95 to-[#0E1A33]/95 border-[#F5C451]/35 hover:border-[#F5C451]/70 shadow-[0_8px_30px_rgba(0,0,0,0.45)]'
+                  : 'bg-gradient-to-r from-[#FFF7ED] via-white to-[#EFF6FF] border-[#FDBA74]/80 hover:border-[#1D5BFF]/50 shadow-[var(--shadow-card)]'
               )}
             >
               <div className="flex items-start sm:items-center gap-3.5">
@@ -1652,21 +1653,21 @@ function SearchPageContent() {
                   className={cn(
                     'flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border',
                     isDark
-                      ? 'bg-[#E8C166]/15 border-[#E8C166]/30 text-[#E8C166]'
-                      : 'bg-amber-100/80 border-amber-300 text-amber-800'
+                      ? 'bg-[#F5C451]/15 border-[#F5C451]/30 text-[#F5C451]'
+                      : 'bg-orange-100/80 border-orange-300 text-[#EA580C]'
                   )}
                 >
                   <GitBranch size={18} />
                 </div>
                 <div>
-                  <p className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-amber-600 dark:text-[#E8C166]">
+                  <p className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#EA580C] dark:text-[#F5C451]">
                     <Sparkles size={12} />
                     <span>Single-PNR Guaranteed Buffer</span>
                   </p>
                   <p
                     className={cn(
                       'mt-0.5 text-sm sm:text-base font-bold',
-                      isDark ? 'text-white' : 'text-[#0F1E3D]'
+                      isDark ? 'text-white' : 'text-[var(--text-primary)]'
                     )}
                   >
                     No direct seats? View Smart 1-Stop Connections →
@@ -1679,7 +1680,7 @@ function SearchPageContent() {
                   'inline-flex items-center justify-center rounded-xl px-4 py-2 text-xs font-bold shrink-0 transition-transform group-hover:translate-x-0.5',
                   isDark
                     ? 'gold-gradient-btn'
-                    : 'bg-[#0F1E3D] text-white'
+                    : 'navy-btn'
                 )}
               >
                 Explore Routes

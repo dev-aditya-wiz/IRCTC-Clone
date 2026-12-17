@@ -42,7 +42,7 @@ export default function HomePage() {
       <Toaster richColors position="top-right" theme={isDark ? 'dark' : 'light'} />
       <MobileHomeView />
 
-      <div className="hidden md:flex min-h-screen flex-col bg-[var(--bg-canvas)] text-[var(--text-primary)]">
+      <div className="hidden md:flex min-h-screen flex-col text-[var(--text-primary)]">
         <PremiumNavbar />
 
       {/* Asymmetric Hero + Overlapping Floating Search Bar */}
@@ -54,7 +54,7 @@ export default function HomePage() {
             <p
               data-hero-enter
               className={`inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.16em] mb-4 min-h-[18px] ${
-                isDark ? 'text-[#E8C166]' : 'text-[#D97706]'
+                isDark ? 'text-[#F5C451]' : 'text-[#EA580C]'
               }`}
             >
               {t.heroEyebrow}
@@ -63,7 +63,7 @@ export default function HomePage() {
             <h1
               data-hero-enter
               className={`text-4xl sm:text-5xl lg:text-[54px] font-extrabold tracking-[-0.025em] leading-[1.08] mb-5 min-h-[86px] sm:min-h-[108px] lg:min-h-[118px] ${
-                isDark ? 'text-[#F8FAFC]' : 'text-[#0F1E3D]'
+                isDark ? 'text-[#F8FAFC]' : 'text-[var(--text-primary)]'
               }`}
             >
               {t.heroTitleLine1}
@@ -74,7 +74,7 @@ export default function HomePage() {
             <p
               data-hero-enter
               className={`text-sm sm:text-base leading-relaxed max-w-md min-h-[48px] ${
-                isDark ? 'text-slate-300' : 'text-slate-600'
+                isDark ? 'text-slate-300' : 'text-[var(--text-secondary)]'
               }`}
             >
               {t.heroSubtitle}
@@ -96,8 +96,8 @@ export default function HomePage() {
       <footer
         className={`py-8 border-t ${
           isDark
-            ? 'bg-[#0B1120] border-[#E8C166]/15 text-slate-400'
-            : 'bg-white border-[#E5E7EB] text-slate-600'
+            ? 'bg-[#060D1F] border-[#94C5FF]/15 text-slate-400'
+            : 'bg-white border-[#DCE5F2] text-[#435574]'
         }`}
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">

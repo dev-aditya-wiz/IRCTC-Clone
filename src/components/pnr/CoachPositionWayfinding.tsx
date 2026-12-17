@@ -143,20 +143,16 @@ export const CoachPositionWayfinding: React.FC<CoachPositionWayfindingProps> = (
                     </div>
                   )}
 
-                  <span
-                    className={cn(
-                      'text-[10px] font-bold tracking-tight mb-1.5 font-mono-num tabular-nums',
-                      isUser
-                        ? isDark
-                          ? 'text-[#E8C166]'
-                          : 'text-[#0F1E3D]'
-                        : isDark
-                          ? 'text-slate-300'
-                          : 'text-slate-600'
-                    )}
-                  >
-                    {coach.label}
-                  </span>
+                  {!isUser && (
+                    <span
+                      className={cn(
+                        'text-[10px] font-bold tracking-tight mb-1.5 font-mono-num tabular-nums',
+                        isDark ? 'text-slate-300' : 'text-slate-600'
+                      )}
+                    >
+                      {coach.label}
+                    </span>
+                  )}
 
                   <div
                     className={cn(

@@ -118,8 +118,7 @@ function ConnectingRoutesContent() {
   return (
     <div
       className={cn(
-        'min-h-screen transition-colors duration-200',
-        isDark ? 'bg-[#0B1120] text-[#F8FAFC]' : 'bg-[#FAF9F6] text-[#0F1E3D]'
+        'min-h-screen transition-colors duration-200 text-[var(--text-primary)]'
       )}
     >
       <PremiumNavbar />
@@ -131,8 +130,8 @@ function ConnectingRoutesContent() {
         className={cn(
           'sticky top-16 z-30 border-b backdrop-blur-xl transition-colors',
           isDark
-            ? 'bg-[#0B1120]/90 border-[#E8C166]/20'
-            : 'bg-white/95 border-[#E5E7EB]'
+            ? 'bg-[#060D1F]/90 border-[#94C5FF]/15'
+            : 'bg-white/95 border-[#DCE5F2]'
         )}
       >
         <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-3">
@@ -142,7 +141,7 @@ function ConnectingRoutesContent() {
               <h1
                 className={cn(
                   'text-[14px] font-extrabold tracking-tight truncate',
-                  isDark ? 'text-[#F8FAFC]' : 'text-[#0F1E3D]'
+                  isDark ? 'text-[#F8FAFC]' : 'text-[var(--text-primary)]'
                 )}
               >
                 Smart Alternate Route &amp; Connecting Trains Planner
@@ -151,8 +150,8 @@ function ConnectingRoutesContent() {
                 className={cn(
                   'rounded px-1.5 py-0.5 text-[9.5px] font-bold tracking-wider uppercase border',
                   isDark
-                    ? 'bg-[#E8C166]/15 border-[#E8C166]/35 text-[#E8C166]'
-                    : 'bg-slate-100 border-slate-200 text-slate-600'
+                    ? 'bg-[#F5C451]/15 border-[#F5C451]/35 text-[#F5C451]'
+                    : 'bg-slate-100 border-[#DCE5F2] text-[#435574]'
                 )}
               >
                 BETA
@@ -163,7 +162,7 @@ function ConnectingRoutesContent() {
               aria-label="Breadcrumb"
               className={cn(
                 'hidden sm:flex items-center gap-1 text-[11px] mt-0.5',
-                isDark ? 'text-slate-400' : 'text-slate-500'
+                isDark ? 'text-slate-400' : 'text-[var(--text-muted)]'
               )}
             >
               <Link href="/" className="hover:underline">
@@ -174,7 +173,7 @@ function ConnectingRoutesContent() {
                 Train Booking
               </Link>
               <span aria-hidden="true">/</span>
-              <span className={isDark ? 'text-slate-300' : 'text-slate-700'}>
+              <span className={isDark ? 'text-slate-300' : 'text-[#435574]'}>
                 {fromCode} → {toCode}
               </span>
             </nav>
@@ -186,11 +185,11 @@ function ConnectingRoutesContent() {
             className={cn(
               'hidden xl:inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-xs font-medium transition-colors',
               isDark
-                ? 'bg-[#131C31]/90 border-[#E8C166]/25 text-slate-200 hover:border-[#E8C166]/55'
-                : 'bg-[#FAF9F6] border-slate-200 text-slate-700 hover:border-slate-300'
+                ? 'bg-[#0E1A33]/90 border-[#94C5FF]/20 text-slate-200 hover:border-[#F5C451]/55'
+                : 'bg-[var(--bg-canvas)] border-[#DCE5F2] text-[#435574] hover:border-[#C2D0E5]'
             )}
           >
-            <Search size={13} className={isDark ? 'text-[#E8C166]' : 'text-slate-500'} />
+            <Search size={13} className={isDark ? 'text-[#F5C451]' : 'text-slate-500'} />
             <span>
               New Delhi ({fromCode}) → Mumbai Central ({toCode}) • {formatPillDate(journeyDate)} • 1 Passenger • AC Classes
             </span>
@@ -206,8 +205,8 @@ function ConnectingRoutesContent() {
               className={cn(
                 'font-medium transition-colors whitespace-nowrap shrink-0',
                 isDark
-                  ? 'text-slate-300 hover:text-[#E8C166]'
-                  : 'text-slate-600 hover:text-[#0F1E3D]'
+                  ? 'text-slate-300 hover:text-[#F5C451]'
+                  : 'text-[#435574] hover:text-[#0B2559]'
               )}
             >
               Direct Trains
@@ -220,11 +219,11 @@ function ConnectingRoutesContent() {
                 'pb-0.5 transition-colors whitespace-nowrap shrink-0 cursor-pointer border-b-2',
                 activeTab === 'connections'
                   ? isDark
-                    ? 'text-[#E8C166] font-bold border-[#E8C166]'
-                    : 'text-[#0F1E3D] font-bold border-[#0F1E3D]'
+                    ? 'text-[#F5C451] font-bold border-[#F5C451]'
+                    : 'text-[#0B2559] font-bold border-[#0B2559]'
                   : isDark
-                    ? 'text-slate-300 hover:text-[#E8C166] font-medium border-transparent'
-                    : 'text-slate-600 hover:text-[#0F1E3D] font-medium border-transparent'
+                    ? 'text-slate-300 hover:text-[#F5C451] font-medium border-transparent'
+                    : 'text-[#435574] hover:text-[#0B2559] font-medium border-transparent'
               )}
             >
               Smart 1-Stop Connections
@@ -240,11 +239,11 @@ function ConnectingRoutesContent() {
                 'pb-0.5 transition-colors whitespace-nowrap shrink-0 cursor-pointer border-b-2',
                 activeTab === 'nearby'
                   ? isDark
-                    ? 'text-[#E8C166] font-bold border-[#E8C166]'
-                    : 'text-[#0F1E3D] font-bold border-[#0F1E3D]'
+                    ? 'text-[#F5C451] font-bold border-[#F5C451]'
+                    : 'text-[#0B2559] font-bold border-[#0B2559]'
                   : isDark
-                    ? 'text-slate-300 hover:text-[#E8C166] font-medium border-transparent'
-                    : 'text-slate-600 hover:text-[#0F1E3D] font-medium border-transparent'
+                    ? 'text-slate-300 hover:text-[#F5C451] font-medium border-transparent'
+                    : 'text-[#435574] hover:text-[#0B2559] font-medium border-transparent'
               )}
             >
               Nearby Stations
@@ -257,11 +256,11 @@ function ConnectingRoutesContent() {
                 'pb-0.5 transition-colors whitespace-nowrap shrink-0 cursor-pointer border-b-2',
                 activeTab === 'guide'
                   ? isDark
-                    ? 'text-[#E8C166] font-bold border-[#E8C166]'
-                    : 'text-[#0F1E3D] font-bold border-[#0F1E3D]'
+                    ? 'text-[#F5C451] font-bold border-[#F5C451]'
+                    : 'text-[#0B2559] font-bold border-[#0B2559]'
                   : isDark
-                    ? 'text-slate-300 hover:text-[#E8C166] font-medium border-transparent'
-                    : 'text-slate-600 hover:text-[#0F1E3D] font-medium border-transparent'
+                    ? 'text-slate-300 hover:text-[#F5C451] font-medium border-transparent'
+                    : 'text-[#435574] hover:text-[#0B2559] font-medium border-transparent'
               )}
             >
               Station Guide
@@ -281,8 +280,8 @@ function ConnectingRoutesContent() {
             className={cn(
               'rounded-full border px-3 py-1.5 text-xs font-medium whitespace-nowrap',
               isDark
-                ? 'border-[#E8C166]/20 bg-[#131C31] text-slate-300'
-                : 'border-slate-200 bg-white text-slate-700'
+                ? 'border-[#94C5FF]/20 bg-[#0E1A33] text-slate-300'
+                : 'border-[#DCE5F2] bg-white text-[#435574]'
             )}
           >
             Direct Trains
@@ -294,11 +293,11 @@ function ConnectingRoutesContent() {
               'rounded-full border px-3 py-1.5 text-xs font-semibold whitespace-nowrap cursor-pointer',
               activeTab === 'connections'
                 ? isDark
-                  ? 'border-[#E8C166] bg-[#E8C166]/15 text-[#E8C166]'
-                  : 'border-[#0F1E3D] bg-[#0F1E3D] text-white'
+                  ? 'border-[#F5C451] bg-[#F5C451]/15 text-[#F5C451]'
+                  : 'border-[#0B2559] bg-[#0B2559] text-white'
                 : isDark
-                  ? 'border-[#E8C166]/20 bg-[#131C31] text-slate-300'
-                  : 'border-slate-200 bg-white text-slate-700'
+                  ? 'border-[#94C5FF]/20 bg-[#0E1A33] text-slate-300'
+                  : 'border-[#DCE5F2] bg-white text-[#435574]'
             )}
           >
             Smart 1-Stop Connections
@@ -313,11 +312,11 @@ function ConnectingRoutesContent() {
               'rounded-full border px-3 py-1.5 text-xs font-semibold whitespace-nowrap cursor-pointer',
               activeTab === 'nearby'
                 ? isDark
-                  ? 'border-[#E8C166] bg-[#E8C166]/15 text-[#E8C166]'
-                  : 'border-[#0F1E3D] bg-[#0F1E3D] text-white'
+                  ? 'border-[#F5C451] bg-[#F5C451]/15 text-[#F5C451]'
+                  : 'border-[#0B2559] bg-[#0B2559] text-white'
                 : isDark
-                  ? 'border-[#E8C166]/20 bg-[#131C31] text-slate-300'
-                  : 'border-slate-200 bg-white text-slate-700'
+                  ? 'border-[#94C5FF]/20 bg-[#0E1A33] text-slate-300'
+                  : 'border-[#DCE5F2] bg-white text-[#435574]'
             )}
           >
             Nearby Stations
@@ -329,11 +328,11 @@ function ConnectingRoutesContent() {
               'rounded-full border px-3 py-1.5 text-xs font-semibold whitespace-nowrap cursor-pointer',
               activeTab === 'guide'
                 ? isDark
-                  ? 'border-[#E8C166] bg-[#E8C166]/15 text-[#E8C166]'
-                  : 'border-[#0F1E3D] bg-[#0F1E3D] text-white'
+                  ? 'border-[#F5C451] bg-[#F5C451]/15 text-[#F5C451]'
+                  : 'border-[#0B2559] bg-[#0B2559] text-white'
                 : isDark
-                  ? 'border-[#E8C166]/20 bg-[#131C31] text-slate-300'
-                  : 'border-slate-200 bg-white text-slate-700'
+                  ? 'border-[#94C5FF]/20 bg-[#0E1A33] text-slate-300'
+                  : 'border-[#DCE5F2] bg-white text-[#435574]'
             )}
           >
             Station Guide
@@ -348,8 +347,8 @@ function ConnectingRoutesContent() {
           className={cn(
             'rounded-2xl border p-4 sm:px-5 sm:py-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4 transition-colors',
             isDark
-              ? 'bg-amber-950/25 border-[#E8C166]/35 shadow-[0_8px_32px_rgba(0,0,0,0.35)]'
-              : 'bg-[#FFF6E5] border-[#F6D395] shadow-[0_4px_20px_rgba(217,119,6,0.06)]'
+              ? 'bg-orange-950/25 border-[#F5C451]/35 shadow-[0_8px_32px_rgba(0,0,0,0.35)]'
+              : 'bg-[#FFF7ED] border-[#FDBA74] shadow-[0_4px_20px_rgba(234,88,12,0.06)]'
           )}
         >
           {/* Left: Amber Warning Icon & Sold Out Message */}
@@ -358,8 +357,8 @@ function ConnectingRoutesContent() {
               className={cn(
                 'flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border',
                 isDark
-                  ? 'bg-[#E8C166]/15 border-[#E8C166]/35 text-[#E8C166]'
-                  : 'bg-amber-100/80 border-amber-300/80 text-[#D97706]'
+                  ? 'bg-[#F5C451]/15 border-[#F5C451]/35 text-[#F5C451]'
+                  : 'bg-orange-100/80 border-orange-300/80 text-[#EA580C]'
               )}
             >
               <AlertTriangle size={20} />
@@ -369,7 +368,7 @@ function ConnectingRoutesContent() {
               <h2
                 className={cn(
                   'text-[15px] sm:text-base font-extrabold tracking-tight',
-                  isDark ? 'text-[#F8FAFC]' : 'text-[#0F1E3D]'
+                  isDark ? 'text-[#F8FAFC]' : 'text-[var(--text-primary)]'
                 )}
               >
                 Direct Trains Sold Out for {fromCode} → {toCode} ({formatShortDate(journeyDate)})
@@ -377,7 +376,7 @@ function ConnectingRoutesContent() {
               <p
                 className={cn(
                   'text-xs sm:text-[13px] mt-0.5',
-                  isDark ? 'text-slate-300' : 'text-slate-700'
+                  isDark ? 'text-slate-300' : 'text-[var(--text-secondary)]'
                 )}
               >
                 No direct berths available. Showing alternate routes via connecting hubs.
@@ -390,8 +389,8 @@ function ConnectingRoutesContent() {
             className={cn(
               'flex items-center justify-between sm:justify-start gap-3.5 rounded-xl border px-4 py-2.5 shrink-0 transition-colors',
               isDark
-                ? 'bg-[#131C31]/90 border-[#E8C166]/30'
-                : 'bg-white border-slate-200/90 shadow-xs'
+                ? 'bg-[#0E1A33]/90 border-[#94C5FF]/25'
+                : 'bg-white border-[#DCE5F2] shadow-xs'
             )}
           >
             <button
@@ -404,7 +403,7 @@ function ConnectingRoutesContent() {
                 'relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full p-0.5 transition-colors focus-visible:outline-2',
                 showSmartConnections
                   ? isDark
-                    ? 'bg-[#E8C166]'
+                    ? 'bg-[#F5C451]'
                     : 'bg-[#0D9488]'
                   : isDark
                     ? 'bg-slate-700'
@@ -413,7 +412,7 @@ function ConnectingRoutesContent() {
             >
               <span
                 className={cn(
-                  'inline-block h-5 w-5 rounded-full bg-white shadow transition-transform duration-200',
+                  'pointer-events-none block h-5 w-5 rounded-full bg-white shadow transition-transform duration-200',
                   showSmartConnections ? 'translate-x-5' : 'translate-x-0'
                 )}
               />
@@ -423,7 +422,7 @@ function ConnectingRoutesContent() {
               <p
                 className={cn(
                   'text-xs sm:text-[13px] font-bold leading-tight',
-                  isDark ? 'text-[#F8FAFC]' : 'text-[#0F1E3D]'
+                  isDark ? 'text-[#F8FAFC]' : 'text-[var(--text-primary)]'
                 )}
               >
                 Show 1-Stop Rail Connections &amp; Nearby Stations
@@ -464,14 +463,14 @@ function ConnectingRoutesContent() {
             className={cn(
               'premium-card p-4 sm:p-5',
               isDark
-                ? 'bg-[#131C31]/85 border-[#E8C166]/20'
-                : 'bg-white border-[#E5E7EB]'
+                ? 'bg-[#0E1A33]/88 border-[#94C5FF]/16'
+                : 'bg-white border-[#DCE5F2]'
             )}
           >
             <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
               <div className="flex items-center gap-2">
-                <Compass size={16} className={isDark ? 'text-[#E8C166]' : 'text-[#2563EB]'} />
-                <h2 className={cn('text-sm font-bold', isDark ? 'text-[#F8FAFC]' : 'text-[#0F1E3D]')}>
+                <Compass size={16} className={isDark ? 'text-[#F5C451]' : 'text-[#1D5BFF]'} />
+                <h2 className={cn('text-sm font-bold', isDark ? 'text-[#F8FAFC]' : 'text-[var(--text-primary)]')}>
                   Nearby Feeder &amp; Alternate Origin/Destination Terminals
                 </h2>
               </div>
@@ -480,7 +479,7 @@ function ConnectingRoutesContent() {
                 onClick={() => setActiveTab('connections')}
                 className={cn(
                   'text-xs font-semibold hover:underline cursor-pointer',
-                  isDark ? 'text-[#E8C166]' : 'text-[#2563EB]'
+                  isDark ? 'text-[#38BDF8]' : 'text-[#1D5BFF]'
                 )}
               >
                 Back to 1-Stop Planner
@@ -493,20 +492,20 @@ function ConnectingRoutesContent() {
                   className={cn(
                     'rounded-xl border p-3.5',
                     isDark
-                      ? 'bg-[#0B1120]/55 border-slate-700/70'
-                      : 'bg-[#FAF9F6] border-slate-200'
+                      ? 'bg-[#060D1F]/55 border-slate-700/70'
+                      : 'bg-[var(--bg-canvas)] border-[#DCE5F2]'
                   )}
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className={cn('text-[13px] font-bold', isDark ? 'text-[#F8FAFC]' : 'text-[#0F1E3D]')}>
+                    <span className={cn('text-[13px] font-bold', isDark ? 'text-[#F8FAFC]' : 'text-[var(--text-primary)]')}>
                       {term.name}
                     </span>
-                    <MapPin size={14} className={isDark ? 'text-[#E8C166]' : 'text-slate-500'} />
+                    <MapPin size={14} className={isDark ? 'text-[#F5C451]' : 'text-slate-500'} />
                   </div>
                   <p className={cn('text-[11px] font-semibold mt-1', isDark ? 'text-emerald-300' : 'text-emerald-700')}>
                     {term.status}
                   </p>
-                  <p className={cn('text-[11.5px] mt-1', isDark ? 'text-slate-400' : 'text-slate-600')}>
+                  <p className={cn('text-[11.5px] mt-1', isDark ? 'text-slate-400' : 'text-[var(--text-secondary)]')}>
                     {term.distanceFromOrigin} • {term.note}
                   </p>
                 </div>
@@ -549,16 +548,16 @@ function ConnectingRoutesContent() {
             className={cn(
               'premium-card p-8 text-center max-w-2xl mx-auto',
               isDark
-                ? 'bg-[#131C31]/85 border-[#E8C166]/20'
-                : 'bg-white border-[#E5E7EB]'
+                ? 'bg-[#0E1A33]/88 border-[#94C5FF]/16'
+                : 'bg-white border-[#DCE5F2]'
             )}
           >
             <div
               className={cn(
                 'mx-auto flex h-12 w-12 items-center justify-center rounded-full border',
                 isDark
-                  ? 'bg-[#E8C166]/15 border-[#E8C166]/35 text-[#E8C166]'
-                  : 'bg-amber-50 border-amber-200 text-amber-600'
+                  ? 'bg-[#F5C451]/15 border-[#F5C451]/35 text-[#F5C451]'
+                  : 'bg-orange-50 border-orange-200 text-[#EA580C]'
               )}
             >
               <TrainFront size={22} />
@@ -566,12 +565,12 @@ function ConnectingRoutesContent() {
             <h2
               className={cn(
                 'mt-4 text-lg font-bold',
-                isDark ? 'text-[#F8FAFC]' : 'text-[#0F1E3D]'
+                isDark ? 'text-[#F8FAFC]' : 'text-[var(--text-primary)]'
               )}
             >
               1-Stop Smart Connections Hidden
             </h2>
-            <p className={cn('mt-1.5 text-sm', isDark ? 'text-slate-300' : 'text-slate-600')}>
+            <p className={cn('mt-1.5 text-sm', isDark ? 'text-slate-300' : 'text-[var(--text-secondary)]')}>
               All direct trains between {fromCode} and {toCode} on {formatShortDate(journeyDate)} are currently Waitlisted or Sold Out. Re-enable the Smart Route Algorithm to view guaranteed 1-stop transfers.
             </p>
             <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
@@ -591,8 +590,8 @@ function ConnectingRoutesContent() {
                 className={cn(
                   'inline-flex items-center gap-1.5 rounded-xl border px-4 py-2.5 text-sm font-semibold transition-colors',
                   isDark
-                    ? 'border-[#E8C166]/30 text-slate-200 hover:bg-[#131C31]'
-                    : 'border-slate-300 text-[#0F1E3D] hover:bg-slate-50'
+                    ? 'border-[#F5C451]/30 text-slate-200 hover:bg-[#0E1A33]'
+                    : 'border-[#C2D0E5] text-[#0B2559] hover:bg-[var(--bg-canvas)]'
                 )}
               >
                 <span>View Waitlist Direct Trains</span>

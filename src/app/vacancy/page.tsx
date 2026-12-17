@@ -183,8 +183,7 @@ export default function VacancyPage() {
   return (
     <div
       className={cn(
-        'min-h-screen transition-colors duration-200',
-        isDark ? 'bg-[#0B1120] text-[#F8FAFC]' : 'bg-[#FAF9F6] text-[#0F1E3D]'
+        'min-h-screen transition-colors duration-200 text-[var(--text-primary)]'
       )}
     >
       <PremiumNavbar />
@@ -196,15 +195,15 @@ export default function VacancyPage() {
         className={cn(
           'sticky top-16 z-30 border-b backdrop-blur-xl transition-colors',
           isDark
-            ? 'bg-[#0B1120]/90 border-[#E8C166]/20'
-            : 'bg-white/95 border-[#E5E7EB]'
+            ? 'bg-[#060D1F]/90 border-[#94C5FF]/15'
+            : 'bg-white/95 border-[#DCE5F2]'
         )}
       >
         <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8 h-12 flex items-center justify-between gap-4">
           <span
             className={cn(
               'text-[13.5px] font-semibold truncate',
-              isDark ? 'text-slate-200' : 'text-[#0F1E3D]'
+              isDark ? 'text-slate-200' : 'text-[var(--text-primary)]'
             )}
           >
             Live Chart Vacancy &amp; Vacant Berth Explorer
@@ -228,8 +227,8 @@ export default function VacancyPage() {
                 className={cn(
                   'w-full rounded-lg border pl-9 pr-3 py-1.5 text-xs font-medium transition-colors focus:outline-none',
                   isDark
-                    ? 'bg-[#131C31] border-[#E8C166]/20 text-slate-100 placeholder:text-slate-500 focus:border-[#E8C166]'
-                    : 'bg-[#FAF9F6] border-slate-200 text-slate-800 placeholder:text-slate-400 focus:border-[#2563EB] focus:bg-white'
+                    ? 'bg-[#0E1A33] border-[#94C5FF]/20 text-slate-100 placeholder:text-slate-500 focus:border-[#38BDF8]'
+                    : 'bg-[var(--bg-canvas)] border-[#DCE5F2] text-slate-800 placeholder:text-slate-400 focus:border-[#1D5BFF] focus:bg-white'
                 )}
               />
             </div>
@@ -241,8 +240,8 @@ export default function VacancyPage() {
             className={cn(
               'inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold transition-colors cursor-pointer shrink-0',
               isDark
-                ? 'border-[#E8C166]/25 bg-[#131C31] text-[#E8C166] hover:border-[#E8C166]/60'
-                : 'border-slate-200 bg-white text-[#0F1E3D] hover:bg-slate-50'
+                ? 'border-[#F5C451]/25 bg-[#0E1A33] text-[#F5C451] hover:border-[#F5C451]/60'
+                : 'border-[#DCE5F2] bg-white text-[#0B2559] hover:bg-[var(--bg-canvas)]'
             )}
           >
             <RefreshCw size={12} className={isSyncing ? 'animate-spin' : ''} />
@@ -261,7 +260,7 @@ export default function VacancyPage() {
             <h1
               className={cn(
                 'text-xl sm:text-[23px] font-extrabold tracking-tight',
-                isDark ? 'text-[#F8FAFC]' : 'text-[#0F1E3D]'
+                isDark ? 'text-[#F8FAFC]' : 'text-[var(--text-primary)]'
               )}
             >
               Train 12952 • Mumbai Rajdhani Express
@@ -288,7 +287,7 @@ export default function VacancyPage() {
           <p
             className={cn(
               'mt-1 text-xs sm:text-[13px] font-medium',
-              isDark ? 'text-slate-400' : 'text-slate-500'
+              isDark ? 'text-slate-400' : 'text-[var(--text-muted)]'
             )}
           >
             New Delhi (NDLS) → Mumbai Central (MMCT) • Departure:{' '}
@@ -304,8 +303,8 @@ export default function VacancyPage() {
           className={cn(
             'rounded-2xl border p-4 sm:p-5 transition-colors',
             isDark
-              ? 'bg-[#131C31]/85 backdrop-blur-xl border-[#E8C166]/20 shadow-[0_8px_32px_rgba(0,0,0,0.45)]'
-              : 'bg-white border-[#E5E7EB] shadow-[0_4px_20px_rgba(15,30,61,0.04)]'
+              ? 'bg-[#0E1A33]/88 backdrop-blur-xl border-[#94C5FF]/16 shadow-[var(--shadow-card)]'
+              : 'bg-white border-[#DCE5F2] shadow-[var(--shadow-card)]'
           )}
         >
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-end">
@@ -317,7 +316,7 @@ export default function VacancyPage() {
                   htmlFor="boarding-station-select"
                   className={cn(
                     'block text-[11.5px] font-semibold mb-1.5',
-                    isDark ? 'text-slate-300' : 'text-slate-500'
+                    isDark ? 'text-slate-300' : 'text-[var(--text-muted)]'
                   )}
                 >
                   Boarding Station:
@@ -328,7 +327,7 @@ export default function VacancyPage() {
                     aria-hidden="true"
                     className={cn(
                       'absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none',
-                      isDark ? 'text-[#E8C166]' : 'text-slate-400'
+                      isDark ? 'text-[#F5C451]' : 'text-slate-400'
                     )}
                   />
                   <select
@@ -338,8 +337,8 @@ export default function VacancyPage() {
                     className={cn(
                       'w-full appearance-none rounded-xl border pl-9 pr-9 py-2.5 text-sm font-semibold transition-colors cursor-pointer focus:outline-none',
                       isDark
-                        ? 'bg-[#0B1120] border-[#E8C166]/25 text-slate-100 focus:border-[#E8C166]'
-                        : 'bg-white border-slate-200 text-[#0F1E3D] hover:border-slate-300 focus:border-[#2563EB]'
+                        ? 'bg-[#060D1F] border-[#94C5FF]/20 text-slate-100 focus:border-[#38BDF8]'
+                        : 'bg-white border-[#DCE5F2] text-[var(--text-primary)] hover:border-[#C2D0E5] focus:border-[#1D5BFF]'
                     )}
                   >
                     {VACANCY_ROUTE_STATIONS.map((stop) => (
@@ -366,8 +365,8 @@ export default function VacancyPage() {
                   className={cn(
                     'flex h-9 w-9 items-center justify-center rounded-full border transition-all cursor-pointer active:scale-95',
                     isDark
-                      ? 'border-[#E8C166]/30 bg-[#0B1120] text-[#E8C166] hover:bg-[#E8C166]/10'
-                      : 'border-slate-200 bg-slate-50 text-slate-500 hover:bg-slate-100 hover:text-[#0F1E3D]'
+                      ? 'border-[#F5C451]/30 bg-[#060D1F] text-[#F5C451] hover:bg-[#F5C451]/10'
+                      : 'border-[#DCE5F2] bg-[var(--bg-canvas)] text-slate-500 hover:bg-slate-100 hover:text-[#0B2559]'
                   )}
                 >
                   <ArrowLeftRight size={14} />
@@ -380,7 +379,7 @@ export default function VacancyPage() {
                   htmlFor="destination-station-select"
                   className={cn(
                     'block text-[11.5px] font-semibold mb-1.5',
-                    isDark ? 'text-slate-300' : 'text-slate-500'
+                    isDark ? 'text-slate-300' : 'text-[var(--text-muted)]'
                   )}
                 >
                   Destination Station:
@@ -391,7 +390,7 @@ export default function VacancyPage() {
                     aria-hidden="true"
                     className={cn(
                       'absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none',
-                      isDark ? 'text-[#E8C166]' : 'text-slate-400'
+                      isDark ? 'text-[#F5C451]' : 'text-slate-400'
                     )}
                   />
                   <select
@@ -401,8 +400,8 @@ export default function VacancyPage() {
                     className={cn(
                       'w-full appearance-none rounded-xl border pl-9 pr-9 py-2.5 text-sm font-semibold transition-colors cursor-pointer focus:outline-none',
                       isDark
-                        ? 'bg-[#0B1120] border-[#E8C166]/25 text-slate-100 focus:border-[#E8C166]'
-                        : 'bg-white border-slate-200 text-[#0F1E3D] hover:border-slate-300 focus:border-[#2563EB]'
+                        ? 'bg-[#060D1F] border-[#94C5FF]/20 text-slate-100 focus:border-[#38BDF8]'
+                        : 'bg-white border-[#DCE5F2] text-[var(--text-primary)] hover:border-[#C2D0E5] focus:border-[#1D5BFF]'
                     )}
                   >
                     {VACANCY_ROUTE_STATIONS.map((stop) => (
@@ -425,7 +424,7 @@ export default function VacancyPage() {
               <span
                 className={cn(
                   'block text-[11.5px] font-semibold mb-1.5',
-                  isDark ? 'text-slate-300' : 'text-slate-500'
+                  isDark ? 'text-slate-300' : 'text-[var(--text-muted)]'
                 )}
               >
                 Coach Class:
@@ -436,8 +435,8 @@ export default function VacancyPage() {
                 className={cn(
                   'inline-flex w-full sm:w-auto flex-wrap rounded-xl border p-1 gap-1',
                   isDark
-                    ? 'bg-[#0B1120] border-[#E8C166]/20'
-                    : 'bg-[#F8FAFC] border-slate-200'
+                    ? 'bg-[#060D1F] border-[#94C5FF]/18'
+                    : 'bg-[var(--bg-canvas)] border-[#DCE5F2]'
                 )}
               >
                 {CLASS_OPTIONS.map((opt) => {
@@ -453,11 +452,11 @@ export default function VacancyPage() {
                         'inline-flex items-center gap-1.5 rounded-lg border px-3.5 py-2 text-xs font-bold transition-all cursor-pointer',
                         active
                           ? isDark
-                            ? 'bg-[#E8C166] border-transparent text-[#0B1120] shadow-xs'
-                            : 'bg-white text-[#0F1E3D] border-[#0F1E3D]/30 shadow-xs'
+                            ? 'bg-[#F5C451] border-transparent text-[#060D1F] shadow-xs'
+                            : 'bg-white text-[#0B2559] border-[#0B2559]/30 shadow-xs'
                           : isDark
                             ? 'border-transparent text-slate-400 hover:text-slate-200'
-                            : 'border-transparent text-slate-500 hover:text-[#0F1E3D]'
+                            : 'border-transparent text-[#435574] hover:text-[#0B2559]'
                       )}
                     >
                       <BedDouble size={14} aria-hidden="true" />
@@ -473,7 +472,7 @@ export default function VacancyPage() {
           <div
             className={cn(
               'mt-4 pt-3.5 border-t flex flex-wrap items-center gap-x-6 gap-y-2 text-xs',
-              isDark ? 'border-white/10 text-slate-300' : 'border-slate-100 text-slate-600'
+              isDark ? 'border-white/10 text-slate-300' : 'border-[#DCE5F2]/70 text-[var(--text-secondary)]'
             )}
           >
             <div className="flex items-center gap-2">
@@ -483,7 +482,7 @@ export default function VacancyPage() {
                 <strong
                   className={cn(
                     'font-mono-num tabular-nums',
-                    isDark ? 'text-[#F8FAFC]' : 'text-[#0F1E3D]'
+                    isDark ? 'text-[#F8FAFC]' : 'text-[var(--text-primary)]'
                   )}
                 >
                   {snapshot.vacantCount} berths
@@ -498,7 +497,7 @@ export default function VacancyPage() {
                 <strong
                   className={cn(
                     'font-mono-num tabular-nums',
-                    isDark ? 'text-[#F8FAFC]' : 'text-[#0F1E3D]'
+                    isDark ? 'text-[#F8FAFC]' : 'text-[var(--text-primary)]'
                   )}
                 >
                   {snapshot.partialCount} berths
@@ -513,7 +512,7 @@ export default function VacancyPage() {
                 <strong
                   className={cn(
                     'font-mono-num tabular-nums',
-                    isDark ? 'text-[#F8FAFC]' : 'text-[#0F1E3D]'
+                    isDark ? 'text-[#F8FAFC]' : 'text-[var(--text-primary)]'
                   )}
                 >
                   {snapshot.occupiedCount} berths
@@ -525,7 +524,7 @@ export default function VacancyPage() {
               <span
                 className={cn(
                   'h-2.5 w-2.5 rounded-full',
-                  isDark ? 'bg-[#E8C166]' : 'bg-[#2563EB]'
+                  isDark ? 'bg-[#F5C451]' : 'bg-[#1D5BFF]'
                 )}
               />
               <span>Selected Berth:</span>
@@ -534,8 +533,8 @@ export default function VacancyPage() {
                   'rounded-md px-2 py-0.5 text-[11px] font-bold font-mono-num tabular-nums',
                   selectedBerthNumber !== null
                     ? isDark
-                      ? 'bg-[#E8C166] text-[#0B1120]'
-                      : 'bg-[#2563EB] text-white'
+                      ? 'bg-[#F5C451] text-[#060D1F]'
+                      : 'bg-[#1D5BFF] text-white'
                     : isDark
                       ? 'bg-slate-800 text-slate-400'
                       : 'bg-slate-100 text-slate-500'
@@ -557,14 +556,14 @@ export default function VacancyPage() {
               className={cn(
                 'rounded-2xl border p-4 sm:p-5 transition-colors',
                 isDark
-                  ? 'bg-[#131C31]/85 backdrop-blur-xl border-[#E8C166]/20 shadow-[0_8px_32px_rgba(0,0,0,0.45)]'
-                  : 'bg-white border-[#E5E7EB] shadow-[0_4px_20px_rgba(15,30,61,0.04)]'
+                  ? 'bg-[#0E1A33]/88 backdrop-blur-xl border-[#94C5FF]/16 shadow-[var(--shadow-card)]'
+                  : 'bg-white border-[#DCE5F2] shadow-[var(--shadow-card)]'
               )}
             >
               <h2
                 className={cn(
                   'text-[15px] font-bold tracking-tight',
-                  isDark ? 'text-[#F8FAFC]' : 'text-[#0F1E3D]'
+                  isDark ? 'text-[#F8FAFC]' : 'text-[var(--text-primary)]'
                 )}
               >
                 {classCode} Coaches ({totalClassVacant} Vacant)
@@ -586,8 +585,8 @@ export default function VacancyPage() {
                   className={cn(
                     'w-full rounded-xl border pl-8 pr-3 py-2 text-xs font-medium transition-colors focus:outline-none',
                     isDark
-                      ? 'bg-[#0B1120] border-[#E8C166]/20 text-slate-100 placeholder:text-slate-500 focus:border-[#E8C166]'
-                      : 'bg-[#F8FAFC] border-slate-200 text-[#0F1E3D] placeholder:text-slate-400 focus:border-[#2563EB] focus:bg-white'
+                      ? 'bg-[#060D1F] border-[#94C5FF]/20 text-slate-100 placeholder:text-slate-500 focus:border-[#38BDF8]'
+                      : 'bg-[var(--bg-canvas)] border-[#DCE5F2] text-[var(--text-primary)] placeholder:text-slate-400 focus:border-[#1D5BFF] focus:bg-white'
                   )}
                 />
               </div>
@@ -608,11 +607,11 @@ export default function VacancyPage() {
                         'w-full rounded-xl border px-3.5 py-2.5 text-left transition-all duration-150 cursor-pointer',
                         isActive
                           ? isDark
-                            ? 'bg-[#16284C] border-[#E8C166] shadow-[0_4px_16px_rgba(232,193,102,0.16)]'
-                            : 'bg-white border-[1.5px] border-[#0F1E3D] shadow-xs'
+                            ? 'bg-[#13254D] border-[#F5C451] shadow-[0_4px_16px_rgba(245,196,81,0.16)]'
+                            : 'bg-white border-[1.5px] border-[#0B2559] shadow-xs'
                           : isDark
-                            ? 'bg-[#0B1120]/55 border-slate-800 hover:border-[#E8C166]/35'
-                            : 'bg-white border-slate-200/80 hover:border-slate-300 hover:bg-slate-50/70'
+                            ? 'bg-[#060D1F]/55 border-slate-800 hover:border-[#F5C451]/35'
+                            : 'bg-white border-[#DCE5F2] hover:border-[#C2D0E5] hover:bg-[var(--bg-canvas)]'
                       )}
                     >
                       <div className="flex items-center justify-between gap-2">
@@ -621,11 +620,11 @@ export default function VacancyPage() {
                             'text-sm font-bold',
                             isActive
                               ? isDark
-                                ? 'text-[#F3D58D]'
-                                : 'text-[#0F1E3D]'
+                                ? 'text-[#FDE08D]'
+                                : 'text-[#0B2559]'
                               : isDark
                                 ? 'text-slate-200'
-                                : 'text-[#0F1E3D]'
+                                : 'text-[var(--text-primary)]'
                           )}
                         >
                           {coach.coachId}

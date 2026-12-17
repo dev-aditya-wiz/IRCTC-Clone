@@ -83,8 +83,8 @@ export function ActiveJourneyStrip() {
           className={cn(
             'border-b transition-colors',
             isDark
-              ? 'bg-[#131C31]/95 border-[#E8C166]/20 text-[#F8FAFC]'
-              : 'bg-[#FAF9F6] border-[#E5E7EB] text-[#0F1E3D]'
+              ? 'bg-[#0E1A33]/95 border-[#94C5FF]/16 text-[#F8FAFC]'
+              : 'bg-[var(--bg-canvas)] border-[#DCE5F2] text-[var(--text-primary)]'
           )}
         >
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-2">
@@ -123,12 +123,12 @@ export function ActiveJourneyStrip() {
                 <span
                   className={cn(
                     'font-medium tabular-nums',
-                    isDark ? 'text-slate-200' : 'text-[#0F1E3D]/85'
+                    isDark ? 'text-slate-200' : 'text-[var(--text-primary)]/85'
                   )}
                 >
                   Next Halt:{' '}
                   <strong className="font-semibold">Surat (ST) PF 4</strong>{' '}
-                  <span className={isDark ? 'text-[#E8C166] font-semibold' : 'text-[#D97706] font-semibold'}>
+                  <span className={isDark ? 'text-[#F5C451] font-semibold' : 'text-[#EA580C] font-semibold'}>
                     in 42m
                   </span>
                 </span>
@@ -143,7 +143,7 @@ export function ActiveJourneyStrip() {
                 <span
                   className={cn(
                     'font-mono text-[11px] font-semibold tabular-nums',
-                    isDark ? 'text-slate-300' : 'text-slate-600'
+                    isDark ? 'text-slate-300' : 'text-[#435574]'
                   )}
                 >
                   Coach B4 · Berth 31
@@ -157,8 +157,8 @@ export function ActiveJourneyStrip() {
                   className={cn(
                     'rail-arrow-hover inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-bold transition-colors whitespace-nowrap',
                     isDark
-                      ? 'bg-[#E8C166]/15 text-[#E8C166] hover:bg-[#E8C166]/25 border border-[#E8C166]/30'
-                      : 'bg-[#0F1E3D]/[0.06] text-[#0F1E3D] hover:bg-[#0F1E3D]/10 border border-[#0F1E3D]/12'
+                      ? 'bg-[#F5C451]/15 text-[#F5C451] hover:bg-[#F5C451]/25 border border-[#F5C451]/30'
+                      : 'bg-[#0B2559]/[0.06] text-[#0B2559] hover:bg-[#0B2559]/10 border border-[#0B2559]/12'
                   )}
                 >
                   <span>Open Live Command</span>
@@ -174,7 +174,7 @@ export function ActiveJourneyStrip() {
                     'inline-flex h-6 w-6 items-center justify-center rounded-full transition-colors cursor-pointer shrink-0',
                     isDark
                       ? 'text-slate-400 hover:text-[#F8FAFC] hover:bg-white/10'
-                      : 'text-slate-400 hover:text-[#0F1E3D] hover:bg-slate-200/70'
+                      : 'text-slate-400 hover:text-[#0B2559] hover:bg-slate-200/70'
                   )}
                 >
                   <X size={13} />

@@ -221,8 +221,8 @@ export function UtsTicketDrawer({
         className={cn(
           'relative h-full w-full max-w-md border-l shadow-2xl flex flex-col overflow-hidden transition-colors',
           isDark
-            ? 'bg-[#0B1120] border-[#E8C166]/25 text-[#F8FAFC]'
-            : 'bg-[#FAF9F6] border-[#E5E7EB] text-[#0F1E3D]'
+            ? 'bg-[#060D1F] border-[#94C5FF]/20 text-[#F8FAFC]'
+            : 'bg-[var(--bg-canvas)] border-[#DCE5F2] text-[var(--text-primary)]'
         )}
       >
         {/* Header */}
@@ -230,8 +230,8 @@ export function UtsTicketDrawer({
           className={cn(
             'flex items-center justify-between px-5 py-4 border-b shrink-0',
             isDark
-              ? 'bg-[#131C31] border-[#E8C166]/20'
-              : 'bg-white border-slate-200'
+              ? 'bg-[#0E1A33] border-[#94C5FF]/15'
+              : 'bg-white border-[#DCE5F2]'
           )}
         >
           <div className="flex items-center gap-2.5 min-w-0">
@@ -239,8 +239,8 @@ export function UtsTicketDrawer({
               className={cn(
                 'flex h-9 w-9 items-center justify-center rounded-xl border shrink-0',
                 isDark
-                  ? 'bg-[#E8C166]/15 border-[#E8C166]/35 text-[#E8C166]'
-                  : 'bg-[#FAF9F6] border-slate-200 text-[#D97706]'
+                  ? 'bg-[#F5C451]/15 border-[#F5C451]/35 text-[#F5C451]'
+                  : 'bg-[var(--bg-canvas)] border-[#DCE5F2] text-[#EA580C]'
               )}
             >
               <QrCode size={18} />
@@ -262,8 +262,8 @@ export function UtsTicketDrawer({
             className={cn(
               'flex h-8 w-8 items-center justify-center rounded-full border transition-colors cursor-pointer shrink-0',
               isDark
-                ? 'border-[#E8C166]/25 text-slate-300 hover:text-[#E8C166] hover:bg-white/5'
-                : 'border-slate-200 text-slate-500 hover:bg-slate-100'
+                ? 'border-[#F5C451]/25 text-slate-300 hover:text-[#F5C451] hover:bg-white/5'
+                : 'border-[#DCE5F2] text-slate-500 hover:bg-slate-100'
             )}
           >
             <X size={15} />
@@ -279,8 +279,8 @@ export function UtsTicketDrawer({
                 className={cn(
                   'print-pass-target rounded-[22px] border overflow-hidden shadow-lg',
                   isDark
-                    ? 'bg-[#131C31] border-[#E8C166]/35 text-[#F8FAFC]'
-                    : 'bg-white border-slate-200 text-[#0F1E3D]'
+                    ? 'bg-[#0E1A33] border-[#F5C451]/35 text-[#F8FAFC]'
+                    : 'bg-white border-[#DCE5F2] text-[var(--text-primary)]'
                 )}
               >
                 {/* Top Header Band */}
@@ -288,8 +288,8 @@ export function UtsTicketDrawer({
                   className={cn(
                     'px-4 py-3.5 border-b',
                     isDark
-                      ? 'bg-[#0B1120]/90 border-[#E8C166]/20'
-                      : 'bg-[#0F1E3D] text-white border-[#0F1E3D]'
+                      ? 'bg-[#060D1F]/90 border-[#94C5FF]/20'
+                      : 'bg-[#0B2559] text-white border-[#0B2559]'
                   )}
                 >
                   <div className="flex items-center justify-between gap-2">
@@ -298,14 +298,14 @@ export function UtsTicketDrawer({
                         className={cn(
                           'rounded-lg p-1 shrink-0 border',
                           isDark
-                            ? 'bg-[#131C31] border-[#E8C166]/35'
+                            ? 'bg-[#0E1A33] border-[#F5C451]/35'
                             : 'bg-white/95 border-white/20'
                         )}
                       >
                         <IrctcLogo iconSize={22} showText={false} />
                       </div>
                       <div className="min-w-0">
-                        <p className="font-mono text-[9.5px] font-bold uppercase tracking-[0.16em] text-[#E8C166]">
+                        <p className="font-mono text-[9.5px] font-bold uppercase tracking-[0.16em] text-[#F5C451]">
                           IRCTC · UTS PASS
                         </p>
                         <p className="font-mono text-sm font-extrabold tracking-tight text-white truncate">
@@ -338,96 +338,96 @@ export function UtsTicketDrawer({
 
                 {/* Monospace Assignment Grid */}
                 <div className="px-4 py-3.5">
-                  <div
-                    className={cn(
-                      'grid grid-cols-3 gap-px rounded-xl overflow-hidden border',
-                      isDark
-                        ? 'bg-[#E8C166]/15 border-[#E8C166]/20'
-                        : 'bg-slate-200 border-slate-200'
-                    )}
-                  >
-                    {[
-                      { label: 'PASS ID', value: issuedPass.ticketId, highlight: true },
-                      {
-                        label: 'TYPE',
-                        value: issuedPass.kind === 'PLATFORM' ? 'PLATFORM' : 'II-CLASS',
-                        highlight: true,
-                      },
-                      {
-                        label: 'PAX',
-                        value: `${issuedPass.passengers} ${issuedPass.passengers === 1 ? 'ADULT' : 'ADULTS'}`,
-                        highlight: false,
-                      },
-                      { label: 'ISSUED', value: issuedPass.issuedAt.toUpperCase(), highlight: false },
-                      { label: 'VALID TILL', value: issuedPass.validTill.toUpperCase(), highlight: true },
-                      { label: 'PAID', value: `₹${issuedPass.finalFare}`, highlight: true },
-                    ].map((cell) => (
-                      <div
-                        key={cell.label}
-                        className={cn(
-                          'px-2.5 py-2',
-                          isDark ? 'bg-[#0B1120]/85' : 'bg-[#FAF9F6]'
-                        )}
-                      >
-                        <span
-                          className={cn(
-                            'block font-mono text-[9px] font-bold uppercase tracking-[0.14em]',
-                            isDark ? 'text-slate-400' : 'text-slate-500'
-                          )}
-                        >
-                          {cell.label}
-                        </span>
-                        <span
-                          className={cn(
-                            'mt-0.5 block font-mono text-[11px] font-extrabold tracking-tight truncate tabular-nums',
-                            cell.highlight
-                              ? isDark
-                                ? 'text-[#E8C166]'
-                                : 'text-[#0F1E3D]'
-                              : isDark
-                                ? 'text-slate-200'
-                                : 'text-slate-700'
-                          )}
-                        >
-                          {cell.value}
-                        </span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Semicircular Notches + Dashed Tear Line */}
-                <PerforatedTearLine
-                  isDark={isDark}
-                  surfaceClass={isDark ? 'bg-[#131C31]' : 'bg-white'}
-                />
-
-                {/* Scannable QR Code + Action Strip */}
-                <div className="px-4 pt-3.5 pb-4 space-y-3">
-                  <div className="flex flex-col items-center text-center">
-                    <div className="rounded-xl bg-white p-3 border border-slate-200 shadow-xs">
-                      <QRCodeSVG
-                        value={issuedPass.qrPayload}
-                        size={156}
-                        level="M"
-                        bgColor="#FFFFFF"
-                        fgColor="#0F1E3D"
-                      />
-                    </div>
-                    <p className="mt-2 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--text-muted)]">
-                      Paperless CRIS-UTS Concourse QR
-                    </p>
-                  </div>
-
-                  {issuedPass.usedRWallet && (
                     <div
                       className={cn(
-                        'w-full rounded-xl px-3 py-2 flex items-center justify-between text-[11px] font-semibold',
+                        'grid grid-cols-3 gap-px rounded-xl overflow-hidden border',
                         isDark
-                          ? 'bg-[#E8C166]/10 text-[#E8C166]'
-                          : 'bg-amber-50 text-[#B45309]'
+                          ? 'bg-[#94C5FF]/15 border-[#94C5FF]/20'
+                          : 'bg-[#DCE5F2] border-[#DCE5F2]'
                       )}
                     >
+                      {[
+                        { label: 'PASS ID', value: issuedPass.ticketId, highlight: true },
+                        {
+                          label: 'TYPE',
+                          value: issuedPass.kind === 'PLATFORM' ? 'PLATFORM' : 'II-CLASS',
+                          highlight: true,
+                        },
+                        {
+                          label: 'PAX',
+                          value: `${issuedPass.passengers} ${issuedPass.passengers === 1 ? 'ADULT' : 'ADULTS'}`,
+                          highlight: false,
+                        },
+                        { label: 'ISSUED', value: issuedPass.issuedAt.toUpperCase(), highlight: false },
+                        { label: 'VALID TILL', value: issuedPass.validTill.toUpperCase(), highlight: true },
+                        { label: 'PAID', value: `₹${issuedPass.finalFare}`, highlight: true },
+                      ].map((cell) => (
+                        <div
+                          key={cell.label}
+                          className={cn(
+                            'px-2.5 py-2',
+                            isDark ? 'bg-[#060D1F]/85' : 'bg-[var(--bg-canvas)]'
+                          )}
+                        >
+                          <span
+                            className={cn(
+                              'block font-mono text-[9px] font-bold uppercase tracking-[0.14em]',
+                              isDark ? 'text-slate-400' : 'text-[var(--text-muted)]'
+                            )}
+                          >
+                            {cell.label}
+                          </span>
+                          <span
+                            className={cn(
+                              'mt-0.5 block font-mono text-[11px] font-extrabold tracking-tight truncate tabular-nums',
+                              cell.highlight
+                                ? isDark
+                                  ? 'text-[#F5C451]'
+                                  : 'text-[#0B2559]'
+                                : isDark
+                                  ? 'text-slate-200'
+                                  : 'text-[#435574]'
+                            )}
+                          >
+                            {cell.value}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Semicircular Notches + Dashed Tear Line */}
+                  <PerforatedTearLine
+                    isDark={isDark}
+                    surfaceClass={isDark ? 'bg-[#0E1A33]' : 'bg-white'}
+                  />
+
+                  {/* Scannable QR Code + Action Strip */}
+                  <div className="px-4 pt-3.5 pb-4 space-y-3">
+                    <div className="flex flex-col items-center text-center">
+                      <div className="rounded-xl bg-white p-3 border border-[#DCE5F2] shadow-xs">
+                        <QRCodeSVG
+                          value={issuedPass.qrPayload}
+                          size={156}
+                          level="M"
+                          bgColor="#FFFFFF"
+                          fgColor="#0B2559"
+                        />
+                      </div>
+                      <p className="mt-2 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--text-muted)]">
+                        Paperless CRIS-UTS Concourse QR
+                      </p>
+                    </div>
+
+                    {issuedPass.usedRWallet && (
+                      <div
+                        className={cn(
+                          'w-full rounded-xl px-3 py-2 flex items-center justify-between text-[11px] font-semibold',
+                          isDark
+                            ? 'bg-[#F5C451]/10 text-[#F5C451]'
+                            : 'bg-orange-50 text-[#EA580C]'
+                        )}
+                      >
                       <span className="inline-flex items-center gap-1.5">
                         <Sparkles size={12} />
                         R-Wallet 3% Instant Rebate Applied
@@ -493,8 +493,8 @@ export function UtsTicketDrawer({
                   className={cn(
                     'flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl border px-4 py-2.5 text-xs font-bold cursor-pointer transition-colors',
                     isDark
-                      ? 'border-[#E8C166]/30 text-[#E8C166] hover:bg-[#131C31]'
-                      : 'border-slate-300 text-[#0F1E3D] hover:bg-white'
+                      ? 'border-[#F5C451]/30 text-[#F5C451] hover:bg-[#0E1A33]'
+                      : 'border-[#C2D0E5] text-[#0B2559] hover:bg-white'
                   )}
                 >
                   <RefreshCw size={13} />
@@ -526,8 +526,8 @@ export function UtsTicketDrawer({
                   className={cn(
                     'grid grid-cols-2 gap-2 p-1 rounded-xl border',
                     isDark
-                      ? 'bg-[#131C31] border-[#E8C166]/20'
-                      : 'bg-white border-slate-200'
+                      ? 'bg-[#0E1A33] border-[#94C5FF]/20'
+                      : 'bg-white border-[#DCE5F2]'
                   )}
                 >
                   <button
@@ -539,11 +539,11 @@ export function UtsTicketDrawer({
                       'rounded-lg px-3 py-2 text-xs font-bold transition-all cursor-pointer flex flex-col items-start',
                       ticketKind === 'PLATFORM'
                         ? isDark
-                          ? 'bg-[#E8C166] text-[#0B1120]'
-                          : 'bg-[#0F1E3D] text-white'
+                          ? 'bg-[#F5C451] text-[#060D1F]'
+                          : 'bg-[#0B2559] text-white'
                         : isDark
                           ? 'text-slate-300 hover:bg-white/5'
-                          : 'text-slate-600 hover:bg-slate-50'
+                          : 'text-[#435574] hover:bg-[var(--bg-canvas)]'
                     )}
                   >
                     <span>Platform Ticket</span>
@@ -568,11 +568,11 @@ export function UtsTicketDrawer({
                       'rounded-lg px-3 py-2 text-xs font-bold transition-all cursor-pointer flex flex-col items-start',
                       ticketKind === 'UNRESERVED'
                         ? isDark
-                          ? 'bg-[#E8C166] text-[#0B1120]'
-                          : 'bg-[#0F1E3D] text-white'
+                          ? 'bg-[#F5C451] text-[#060D1F]'
+                          : 'bg-[#0B2559] text-white'
                         : isDark
                           ? 'text-slate-300 hover:bg-white/5'
-                          : 'text-slate-600 hover:bg-slate-50'
+                          : 'text-[#435574] hover:bg-[var(--bg-canvas)]'
                     )}
                   >
                     <span>Unreserved UTS</span>
@@ -595,8 +595,8 @@ export function UtsTicketDrawer({
                 className={cn(
                   'rounded-xl border p-3.5 space-y-3',
                   isDark
-                    ? 'bg-[#131C31] border-[#E8C166]/20'
-                    : 'bg-white border-slate-200'
+                    ? 'bg-[#0E1A33] border-[#94C5FF]/20'
+                    : 'bg-white border-[#DCE5F2]'
                 )}
               >
                 <div>
@@ -609,7 +609,7 @@ export function UtsTicketDrawer({
                   <div className="relative flex items-center gap-2">
                     <MapPin
                       size={15}
-                      className={cn('shrink-0', isDark ? 'text-[#E8C166]' : 'text-[#D97706]')}
+                      className={cn('shrink-0', isDark ? 'text-[#F5C451]' : 'text-[#EA580C]')}
                     />
                     <select
                       id="uts-station-select"
@@ -621,7 +621,7 @@ export function UtsTicketDrawer({
                         <option
                           key={s.code}
                           value={s.code}
-                          className={isDark ? 'bg-[#131C31] text-white' : 'bg-white text-[#0F1E3D]'}
+                          className={isDark ? 'bg-[#0E1A33] text-white' : 'bg-white text-[var(--text-primary)]'}
                         >
                           {s.city} ({s.code}) — {s.name}
                         </option>
@@ -646,7 +646,7 @@ export function UtsTicketDrawer({
                     <div className="relative flex items-center gap-2">
                       <Ticket
                         size={15}
-                        className={cn('shrink-0', isDark ? 'text-[#E8C166]' : 'text-[#0F1E3D]')}
+                        className={cn('shrink-0', isDark ? 'text-[#F5C451]' : 'text-[#0B2559]')}
                       />
                       <select
                         id="uts-dest-select"
@@ -658,7 +658,7 @@ export function UtsTicketDrawer({
                           <option
                             key={s.code}
                             value={s.code}
-                            className={isDark ? 'bg-[#131C31] text-white' : 'bg-white text-[#0F1E3D]'}
+                            className={isDark ? 'bg-[#0E1A33] text-white' : 'bg-white text-[var(--text-primary)]'}
                           >
                             {s.city} ({s.code}) — {s.name}
                           </option>
@@ -674,8 +674,8 @@ export function UtsTicketDrawer({
                 className={cn(
                   'rounded-xl border p-3.5',
                   isDark
-                    ? 'bg-[#131C31] border-[#E8C166]/20'
-                    : 'bg-white border-slate-200'
+                    ? 'bg-[#0E1A33] border-[#94C5FF]/20'
+                    : 'bg-white border-[#DCE5F2]'
                 )}
               >
                 <div className="flex items-center justify-between mb-2">
@@ -701,11 +701,11 @@ export function UtsTicketDrawer({
                           'h-10 rounded-xl border text-sm font-bold tabular-nums transition-all cursor-pointer',
                           active
                             ? isDark
-                              ? 'border-[#E8C166] bg-[#E8C166]/15 text-[#E8C166]'
-                              : 'border-[#0F1E3D] bg-[#0F1E3D] text-white'
+                              ? 'border-[#F5C451] bg-[#F5C451]/15 text-[#F5C451]'
+                              : 'border-[#0B2559] bg-[#0B2559] text-white'
                             : isDark
-                              ? 'border-white/10 text-slate-300 hover:border-[#E8C166]/40'
-                              : 'border-slate-200 text-slate-700 hover:border-slate-300'
+                              ? 'border-white/10 text-slate-300 hover:border-[#F5C451]/40'
+                              : 'border-[#DCE5F2] text-[#435574] hover:border-[#C2D0E5]'
                         )}
                       >
                         {count}
@@ -721,11 +721,11 @@ export function UtsTicketDrawer({
                   'rounded-xl border p-3.5 transition-colors',
                   useRWalletDiscount
                     ? isDark
-                      ? 'bg-[#E8C166]/10 border-[#E8C166]/45'
-                      : 'bg-amber-50/80 border-[#D97706]/45'
+                      ? 'bg-[#F5C451]/10 border-[#F5C451]/45'
+                      : 'bg-orange-50/80 border-[#EA580C]/45'
                     : isDark
-                      ? 'bg-[#131C31] border-[#E8C166]/20'
-                      : 'bg-white border-slate-200'
+                      ? 'bg-[#0E1A33] border-[#94C5FF]/20'
+                      : 'bg-white border-[#DCE5F2]'
                 )}
               >
                 <div className="flex items-center justify-between gap-3">
@@ -733,7 +733,7 @@ export function UtsTicketDrawer({
                     <div className="flex items-center gap-1.5">
                       <Wallet
                         size={14}
-                        className={isDark ? 'text-[#E8C166]' : 'text-[#D97706]'}
+                        className={isDark ? 'text-[#F5C451]' : 'text-[#EA580C]'}
                       />
                       <span className="text-xs font-bold">
                         Pay via R-Wallet · Save 3%
@@ -751,11 +751,11 @@ export function UtsTicketDrawer({
                     aria-label="Toggle R-Wallet 3% discount"
                     onClick={() => setUseRWalletDiscount((v) => !v)}
                     className={cn(
-                      'relative h-6 w-11 shrink-0 rounded-full transition-colors cursor-pointer',
+                      'relative inline-flex h-6 w-11 shrink-0 items-center rounded-full p-0.5 transition-colors cursor-pointer',
                       useRWalletDiscount
                         ? isDark
-                          ? 'bg-[#E8C166]'
-                          : 'bg-[#D97706]'
+                          ? 'bg-[#F5C451]'
+                          : 'bg-[#EA580C]'
                         : isDark
                           ? 'bg-slate-700'
                           : 'bg-slate-300'
@@ -763,8 +763,8 @@ export function UtsTicketDrawer({
                   >
                     <span
                       className={cn(
-                        'absolute top-0.5 h-5 w-5 rounded-full bg-white shadow transition-transform',
-                        useRWalletDiscount ? 'translate-x-[22px]' : 'translate-x-0.5'
+                        'pointer-events-none block h-5 w-5 rounded-full bg-white shadow transition-transform duration-200',
+                        useRWalletDiscount ? 'translate-x-5' : 'translate-x-0'
                       )}
                     />
                   </button>
@@ -785,8 +785,8 @@ export function UtsTicketDrawer({
                 className={cn(
                   'rounded-xl border p-3.5 space-y-2 text-xs',
                   isDark
-                    ? 'bg-[#131C31] border-[#E8C166]/20'
-                    : 'bg-white border-slate-200'
+                    ? 'bg-[#0E1A33] border-[#94C5FF]/20'
+                    : 'bg-white border-[#DCE5F2]'
                 )}
               >
                 <div className="flex items-center justify-between text-[var(--text-muted)]">
@@ -811,7 +811,7 @@ export function UtsTicketDrawer({
                   <span
                     className={cn(
                       'font-mono text-base tabular-nums',
-                      isDark ? 'text-[#E8C166]' : 'text-[#0F1E3D]'
+                      isDark ? 'text-[#F5C451]' : 'text-[#0B2559]'
                     )}
                   >
                     ₹{finalFare}

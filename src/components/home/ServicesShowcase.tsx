@@ -8,9 +8,9 @@ import { useLanguage } from '@/context/LanguageContext';
 import { UtsTicketDrawer } from '@/components/uts/UtsTicketDrawer';
 
 function LiveTrainSvg({ isDark }: { isDark: boolean }) {
-  const primary = isDark ? '#F8FAFC' : '#0F1E3D';
-  const accent = isDark ? '#E8C166' : '#D97706';
-  const rail = isDark ? '#60A5FA' : '#2563EB';
+  const primary = isDark ? '#F8FAFC' : '#0B1F47';
+  const accent = isDark ? '#F5C451' : '#EA580C';
+  const rail = isDark ? '#38BDF8' : '#1D5BFF';
   return (
     <svg viewBox="0 0 48 48" className="w-11 h-11 shrink-0" fill="none" aria-hidden="true">
       <circle cx="24" cy="14" r="6" stroke={accent} strokeWidth="2" />
@@ -23,8 +23,8 @@ function LiveTrainSvg({ isDark }: { isDark: boolean }) {
 }
 
 function PnrPredictionSvg({ isDark }: { isDark: boolean }) {
-  const primary = isDark ? '#F8FAFC' : '#0F1E3D';
-  const accent = isDark ? '#E8C166' : '#D97706';
+  const primary = isDark ? '#F8FAFC' : '#0B1F47';
+  const accent = isDark ? '#F5C451' : '#EA580C';
   const emerald = isDark ? '#34D399' : '#10B981';
   return (
     <svg viewBox="0 0 48 48" className="w-11 h-11 shrink-0" fill="none" aria-hidden="true">
@@ -36,9 +36,9 @@ function PnrPredictionSvg({ isDark }: { isDark: boolean }) {
 }
 
 function CoachPositionSvg({ isDark }: { isDark: boolean }) {
-  const primary = isDark ? '#F8FAFC' : '#0F1E3D';
-  const accent = isDark ? '#E8C166' : '#D97706';
-  const rail = isDark ? '#60A5FA' : '#2563EB';
+  const primary = isDark ? '#F8FAFC' : '#0B1F47';
+  const accent = isDark ? '#F5C451' : '#EA580C';
+  const rail = isDark ? '#38BDF8' : '#1D5BFF';
   return (
     <svg viewBox="0 0 48 48" className="w-11 h-11 shrink-0" fill="none" aria-hidden="true">
       <rect x="7" y="22" width="14" height="12" rx="2.5" stroke={primary} strokeWidth="2" />
@@ -52,8 +52,8 @@ function CoachPositionSvg({ isDark }: { isDark: boolean }) {
 }
 
 function UtsTicketSvg({ isDark }: { isDark: boolean }) {
-  const primary = isDark ? '#F8FAFC' : '#0F1E3D';
-  const accent = isDark ? '#E8C166' : '#D97706';
+  const primary = isDark ? '#F8FAFC' : '#0B1F47';
+  const accent = isDark ? '#F5C451' : '#EA580C';
   return (
     <svg viewBox="0 0 48 48" className="w-11 h-11 shrink-0" fill="none" aria-hidden="true">
       <rect x="9" y="10" width="30" height="28" rx="4" stroke={primary} strokeWidth="2" />
@@ -102,21 +102,21 @@ export function ServicesShowcase() {
           <div className="mb-7">
             <span
               className={`eyebrow block mb-1.5 ${
-                isDark ? 'text-[#E8C166]' : 'text-[#B45309]'
+                isDark ? 'text-[#F5C451]' : 'text-[#EA580C]'
               }`}
             >
               {t.railUtilities}
             </span>
             <h2
               className={`text-xl sm:text-2xl font-bold tracking-tight ${
-                isDark ? 'text-[#F8FAFC]' : 'text-[#0F1E3D]'
+                isDark ? 'text-[#F8FAFC]' : 'text-[var(--text-primary)]'
               }`}
             >
               {t.quickServices}
             </h2>
             <p
               className={`text-sm mt-1 ${
-                isDark ? 'text-slate-300' : 'text-slate-600'
+                isDark ? 'text-slate-300' : 'text-[var(--text-secondary)]'
               }`}
             >
               {t.quickServicesSub}
@@ -133,14 +133,14 @@ export function ServicesShowcase() {
                 <span
                   aria-hidden="true"
                   className={`pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent to-transparent opacity-0 transition-opacity duration-200 group-hover:opacity-100 ${
-                    isDark ? 'via-[#E8C166]' : 'via-[#D97706]'
+                    isDark ? 'via-[#F5C451]' : 'via-[#EA580C]'
                   }`}
                 />
                 <div
                   className={`relative z-[2] shrink-0 rounded-xl border p-2 transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:scale-105 ${
                     isDark
-                      ? 'bg-[#0B1120]/70 border-[#E8C166]/20'
-                      : 'bg-[#FAF9F6] border-slate-200/80'
+                      ? 'bg-[#060D1F]/70 border-[#94C5FF]/20'
+                      : 'bg-[var(--bg-canvas)] border-[#DCE5F2]'
                   }`}
                 >
                   {card.icon}
@@ -148,14 +148,14 @@ export function ServicesShowcase() {
                 <div className="relative z-[2] min-w-0 flex-1">
                   <h3
                     className={`text-base font-bold tracking-tight ${
-                      isDark ? 'text-[#F8FAFC]' : 'text-[#0F1E3D]'
+                      isDark ? 'text-[#F8FAFC]' : 'text-[var(--text-primary)]'
                     }`}
                   >
                     {card.title}
                   </h3>
                   <p
                     className={`text-xs sm:text-sm mt-1 leading-relaxed ${
-                      isDark ? 'text-slate-300' : 'text-slate-600'
+                      isDark ? 'text-slate-300' : 'text-[var(--text-secondary)]'
                     }`}
                   >
                     {card.desc}
@@ -163,14 +163,14 @@ export function ServicesShowcase() {
                   <span
                     className={`mt-3 inline-flex items-center gap-1.5 text-xs font-semibold transition-colors ${
                       isDark
-                        ? 'text-[#E8C166] group-hover:text-[#F3D58D]'
-                        : 'text-[#0F1E3D] group-hover:text-[#B45309]'
+                        ? 'text-[#F5C451] group-hover:text-[#FDE08D]'
+                        : 'text-[#0B2559] group-hover:text-[#EA580C]'
                     }`}
                   >
                     <span>{card.cta}</span>
                     <ArrowRight
                       size={13}
-                      className={`rail-arrow ${isDark ? 'text-[#E8C166]' : 'text-[#D97706]'}`}
+                      className={`rail-arrow ${isDark ? 'text-[#F5C451]' : 'text-[#EA580C]'}`}
                     />
                   </span>
                 </div>
@@ -185,14 +185,14 @@ export function ServicesShowcase() {
               <span
                 aria-hidden="true"
                 className={`pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent to-transparent opacity-0 transition-opacity duration-200 group-hover:opacity-100 ${
-                  isDark ? 'via-[#E8C166]' : 'via-[#D97706]'
+                  isDark ? 'via-[#F5C451]' : 'via-[#EA580C]'
                 }`}
               />
               <div
                 className={`relative z-[2] shrink-0 rounded-xl border p-2 transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:scale-105 ${
                   isDark
-                    ? 'bg-[#0B1120]/70 border-[#E8C166]/20'
-                    : 'bg-[#FAF9F6] border-slate-200/80'
+                    ? 'bg-[#060D1F]/70 border-[#94C5FF]/20'
+                    : 'bg-[var(--bg-canvas)] border-[#DCE5F2]'
                 }`}
               >
                 <UtsTicketSvg isDark={isDark} />
@@ -200,14 +200,14 @@ export function ServicesShowcase() {
               <div className="relative z-[2] min-w-0 flex-1">
                 <h3
                   className={`text-base font-bold tracking-tight ${
-                    isDark ? 'text-[#F8FAFC]' : 'text-[#0F1E3D]'
+                    isDark ? 'text-[#F8FAFC]' : 'text-[var(--text-primary)]'
                   }`}
                 >
                   UTS &amp; Platform Pass
                 </h3>
                 <p
                   className={`text-xs sm:text-sm mt-1 leading-relaxed ${
-                    isDark ? 'text-slate-300' : 'text-slate-600'
+                    isDark ? 'text-slate-300' : 'text-[var(--text-secondary)]'
                   }`}
                 >
                   Instant paperless platform &amp; unreserved QR tickets with 3% R-Wallet bonus.
@@ -215,14 +215,14 @@ export function ServicesShowcase() {
                 <span
                   className={`mt-3 inline-flex items-center gap-1.5 text-xs font-semibold transition-colors ${
                     isDark
-                      ? 'text-[#E8C166] group-hover:text-[#F3D58D]'
-                      : 'text-[#0F1E3D] group-hover:text-[#B45309]'
+                      ? 'text-[#F5C451] group-hover:text-[#FDE08D]'
+                      : 'text-[#0B2559] group-hover:text-[#EA580C]'
                   }`}
                 >
                   <span>Issue QR ticket</span>
                   <ArrowRight
                     size={13}
-                    className={`rail-arrow ${isDark ? 'text-[#E8C166]' : 'text-[#D97706]'}`}
+                    className={`rail-arrow ${isDark ? 'text-[#F5C451]' : 'text-[#EA580C]'}`}
                   />
                 </span>
               </div>

@@ -340,8 +340,7 @@ function TripsHubContent() {
   return (
     <div
       className={cn(
-        'min-h-screen flex flex-col transition-colors duration-200',
-        isDark ? 'bg-[#0B1120] text-[#F8FAFC]' : 'bg-[#FAF9F6] text-[#0F1E3D]'
+        'min-h-screen flex flex-col transition-colors duration-200 text-[var(--text-primary)]'
       )}
     >
       <Toaster richColors position="top-right" theme={isDark ? 'dark' : 'light'} />
@@ -354,7 +353,7 @@ function TripsHubContent() {
             <span
               className={cn(
                 'eyebrow block mb-1.5',
-                isDark ? 'text-[#E8C166]' : 'text-[#D97706]'
+                isDark ? 'text-[#F5C451]' : 'text-[#EA580C]'
               )}
             >
               PASSENGER JOURNEY HUB · RAILONE PARITY
@@ -374,8 +373,8 @@ function TripsHubContent() {
               className={cn(
                 'inline-flex items-center gap-2 rounded-xl border px-4 py-2.5 text-xs font-bold transition-colors cursor-pointer',
                 isDark
-                  ? 'border-[#E8C166]/35 bg-[#131C31] text-[#E8C166] hover:bg-[#E8C166]/15'
-                  : 'border-slate-200 bg-white text-[#0F1E3D] hover:bg-slate-50 shadow-2xs'
+                  ? 'border-[#F5C451]/35 bg-[#0E1A33] text-[#F5C451] hover:bg-[#F5C451]/15'
+                  : 'border-[#DCE5F2] bg-white text-[#0B2559] hover:bg-[var(--bg-canvas)] shadow-2xs'
               )}
             >
               <FileText size={14} />
@@ -406,8 +405,8 @@ function TripsHubContent() {
               className={cn(
                 'inline-flex flex-wrap items-center gap-1.5 rounded-2xl border p-1.5',
                 isDark
-                  ? 'bg-[#131C31] border-[#E8C166]/20'
-                  : 'bg-white border-[#E5E7EB] shadow-2xs'
+                  ? 'bg-[#0E1A33] border-[#94C5FF]/20'
+                  : 'bg-white border-[#DCE5F2] shadow-2xs'
               )}
             >
               {tabs.map((tab) => {
@@ -423,11 +422,11 @@ function TripsHubContent() {
                       'inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-bold transition-all cursor-pointer whitespace-nowrap',
                       active
                         ? isDark
-                          ? 'bg-[#E8C166] text-[#0B1120] shadow-xs'
-                          : 'bg-[#0F1E3D] text-white shadow-xs'
+                          ? 'bg-[#F5C451] text-[#060D1F] shadow-xs'
+                          : 'bg-[#0B2559] text-white shadow-xs'
                         : isDark
                           ? 'text-slate-300 hover:bg-white/5'
-                          : 'text-slate-600 hover:bg-slate-50'
+                          : 'text-[#435574] hover:bg-[var(--bg-canvas)]'
                     )}
                   >
                     <span>{tab.label}</span>
@@ -436,11 +435,11 @@ function TripsHubContent() {
                         'inline-flex h-5 min-w-5 items-center justify-center rounded-full px-1.5 text-[10px] font-mono font-extrabold tabular-nums',
                         active
                           ? isDark
-                            ? 'bg-[#0B1120]/20 text-[#0B1120]'
+                            ? 'bg-[#060D1F]/20 text-[#060D1F]'
                             : 'bg-white/20 text-white'
                           : isDark
                             ? 'bg-white/10 text-slate-300'
-                            : 'bg-slate-100 text-slate-600'
+                            : 'bg-slate-100 text-[#435574]'
                       )}
                     >
                       {tab.count}
@@ -458,7 +457,7 @@ function TripsHubContent() {
                     className={cn(
                       'rounded-2xl border border-dashed p-10 text-center',
                       isDark
-                        ? 'bg-[#131C31]/70 border-[#E8C166]/30'
+                        ? 'bg-[#0E1A33]/70 border-[#F5C451]/30'
                         : 'bg-white border-slate-300'
                     )}
                   >
@@ -466,16 +465,16 @@ function TripsHubContent() {
                       className={cn(
                         'mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-2xl border',
                         isDark
-                          ? 'border-[#E8C166]/30 bg-[#0B1120] text-[#E8C166]'
-                          : 'border-slate-200 bg-[#FAF9F6] text-[#0F1E3D]'
+                          ? 'border-[#F5C451]/30 bg-[#060D1F] text-[#F5C451]'
+                          : 'border-[#DCE5F2] bg-[var(--bg-canvas)] text-[#0B2559]'
                       )}
                     >
                       <TrainFront size={20} aria-hidden="true" />
                     </div>
-                    <p className={cn('text-base font-bold', isDark ? 'text-white' : 'text-[#0F1E3D]')}>
+                    <p className={cn('text-base font-bold', isDark ? 'text-white' : 'text-[var(--text-primary)]')}>
                       No {activeTab} journeys found
                     </p>
-                    <p className={cn('mt-1 text-sm', isDark ? 'text-slate-400' : 'text-slate-500')}>
+                    <p className={cn('mt-1 text-sm', isDark ? 'text-slate-400' : 'text-[var(--text-muted)]')}>
                       Book a train or check your other journey tabs to view tickets and boarding passes.
                     </p>
                   </div>
@@ -488,8 +487,8 @@ function TripsHubContent() {
                       className={cn(
                         'premium-card p-5 space-y-4',
                         isDark
-                          ? 'bg-[#131C31]/90 border-[#E8C166]/20'
-                          : 'bg-white border-[#E5E7EB]'
+                          ? 'bg-[#0E1A33]/90 border-[#94C5FF]/16'
+                          : 'bg-white border-[#DCE5F2]'
                       )}
                     >
                       {/* Top Row */}
@@ -505,7 +504,7 @@ function TripsHubContent() {
                                     : 'bg-emerald-50 text-emerald-700 border border-emerald-200'
                                   : isDark
                                     ? 'bg-white/10 text-slate-300 border border-white/10'
-                                    : 'bg-slate-100 text-slate-600 border border-slate-200'
+                                    : 'bg-slate-100 text-[#435574] border border-slate-200'
                               )}
                             >
                               <CheckCircle2 size={11} />
@@ -521,8 +520,8 @@ function TripsHubContent() {
                                 className={cn(
                                   'inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[10.5px] font-bold',
                                   isDark
-                                    ? 'bg-[#E8C166]/15 text-[#E8C166]'
-                                    : 'bg-amber-50 text-[#B45309]'
+                                    ? 'bg-[#F5C451]/15 text-[#F5C451]'
+                                    : 'bg-orange-50 text-[#EA580C]'
                                 )}
                               >
                                 <FileText size={10} />
@@ -534,7 +533,7 @@ function TripsHubContent() {
                           <h2 className="mt-2 text-base sm:text-lg font-extrabold tracking-tight flex items-center gap-2">
                             <TrainFront
                               size={17}
-                              className={isDark ? 'text-[#E8C166]' : 'text-[#D97706]'}
+                              className={isDark ? 'text-[#F5C451]' : 'text-[#EA580C]'}
                             />
                             <span>
                               {trip.trainNumber} · {trip.trainName}
@@ -550,7 +549,7 @@ function TripsHubContent() {
                           <p
                             className={cn(
                               'font-mono text-base font-extrabold tabular-nums mt-0.5',
-                              isDark ? 'text-[#E8C166]' : 'text-[#0F1E3D]'
+                              isDark ? 'text-[#F5C451]' : 'text-[#0B2559]'
                             )}
                           >
                             ₹{trip.farePaid.toLocaleString('en-IN')}
@@ -563,8 +562,8 @@ function TripsHubContent() {
                         className={cn(
                           'grid grid-cols-1 sm:grid-cols-[1fr_auto_1fr_auto] gap-3 items-center rounded-xl border p-3.5',
                           isDark
-                            ? 'bg-[#0B1120]/65 border-white/10'
-                            : 'bg-[#FAF9F6] border-slate-200/80'
+                            ? 'bg-[#060D1F]/65 border-white/10'
+                            : 'bg-[var(--bg-canvas)] border-[#DCE5F2]'
                         )}
                       >
                         <div>
@@ -628,8 +627,8 @@ function TripsHubContent() {
                             className={cn(
                               'inline-flex items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-bold transition-colors',
                               isDark
-                                ? 'border-[#E8C166]/30 text-[#E8C166] hover:bg-[#E8C166]/10'
-                                : 'border-slate-200 text-[#0F1E3D] hover:bg-slate-50'
+                                ? 'border-[#F5C451]/30 text-[#F5C451] hover:bg-[#F5C451]/10'
+                                : 'border-[#DCE5F2] text-[#0B2559] hover:bg-[var(--bg-canvas)]'
                             )}
                           >
                             <QrCode size={13} />
@@ -643,8 +642,8 @@ function TripsHubContent() {
                           className={cn(
                             'inline-flex items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-bold transition-colors cursor-pointer',
                             isDark
-                              ? 'border-white/15 text-slate-200 hover:border-[#E8C166]/45 hover:text-[#E8C166]'
-                              : 'border-slate-200 text-slate-700 hover:bg-slate-50'
+                              ? 'border-white/15 text-slate-200 hover:border-[#F5C451]/45 hover:text-[#F5C451]'
+                              : 'border-[#DCE5F2] text-[#435574] hover:bg-[var(--bg-canvas)]'
                           )}
                         >
                           <FileText size={13} />
@@ -666,14 +665,14 @@ function TripsHubContent() {
                     className={cn(
                       'rounded-2xl border border-dashed p-10 text-center',
                       isDark
-                        ? 'bg-[#131C31]/70 border-[#E8C166]/30'
+                        ? 'bg-[#0E1A33]/70 border-[#F5C451]/30'
                         : 'bg-white border-slate-300'
                     )}
                   >
-                    <p className={cn('text-base font-bold', isDark ? 'text-white' : 'text-[#0F1E3D]')}>
+                    <p className={cn('text-base font-bold', isDark ? 'text-white' : 'text-[var(--text-primary)]')}>
                       No cancelled tickets or active refunds
                     </p>
-                    <p className={cn('mt-1 text-sm', isDark ? 'text-slate-400' : 'text-slate-500')}>
+                    <p className={cn('mt-1 text-sm', isDark ? 'text-slate-400' : 'text-[var(--text-muted)]')}>
                       Any cancelled journeys or TDR claims will appear here with live settlement tracking.
                     </p>
                   </div>
@@ -686,8 +685,8 @@ function TripsHubContent() {
                       className={cn(
                         'premium-card p-5 space-y-5',
                         isDark
-                          ? 'bg-[#131C31]/90 border-[#E8C166]/25'
-                          : 'bg-white border-[#E5E7EB]'
+                          ? 'bg-[#0E1A33]/90 border-[#94C5FF]/16'
+                          : 'bg-white border-[#DCE5F2]'
                       )}
                     >
                       {/* Header */}
@@ -702,8 +701,8 @@ function TripsHubContent() {
                                     ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/30'
                                     : 'bg-emerald-50 text-emerald-700 border border-emerald-200'
                                   : isDark
-                                    ? 'bg-[#E8C166]/15 text-[#E8C166] border border-[#E8C166]/35'
-                                    : 'bg-amber-50 text-[#B45309] border border-[#D97706]/30'
+                                    ? 'bg-[#F5C451]/15 text-[#F5C451] border border-[#F5C451]/35'
+                                    : 'bg-orange-50 text-[#EA580C] border border-[#EA580C]/30'
                               )}
                             >
                               <RotateCcw size={11} />
@@ -719,7 +718,7 @@ function TripsHubContent() {
                                 'rounded-md px-2 py-0.5 text-[10.5px] font-semibold',
                                 isDark
                                   ? 'bg-white/5 text-slate-300'
-                                  : 'bg-slate-100 text-slate-600'
+                                  : 'bg-slate-100 text-[#435574]'
                               )}
                             >
                               {record.reasonBadge}
@@ -752,15 +751,15 @@ function TripsHubContent() {
                         className={cn(
                           'rounded-2xl border p-4',
                           isDark
-                            ? 'bg-[#0B1120]/70 border-white/10'
-                            : 'bg-[#FAF9F6] border-slate-200'
+                            ? 'bg-[#060D1F]/70 border-white/10'
+                            : 'bg-[var(--bg-canvas)] border-[#DCE5F2]'
                         )}
                       >
                         <div className="flex items-center justify-between mb-3">
                           <span
                             className={cn(
                               'text-[10px] font-bold uppercase tracking-[0.14em]',
-                              isDark ? 'text-[#E8C166]' : 'text-[#D97706]'
+                              isDark ? 'text-[#F5C451]' : 'text-[#EA580C]'
                             )}
                           >
                             Live Refund Progress Tracker
@@ -787,10 +786,10 @@ function TripsHubContent() {
                                           : 'bg-emerald-600 border-emerald-600 text-white'
                                         : current
                                           ? isDark
-                                            ? 'bg-[#E8C166]/20 border-[#E8C166] text-[#E8C166] animate-pulse'
-                                            : 'bg-amber-50 border-[#D97706] text-[#D97706] animate-pulse'
+                                            ? 'bg-[#F5C451]/20 border-[#F5C451] text-[#F5C451] animate-pulse'
+                                            : 'bg-orange-50 border-[#EA580C] text-[#EA580C] animate-pulse'
                                           : isDark
-                                            ? 'bg-[#131C31] border-slate-700 text-slate-500'
+                                            ? 'bg-[#0E1A33] border-slate-700 text-slate-500'
                                             : 'bg-white border-slate-300 text-slate-400'
                                     )}
                                   >
