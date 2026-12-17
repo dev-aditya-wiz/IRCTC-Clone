@@ -453,7 +453,34 @@ function TripsHubContent() {
             {/* Upcoming & Past Trips List */}
             {activeTab !== 'cancelled' && (
               <div className="space-y-4">
-                {visibleTrips.map((trip) => {
+                {visibleTrips.length === 0 ? (
+                  <div
+                    className={cn(
+                      'rounded-2xl border border-dashed p-10 text-center',
+                      isDark
+                        ? 'bg-[#131C31]/70 border-[#E8C166]/30'
+                        : 'bg-white border-slate-300'
+                    )}
+                  >
+                    <div
+                      className={cn(
+                        'mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-2xl border',
+                        isDark
+                          ? 'border-[#E8C166]/30 bg-[#0B1120] text-[#E8C166]'
+                          : 'border-slate-200 bg-[#FAF9F6] text-[#0F1E3D]'
+                      )}
+                    >
+                      <TrainFront size={20} aria-hidden="true" />
+                    </div>
+                    <p className={cn('text-base font-bold', isDark ? 'text-white' : 'text-[#0F1E3D]')}>
+                      No {activeTab} journeys found
+                    </p>
+                    <p className={cn('mt-1 text-sm', isDark ? 'text-slate-400' : 'text-slate-500')}>
+                      Book a train or check your other journey tabs to view tickets and boarding passes.
+                    </p>
+                  </div>
+                ) : (
+                visibleTrips.map((trip) => {
                   const tdrRef = filedTdrTripIds[trip.id];
                   return (
                     <article
@@ -626,14 +653,32 @@ function TripsHubContent() {
                       </div>
                     </article>
                   );
-                })}
+                })
+                )}
               </div>
             )}
 
             {/* Cancelled & Refunds Tab + Live Refund Progress Tracker */}
             {activeTab === 'cancelled' && (
               <div className="space-y-4">
-                {refunds.map((record) => {
+                {refunds.length === 0 ? (
+                  <div
+                    className={cn(
+                      'rounded-2xl border border-dashed p-10 text-center',
+                      isDark
+                        ? 'bg-[#131C31]/70 border-[#E8C166]/30'
+                        : 'bg-white border-slate-300'
+                    )}
+                  >
+                    <p className={cn('text-base font-bold', isDark ? 'text-white' : 'text-[#0F1E3D]')}>
+                      No cancelled tickets or active refunds
+                    </p>
+                    <p className={cn('mt-1 text-sm', isDark ? 'text-slate-400' : 'text-slate-500')}>
+                      Any cancelled journeys or TDR claims will appear here with live settlement tracking.
+                    </p>
+                  </div>
+                ) : (
+                refunds.map((record) => {
                   const isCredited = record.stageIndex === 3;
                   return (
                     <article
@@ -811,7 +856,8 @@ function TripsHubContent() {
                       </div>
                     </article>
                   );
-                })}
+                })
+                )}
               </div>
             )}
           </div>
@@ -832,15 +878,94 @@ function TripsHubContent() {
   );
 }
 
+function TripsPageSkeleton() {
+  return (
+    <div className="min-h-screen flex flex-col bg-[var(--bg-canvas)] text-[var(--text-primary)]">
+      {/* Navbar Skeleton */}
+      <header className="sticky top-0 z-50 h-16 border-b border-[var(--border-card)] bg-[var(--bg-surface)]">
+        <div className="mx-auto max-w-7xl h-full px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
+          <div className="flex items-center gap-3">
+            <div className="skeleton-shimmer h-9 w-9 rounded-full" />
+            <div className="skeleton-shimmer h-7 w-32 rounded-lg" />
+          </div>
+          <div className="flex items-center gap-2">
+            <div className="skeleton-shimmer h-8 w-8 rounded-full" />
+            <div className="skeleton-shimmer h-8 w-24 rounded-full" />
+          </div>
+        </div>
+      </header>
+
+      <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 pt-8 pb-14 flex-1">
+        {/* Top Hero Header Skeleton */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-7">
+          <div className="space-y-2">
+            <div className="skeleton-shimmer h-3.5 w-52 rounded" />
+            <div className="skeleton-shimmer h-8 w-80 max-w-full rounded-lg" />
+            <div className="skeleton-shimmer h-4 w-96 max-w-full rounded" />
+          </div>
+          <div className="flex items-center gap-2.5">
+            <div className="skeleton-shimmer h-10 w-32 rounded-xl" />
+            <div className="skeleton-shimmer h-10 w-36 rounded-xl" />
+          </div>
+        </div>
+
+        {/* Main 2-Column Layout Skeleton */}
+        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_370px] gap-6 items-start">
+          <div className="space-y-5">
+            <div className="skeleton-shimmer h-12 w-96 max-w-full rounded-2xl" />
+            {[1, 2].map((card) => (
+              <div
+                key={card}
+                className="rounded-2xl border border-[var(--border-card)] bg-[var(--bg-surface)] p-5 space-y-4"
+              >
+                <div className="flex items-start justify-between gap-3">
+                  <div className="space-y-2">
+                    <div className="flex items-center gap-2">
+                      <div className="skeleton-shimmer h-5 w-24 rounded-full" />
+                      <div className="skeleton-shimmer h-4 w-28 rounded" />
+                    </div>
+                    <div className="skeleton-shimmer h-6 w-64 rounded-md" />
+                  </div>
+                  <div className="space-y-1.5 flex flex-col items-end">
+                    <div className="skeleton-shimmer h-3.5 w-24 rounded" />
+                    <div className="skeleton-shimmer h-5 w-16 rounded" />
+                  </div>
+                </div>
+                <div className="skeleton-shimmer h-16 w-full rounded-xl" />
+                <div className="flex items-center justify-between gap-2 pt-1">
+                  <div className="flex gap-2">
+                    <div className="skeleton-shimmer h-9 w-36 rounded-xl" />
+                    <div className="skeleton-shimmer h-9 w-36 rounded-xl" />
+                  </div>
+                  <div className="skeleton-shimmer h-9 w-24 rounded-xl" />
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Right R-Wallet Card Skeleton */}
+          <div className="rounded-2xl border border-[var(--border-card)] bg-[var(--bg-surface)] p-5 space-y-4">
+            <div className="flex items-center justify-between">
+              <div className="skeleton-shimmer h-5 w-36 rounded" />
+              <div className="skeleton-shimmer h-6 w-20 rounded-full" />
+            </div>
+            <div className="skeleton-shimmer h-28 w-full rounded-2xl" />
+            <div className="grid grid-cols-3 gap-2">
+              <div className="skeleton-shimmer h-9 rounded-xl" />
+              <div className="skeleton-shimmer h-9 rounded-xl" />
+              <div className="skeleton-shimmer h-9 rounded-xl" />
+            </div>
+            <div className="skeleton-shimmer h-10 w-full rounded-xl" />
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export default function TripsPage() {
   return (
-    <Suspense
-      fallback={
-        <div className="min-h-screen bg-[var(--bg-canvas)] text-[var(--text-primary)] flex items-center justify-center text-sm font-medium">
-          Loading My Trips &amp; R-Wallet Hub...
-        </div>
-      }
-    >
+    <Suspense fallback={<TripsPageSkeleton />}>
       <TripsHubContent />
     </Suspense>
   );

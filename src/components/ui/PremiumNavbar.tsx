@@ -27,6 +27,7 @@ import {
 import { IrctcLogo } from '@/components/IrctcLogo';
 import ThemeToggle from '@/components/ui/ThemeToggle';
 import { CommandFinder } from '@/components/ui/CommandFinder';
+import { ActiveJourneyStrip } from '@/components/ui/ActiveJourneyStrip';
 
 type NavLabelKey =
   | 'trains'
@@ -417,6 +418,8 @@ function PremiumNavbarInner() {
           )}
         </nav>
       </header>
+
+      <ActiveJourneyStrip />
 
       <CommandFinder open={finderOpen} onOpenChange={setFinderOpen} />
     </>

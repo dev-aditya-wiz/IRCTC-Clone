@@ -12,8 +12,10 @@ import {
   ChevronLeft,
   ChevronRight,
   GitBranch,
+  Info,
   Moon,
   Search as SearchIcon,
+  ShieldCheck,
   SlidersHorizontal,
   Sparkles,
   Star,
@@ -103,6 +105,172 @@ function formatAvailabilityBadge(status: 'AVL' | 'RAC' | 'WL', count: number): s
   return `${status} ${count}`;
 }
 
+function getTrainPunctualityAndPlatform(train: Train): { onTimePct: number; platform: number } {
+  let hash = 0;
+  for (let i = 0; i < train.number.length; i++) {
+    hash = (hash * 31 + train.number.charCodeAt(i)) >>> 0;
+  }
+  const baseOnTime =
+    train.typeTag === 'VANDE BHARAT' || train.typeTag === 'SHATABDI'
+      ? 96
+      : train.typeTag === 'RAJDHANI'
+        ? 95
+        : 92;
+  const onTimePct = Math.min(99, baseOnTime + (hash % 4));
+  const platform = (hash % 6) + 1;
+  return { onTimePct, platform };
+}
+
+function computeHonestFareParts(totalPrice: number, classCode: string): {
+  baseFare: number;
+  gst: number;
+} {
+  if (classCode === 'SL') {
+    return { baseFare: totalPrice, gst: 0 };
+  }
+  const baseFare = Math.round(totalPrice / 1.05);
+  const gst = Math.max(0, totalPrice - baseFare);
+  return { baseFare, gst };
+}
+
+function TrainCardSkeleton({ isDark }: { isDark?: boolean }) {
+  return (
+    <div
+      className={cn(
+        'rounded-2xl border p-5 sm:p-6 space-y-5',
+        isDark === undefined
+          ? 'bg-[var(--bg-surface)] border-[var(--border-card)]'
+          : isDark
+            ? 'bg-[#131C31]/85 border-[#E8C166]/20'
+            : 'bg-white border-[#E5E7EB]'
+      )}
+    >
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex items-center gap-2.5">
+          <div className="skeleton-shimmer h-5 w-48 rounded-md" />
+          <div className="skeleton-shimmer h-5 w-20 rounded" />
+          <div className="skeleton-shimmer h-4 w-20 rounded" />
+        </div>
+        <div className="skeleton-shimmer h-4 w-28 rounded" />
+      </div>
+
+      <div className="flex items-center justify-between gap-4 sm:gap-6">
+        <div className="space-y-2">
+          <div className="skeleton-shimmer h-7 w-20 rounded-md" />
+          <div className="skeleton-shimmer h-3.5 w-28 rounded" />
+        </div>
+        <div className="flex-1 space-y-2 px-2">
+          <div className="skeleton-shimmer mx-auto h-4 w-32 rounded-full" />
+          <div className="skeleton-shimmer h-1.5 w-full rounded-full" />
+          <div className="skeleton-shimmer mx-auto h-3.5 w-28 rounded-full" />
+        </div>
+        <div className="space-y-2 flex flex-col items-end">
+          <div className="skeleton-shimmer h-7 w-20 rounded-md" />
+          <div className="skeleton-shimmer h-3.5 w-28 rounded" />
+        </div>
+      </div>
+
+      <div className="flex flex-col lg:flex-row gap-3">
+        <div className="grid flex-1 gap-2.5 sm:grid-cols-3">
+          {[1, 2, 3].map((i) => (
+            <div key={i} className="skeleton-shimmer h-[82px] rounded-xl" />
+          ))}
+        </div>
+        <div className="skeleton-shimmer h-11 lg:h-[82px] lg:w-[168px] rounded-xl" />
+      </div>
+    </div>
+  );
+}
+
+function SearchPageSkeleton() {
+  return (
+    <div className="min-h-screen flex flex-col bg-[var(--bg-canvas)] text-[var(--text-primary)]">
+      {/* Navbar Skeleton */}
+      <header className="sticky top-0 z-50 h-16 border-b border-[var(--border-card)] bg-[var(--bg-surface)]">
+        <div className="mx-auto max-w-7xl h-full px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
+          <div className="flex items-center gap-3">
+            <div className="skeleton-shimmer h-9 w-9 rounded-full" />
+            <div className="skeleton-shimmer h-7 w-32 rounded-lg" />
+          </div>
+          <div className="hidden lg:flex items-center gap-4">
+            <div className="skeleton-shimmer h-4 w-16 rounded" />
+            <div className="skeleton-shimmer h-4 w-20 rounded" />
+            <div className="skeleton-shimmer h-4 w-20 rounded" />
+            <div className="skeleton-shimmer h-4 w-16 rounded" />
+          </div>
+          <div className="flex items-center gap-2">
+            <div className="skeleton-shimmer h-8 w-8 rounded-full" />
+            <div className="skeleton-shimmer h-8 w-24 rounded-full" />
+          </div>
+        </div>
+      </header>
+
+      {/* Route Summary Sub-Bar Skeleton */}
+      <div className="border-b border-[var(--border-card)] bg-[var(--bg-surface)]">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-2.5">
+            <div className="skeleton-shimmer h-5 w-32 rounded" />
+            <div className="skeleton-shimmer h-4 w-4 rounded-full" />
+            <div className="skeleton-shimmer h-5 w-32 rounded" />
+            <div className="skeleton-shimmer h-7 w-28 rounded-lg" />
+          </div>
+          <div className="skeleton-shimmer h-5 w-44 rounded" />
+        </div>
+      </div>
+
+      {/* Main Content Grid */}
+      <div className="mx-auto w-full max-w-7xl flex-1 px-4 sm:px-6 lg:px-8 py-6">
+        <div className="grid gap-6 lg:grid-cols-[276px_1fr]">
+          {/* Filter Sidebar Skeleton */}
+          <aside className="h-fit rounded-2xl border border-[var(--border-card)] bg-[var(--bg-surface)] p-5 space-y-5">
+            <div className="flex items-center justify-between">
+              <div className="skeleton-shimmer h-5 w-20 rounded" />
+              <div className="skeleton-shimmer h-4 w-16 rounded" />
+            </div>
+            <div className="grid grid-cols-2 gap-2">
+              {[1, 2, 3, 4].map((i) => (
+                <div key={i} className="skeleton-shimmer h-14 rounded-xl" />
+              ))}
+            </div>
+            <div className="space-y-2.5">
+              {[1, 2, 3, 4, 5].map((i) => (
+                <div key={i} className="skeleton-shimmer h-5 w-4/5 rounded" />
+              ))}
+            </div>
+            <div className="space-y-2">
+              {[1, 2, 3, 4].map((i) => (
+                <div key={i} className="skeleton-shimmer h-4 w-3/4 rounded" />
+              ))}
+            </div>
+          </aside>
+
+          {/* Results Column Skeleton */}
+          <section className="space-y-4">
+            <div className="rounded-2xl border border-[var(--border-card)] bg-[var(--bg-surface)] p-2 grid grid-cols-7 gap-2">
+              {[1, 2, 3, 4, 5, 6, 7].map((i) => (
+                <div key={i} className="skeleton-shimmer h-16 rounded-xl" />
+              ))}
+            </div>
+
+            <div className="flex items-center justify-between">
+              <div className="skeleton-shimmer h-5 w-36 rounded" />
+              <div className="flex gap-2">
+                <div className="skeleton-shimmer h-8 w-28 rounded-lg" />
+                <div className="skeleton-shimmer h-8 w-24 rounded-lg" />
+                <div className="skeleton-shimmer h-8 w-20 rounded-lg" />
+              </div>
+            </div>
+
+            <TrainCardSkeleton />
+            <TrainCardSkeleton />
+            <TrainCardSkeleton />
+          </section>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function TrainCard({
   train,
   date,
@@ -130,10 +298,31 @@ function TrainCard({
   }, [train.classes, preferredClass]);
 
   const [selectedClassCode, setSelectedClassCode] = useState<string>(defaultClassCode);
+  const [openFareCode, setOpenFareCode] = useState<string | null>(null);
+  const [hoveredFareCode, setHoveredFareCode] = useState<string | null>(null);
 
   useEffect(() => {
     setSelectedClassCode(defaultClassCode);
   }, [defaultClassCode]);
+
+  useEffect(() => {
+    if (!openFareCode) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setOpenFareCode(null);
+    };
+    const onPointerDown = (e: MouseEvent) => {
+      const target = e.target as HTMLElement | null;
+      if (target && !target.closest('[data-fare-popover-root]')) {
+        setOpenFareCode(null);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    window.addEventListener('mousedown', onPointerDown);
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      window.removeEventListener('mousedown', onPointerDown);
+    };
+  }, [openFareCode]);
 
   const activeClass =
     train.classes.find((c) => c.code === selectedClassCode) ?? train.classes[0];
@@ -145,10 +334,12 @@ function TrainCard({
     );
   };
 
-  const stopsLabel =
+  const haltsLabel =
     train.stopsCount === 0
-      ? 'Direct'
-      : `${train.stopsCount} Stop${train.stopsCount > 1 ? 's' : ''}`;
+      ? 'Non-stop'
+      : `${train.stopsCount} halt${train.stopsCount > 1 ? 's' : ''}`;
+  const haltDotsCount = Math.min(train.stopsCount, 6);
+  const { onTimePct, platform } = useMemo(() => getTrainPunctualityAndPlatform(train), [train]);
 
   return (
     <article
@@ -201,89 +392,169 @@ function TrainCard({
         </div>
       </div>
 
-      {/* Journey Timeline Row */}
-      <div className="mt-5 flex items-center justify-between gap-3 sm:gap-6">
-        <div className="min-w-[92px]">
-          <p
-            className={cn(
-              'text-2xl sm:text-[26px] font-extrabold leading-none tracking-tight tabular-nums',
-              isDark ? 'text-[#F8FAFC]' : 'text-[#0F1E3D]'
-            )}
-          >
-            {train.departureTime}
-          </p>
-          <p className={cn('mt-1.5 text-xs font-semibold', isDark ? 'text-slate-300' : 'text-slate-600')}>
-            {train.departureStationCode} <span className="opacity-50">•</span>{' '}
-            <span className={isDark ? 'text-slate-400 font-normal' : 'text-slate-500 font-normal'}>
-              {train.departureStationName}
+      {/* Swiss-Style SBB-Inspired Departure Timeline */}
+      <div
+        className={cn(
+          'mt-5 rounded-xl border px-3.5 py-3.5 sm:px-4 sm:py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-5',
+          isDark
+            ? 'border-slate-700/70 bg-[#0B1120]/55'
+            : 'border-slate-200/80 bg-[#FAF9F6]/70'
+        )}
+      >
+        {/* Departure Block */}
+        <div className="min-w-[104px]">
+          <div className="flex items-baseline gap-2">
+            <p
+              className={cn(
+                'text-2xl sm:text-[28px] font-extrabold leading-none tracking-tight tabular-nums',
+                isDark ? 'text-[#F8FAFC]' : 'text-[#0F1E3D]'
+              )}
+            >
+              {train.departureTime}
+            </p>
+            <span
+              className={cn(
+                'inline-flex items-center rounded px-1.5 py-0.5 text-[10px] font-mono font-bold tracking-wider',
+                isDark
+                  ? 'bg-[#16284C] text-[#E8C166]'
+                  : 'bg-[#0F1E3D] text-white'
+              )}
+            >
+              {train.departureStationCode}
             </span>
+          </div>
+          <p className={cn('mt-1.5 text-xs font-medium truncate', isDark ? 'text-slate-400' : 'text-slate-500')}>
+            {train.departureStationName}
           </p>
         </div>
 
-        <div className="flex flex-1 flex-col items-center px-1 sm:px-4">
-          <div className="flex w-full items-center gap-2">
+        {/* Center SBB Track Line with Intermediate Halt Dots & Punctuality */}
+        <div className="flex flex-1 flex-col items-center min-w-0 px-0 sm:px-2">
+          <div className="flex items-center justify-center gap-2 mb-1.5">
             <span
               className={cn(
-                'h-2 w-2 rounded-full border-2',
-                isDark ? 'border-[#E8C166] bg-[#0B1120]' : 'border-slate-400 bg-white'
-              )}
-            />
-            <span
-              className={cn(
-                'h-px flex-1',
-                isDark ? 'bg-[#E8C166]/30' : 'bg-slate-200'
-              )}
-            />
-            <span
-              className={cn(
-                'inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-xs font-medium',
-                isDark ? 'bg-[#0B1120]/70 text-slate-300' : 'bg-slate-50 text-slate-600'
+                'text-[11.5px] font-bold tabular-nums tracking-tight whitespace-nowrap',
+                isDark ? 'text-slate-200' : 'text-[#0F1E3D]'
               )}
             >
-              <TrainIcon size={14} className={isDark ? 'text-[#E8C166]' : 'text-[#2563EB]'} />
-              <span className="tabular-nums whitespace-nowrap">
-                {train.duration} • {stopsLabel}
-              </span>
+              {train.duration} <span className="opacity-45 mx-0.5">·</span> {haltsLabel}
             </span>
+          </div>
+
+          <div className="relative flex w-full items-center">
+            {/* Origin Ring */}
             <span
+              aria-hidden="true"
               className={cn(
-                'h-px flex-1',
-                isDark ? 'bg-[#E8C166]/30' : 'bg-slate-200'
+                'h-2.5 w-2.5 rounded-full border-2 shrink-0 z-10',
+                isDark ? 'border-[#E8C166] bg-[#0B1120]' : 'border-[#0F1E3D] bg-white'
               )}
             />
+
+            {/* Crisp Track Line + Intermediate Halt Dots */}
+            <div className="relative flex-1 flex items-center justify-evenly px-2">
+              <span
+                aria-hidden="true"
+                className={cn(
+                  'absolute inset-x-0 top-1/2 -translate-y-1/2 h-[2px] rounded-full',
+                  isDark ? 'bg-[#E8C166]/35' : 'bg-slate-300'
+                )}
+              />
+              {haltDotsCount > 0 ? (
+                Array.from({ length: haltDotsCount }, (_, idx) => (
+                  <span
+                    key={idx}
+                    aria-hidden="true"
+                    className={cn(
+                      'relative z-10 h-1.5 w-1.5 rounded-full ring-2',
+                      isDark
+                        ? 'bg-[#E8C166] ring-[#0B1120]'
+                        : 'bg-slate-500 ring-[#FAF9F6]'
+                    )}
+                  />
+                ))
+              ) : (
+                <span
+                  aria-hidden="true"
+                  className={cn(
+                    'relative z-10 px-1.5 text-[9px] font-bold uppercase tracking-widest rounded',
+                    isDark ? 'bg-[#0B1120] text-[#E8C166]' : 'bg-[#FAF9F6] text-emerald-700'
+                  )}
+                >
+                  Express
+                </span>
+              )}
+            </div>
+
+            {/* Destination Dot */}
             <span
+              aria-hidden="true"
               className={cn(
-                'h-2 w-2 rounded-full',
+                'h-2.5 w-2.5 rounded-full shrink-0 z-10',
                 isDark ? 'bg-[#E8C166]' : 'bg-[#0F1E3D]'
               )}
             />
           </div>
+
+          <div className="mt-1.5 flex flex-wrap items-center justify-center gap-1.5 text-[10.5px] font-semibold tabular-nums">
+            <span
+              className={cn(
+                'inline-flex items-center gap-1 rounded-full px-2 py-0.5',
+                isDark
+                  ? 'bg-emerald-500/15 text-emerald-300'
+                  : 'bg-emerald-50 text-emerald-700'
+              )}
+            >
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+              {onTimePct}% On-Time
+            </span>
+            <span
+              className={cn(
+                'rounded-full px-2 py-0.5',
+                isDark
+                  ? 'bg-white/5 text-slate-300'
+                  : 'bg-slate-200/70 text-slate-600'
+              )}
+            >
+              PF {platform}
+            </span>
+          </div>
         </div>
 
-        <div className="min-w-[104px] text-right">
-          <p
-            className={cn(
-              'text-2xl sm:text-[26px] font-extrabold leading-none tracking-tight tabular-nums',
-              isDark ? 'text-[#F8FAFC]' : 'text-[#0F1E3D]'
-            )}
-          >
-            {train.arrivalTime}
-            {train.arrivalTimeNote ? (
-              <span
-                className={cn(
-                  'ml-1.5 text-xs font-semibold align-middle',
-                  isDark ? 'text-[#E8C166]' : 'text-slate-500'
-                )}
-              >
-                ({train.arrivalTimeNote})
-              </span>
-            ) : null}
-          </p>
-          <p className={cn('mt-1.5 text-xs font-semibold', isDark ? 'text-slate-300' : 'text-slate-600')}>
-            {train.arrivalStationCode} <span className="opacity-50">•</span>{' '}
-            <span className={isDark ? 'text-slate-400 font-normal' : 'text-slate-500 font-normal'}>
-              {train.arrivalStationName}
+        {/* Arrival Block */}
+        <div className="min-w-[112px] sm:text-right">
+          <div className="flex items-baseline sm:justify-end gap-2">
+            <span
+              className={cn(
+                'inline-flex items-center rounded px-1.5 py-0.5 text-[10px] font-mono font-bold tracking-wider sm:order-1',
+                isDark
+                  ? 'bg-[#16284C] text-[#E8C166]'
+                  : 'bg-[#0F1E3D] text-white'
+              )}
+            >
+              {train.arrivalStationCode}
             </span>
+            <p
+              className={cn(
+                'text-2xl sm:text-[28px] font-extrabold leading-none tracking-tight tabular-nums',
+                isDark ? 'text-[#F8FAFC]' : 'text-[#0F1E3D]'
+              )}
+            >
+              {train.arrivalTime}
+              {train.arrivalTimeNote ? (
+                <span
+                  className={cn(
+                    'ml-1 text-[11px] font-bold align-super',
+                    isDark ? 'text-[#E8C166]' : 'text-[#D97706]'
+                  )}
+                >
+                  +1d
+                </span>
+              ) : null}
+            </p>
+          </div>
+          <p className={cn('mt-1.5 text-xs font-medium truncate', isDark ? 'text-slate-400' : 'text-slate-500')}>
+            {train.arrivalStationName}
           </p>
         </div>
       </div>
@@ -293,6 +564,13 @@ function TrainCard({
         <div className="grid flex-1 gap-2.5 sm:grid-cols-3">
           {train.classes.map((c) => {
             const isSelected = activeClass?.code === c.code;
+            const probability =
+              c.confirmProbability ?? (c.status === 'AVL' ? 99 : c.status === 'RAC' ? 88 : 72);
+            const isHighConfidence = probability >= 80;
+            const isModerateConfidence = probability >= 55 && probability < 80;
+            const isFareOpen = openFareCode === c.code || hoveredFareCode === c.code;
+            const { baseFare, gst } = computeHonestFareParts(c.price, c.code);
+
             const statusColorClasses =
               c.status === 'AVL'
                 ? isDark
@@ -303,8 +581,8 @@ function TrainCard({
                     ? 'border-amber-500/35 bg-amber-500/10'
                     : 'border-amber-200 bg-[#FFFBEB]/85'
                   : isDark
-                    ? 'border-rose-500/35 bg-rose-500/10'
-                    : 'border-rose-200 bg-[#FEF2F2]/85';
+                    ? 'border-slate-700/90 bg-[#0B1120]/65'
+                    : 'border-slate-200/90 bg-[#F8FAFC]';
 
             const statusTextClass =
               c.status === 'AVL'
@@ -316,17 +594,38 @@ function TrainCard({
                     ? 'text-amber-300'
                     : 'text-amber-700'
                   : isDark
-                    ? 'text-rose-300'
-                    : 'text-rose-700';
+                    ? 'text-amber-300'
+                    : 'text-amber-800';
+
+            const meterBarClass = isHighConfidence
+              ? isDark
+                ? 'bg-emerald-400'
+                : 'bg-emerald-500'
+              : isModerateConfidence
+                ? isDark
+                  ? 'bg-amber-400'
+                  : 'bg-amber-500'
+                : isDark
+                  ? 'bg-rose-400'
+                  : 'bg-rose-500';
+
+            const meterTextClass = isHighConfidence
+              ? isDark
+                ? 'text-emerald-300'
+                : 'text-emerald-700'
+              : isModerateConfidence
+                ? isDark
+                  ? 'text-amber-300'
+                  : 'text-amber-700'
+                : isDark
+                  ? 'text-rose-300'
+                  : 'text-rose-700';
 
             return (
-              <button
+              <div
                 key={c.code}
-                type="button"
-                onClick={() => setSelectedClassCode(c.code)}
-                aria-pressed={isSelected}
                 className={cn(
-                  'rounded-xl border px-3.5 py-3 text-left transition-all cursor-pointer',
+                  'relative rounded-xl border px-3.5 py-3 text-left transition-all',
                   statusColorClasses,
                   isSelected
                     ? isDark
@@ -335,7 +634,15 @@ function TrainCard({
                     : 'hover:brightness-[0.98] dark:hover:brightness-110'
                 )}
               >
-                <div className="flex items-center justify-between gap-2">
+                <button
+                  type="button"
+                  onClick={() => setSelectedClassCode(c.code)}
+                  aria-pressed={isSelected}
+                  aria-label={`Select ${c.code} ${c.name}, ₹${c.price.toLocaleString('en-IN')}, ${formatAvailabilityBadge(c.status, c.count)}`}
+                  className="absolute inset-0 rounded-xl cursor-pointer focus-visible:outline-none"
+                />
+
+                <div className="relative z-10 pointer-events-none flex items-center justify-between gap-2">
                   <span
                     className={cn(
                       'text-xs font-semibold truncate',
@@ -344,32 +651,122 @@ function TrainCard({
                   >
                     {c.code} • {c.name}
                   </span>
-                  <span
-                    className={cn(
-                      'text-sm font-extrabold tabular-nums shrink-0',
-                      isDark ? 'text-white' : 'text-[#0F1E3D]'
-                    )}
-                  >
-                    ₹{c.price.toLocaleString('en-IN')}
-                  </span>
-                </div>
 
-                <div className="mt-2 flex items-center justify-between gap-2">
-                  <span className={cn('text-xs font-extrabold tracking-wide tabular-nums', statusTextClass)}>
-                    {formatAvailabilityBadge(c.status, c.count)}
-                  </span>
-                  {c.confirmProbability !== undefined ? (
+                  <div
+                    data-fare-popover-root
+                    onMouseEnter={() => setHoveredFareCode(c.code)}
+                    onMouseLeave={() => setHoveredFareCode((prev) => (prev === c.code ? null : prev))}
+                    className="relative z-20 pointer-events-auto inline-flex items-center gap-1 shrink-0"
+                  >
                     <span
                       className={cn(
-                        'text-[11px] font-medium tabular-nums',
-                        isDark ? 'text-slate-300' : 'text-slate-500'
+                        'text-sm font-extrabold tabular-nums',
+                        isDark ? 'text-white' : 'text-[#0F1E3D]'
                       )}
                     >
-                      {c.confirmProbability}% Confirm
+                      ₹{c.price.toLocaleString('en-IN')}
                     </span>
-                  ) : null}
+
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setOpenFareCode((prev) => (prev === c.code ? null : c.code));
+                      }}
+                      aria-label={`View honest fare breakdown for ${c.code}`}
+                      aria-expanded={isFareOpen}
+                      className={cn(
+                        'inline-flex h-4 w-4 items-center justify-center rounded-full transition-colors cursor-pointer',
+                        isDark
+                          ? 'text-slate-400 hover:bg-white/10 hover:text-[#E8C166]'
+                          : 'text-slate-400 hover:bg-slate-200/80 hover:text-[#0F1E3D]'
+                      )}
+                    >
+                      <Info size={12} aria-hidden="true" />
+                    </button>
+
+                    {isFareOpen && (
+                      <div
+                        role="dialog"
+                        aria-label={`Honest Fare Breakdown for ${c.code}`}
+                        onClick={(e) => e.stopPropagation()}
+                        className={cn(
+                          'absolute right-0 bottom-full mb-2 z-40 w-60 rounded-xl border p-3 text-[11px] shadow-2xl',
+                          isDark
+                            ? 'bg-[#0F172A] border-[#E8C166]/35 text-[#F8FAFC]'
+                            : 'bg-white border-slate-200 text-[#0F1E3D]'
+                        )}
+                      >
+                        <div className="flex items-center justify-between gap-2 pb-1.5 border-b border-slate-200 dark:border-slate-700/80">
+                          <span className="font-bold text-xs">Honest Fare Breakdown</span>
+                          <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/15 px-1.5 py-0.5 text-[9.5px] font-bold text-emerald-600 dark:text-emerald-300">
+                            <ShieldCheck size={10} aria-hidden="true" />
+                            Zero Hidden Fees
+                          </span>
+                        </div>
+                        <div className="mt-2 space-y-1.5 tabular-nums">
+                          <div className="flex items-center justify-between">
+                            <span className={isDark ? 'text-slate-300' : 'text-slate-600'}>
+                              Base Fare ({c.code})
+                            </span>
+                            <span className="font-semibold">₹{baseFare.toLocaleString('en-IN')}</span>
+                          </div>
+                          <div className="flex items-center justify-between">
+                            <span className={isDark ? 'text-slate-300' : 'text-slate-600'}>
+                              {gst > 0 ? 'GST (5%)' : 'GST (Exempt)'}
+                            </span>
+                            <span className="font-semibold">₹{gst.toLocaleString('en-IN')}</span>
+                          </div>
+                          <div className="flex items-center justify-between">
+                            <span className={isDark ? 'text-slate-300' : 'text-slate-600'}>
+                              Hidden / Markup Fees
+                            </span>
+                            <span className="font-bold text-emerald-600 dark:text-emerald-400">
+                              ₹0
+                            </span>
+                          </div>
+                          <div
+                            className={cn(
+                              'pt-1.5 mt-1 border-t flex items-center justify-between font-extrabold',
+                              isDark ? 'border-slate-700/80 text-[#E8C166]' : 'border-slate-200 text-[#0F1E3D]'
+                            )}
+                          >
+                            <span>Total Payable</span>
+                            <span>₹{c.price.toLocaleString('en-IN')}</span>
+                          </div>
+                        </div>
+                      </div>
+                    )}
+                  </div>
                 </div>
-              </button>
+
+                {/* Status + Stress-Free Confirmation Confidence Meter */}
+                <div className="relative z-10 pointer-events-none mt-2.5">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className={cn('text-xs font-extrabold tracking-wide tabular-nums', statusTextClass)}>
+                      {formatAvailabilityBadge(c.status, c.count)}
+                    </span>
+                    <span className={cn('text-[11px] font-bold tabular-nums', meterTextClass)}>
+                      {c.status === 'AVL'
+                        ? `${probability}% Instant`
+                        : `${probability}% Likely to Confirm`}
+                    </span>
+                  </div>
+
+                  <div
+                    aria-hidden="true"
+                    className={cn(
+                      'mt-1.5 h-1.5 w-full rounded-full overflow-hidden',
+                      isDark ? 'bg-slate-800' : 'bg-slate-200/80'
+                    )}
+                  >
+                    <div
+                      className={cn('h-full rounded-full transition-all duration-300', meterBarClass)}
+                      style={{ width: `${Math.min(100, Math.max(8, probability))}%` }}
+                    />
+                  </div>
+                </div>
+              </div>
             );
           })}
         </div>
@@ -1169,16 +1566,8 @@ function SearchPageContent() {
             <div className="mt-4 space-y-4">
               {loading && trains.length === 0 ? (
                 <div className="space-y-4">
-                  {[1, 2].map((skeleton) => (
-                    <div
-                      key={skeleton}
-                      className={cn(
-                        'h-52 rounded-2xl border animate-pulse',
-                        isDark
-                          ? 'bg-[#131C31]/60 border-[#E8C166]/15'
-                          : 'bg-white border-slate-200'
-                      )}
-                    />
+                  {[1, 2, 3].map((skeleton) => (
+                    <TrainCardSkeleton key={skeleton} isDark={isDark} />
                   ))}
                 </div>
               ) : trains.length === 0 ? (
@@ -1190,10 +1579,20 @@ function SearchPageContent() {
                       : 'bg-white border-slate-300'
                   )}
                 >
+                  <div
+                    className={cn(
+                      'mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-2xl border',
+                      isDark
+                        ? 'border-[#E8C166]/30 bg-[#0B1120] text-[#E8C166]'
+                        : 'border-slate-200 bg-[#FAF9F6] text-[#0F1E3D]'
+                    )}
+                  >
+                    <TrainIcon size={20} aria-hidden="true" />
+                  </div>
                   <p className={cn('text-base font-bold', isDark ? 'text-white' : 'text-[#0F1E3D]')}>
                     No direct trains match your active filters
                   </p>
-                  <p className={cn('mt-1 text-sm', isDark ? 'text-slate-400' : 'text-slate-500')}>
+                  <p className={cn('mt-1 text-sm max-w-md mx-auto', isDark ? 'text-slate-400' : 'text-slate-500')}>
                     Try clearing train type or time-window filters, or explore guaranteed 1-stop connections.
                   </p>
                   <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
@@ -1295,13 +1694,7 @@ function SearchPageContent() {
 
 export default function SearchPage() {
   return (
-    <Suspense
-      fallback={
-        <div className="min-h-screen flex items-center justify-center bg-[var(--bg-canvas)] text-[var(--text-primary)] text-sm font-medium">
-          Loading train availability matrix...
-        </div>
-      }
-    >
+    <Suspense fallback={<SearchPageSkeleton />}>
       <SearchPageContent />
     </Suspense>
   );

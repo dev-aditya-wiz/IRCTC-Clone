@@ -18,6 +18,8 @@ import {
 import { QRCodeSVG } from 'qrcode.react';
 import { toast } from 'sonner';
 
+import { IrctcLogo } from '@/components/IrctcLogo';
+import { PassActionStrip, PerforatedTearLine } from '@/components/pnr/TactileBoardingPass';
 import { STATIONS } from '@/lib/mock-data';
 import { useTheme } from '@/context/ThemeContext';
 import { useWallet } from '@/context/WalletContext';
@@ -39,6 +41,8 @@ interface IssuedUtsTicket {
   usedRWallet: boolean;
   issuedAt: string;
   validTill: string;
+  issuedIso: string;
+  validUntilIso: string;
   qrPayload: string;
 }
 
@@ -189,6 +193,8 @@ export function UtsTicketDrawer({
       usedRWallet: useRWalletDiscount,
       issuedAt: formatClock(now),
       validTill: formatClock(validUntil),
+      issuedIso: now.toISOString(),
+      validUntilIso: validUntil.toISOString(),
       qrPayload,
     });
 
@@ -268,104 +274,219 @@ export function UtsTicketDrawer({
         <div className="flex-1 overflow-y-auto p-5 space-y-5">
           {issuedPass ? (
             <div className="space-y-4">
-              <div
+              <article
+                aria-label={`UTS Digital Pass ${issuedPass.ticketId}`}
                 className={cn(
-                  'rounded-2xl border p-5 flex flex-col items-center text-center shadow-sm',
+                  'print-pass-target rounded-[22px] border overflow-hidden shadow-lg',
                   isDark
-                    ? 'bg-[#131C31] border-[#E8C166]/30'
-                    : 'bg-white border-slate-200'
+                    ? 'bg-[#131C31] border-[#E8C166]/35 text-[#F8FAFC]'
+                    : 'bg-white border-slate-200 text-[#0F1E3D]'
                 )}
               >
-                <span
-                  className={cn(
-                    'inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-wider mb-3',
-                    isDark
-                      ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/30'
-                      : 'bg-emerald-50 text-emerald-700 border border-emerald-200'
-                  )}
-                >
-                  <CheckCircle2 size={13} />
-                  Active Paperless UTS Pass
-                </span>
-
-                <div className="rounded-xl bg-white p-3.5 border border-slate-200 shadow-xs">
-                  <QRCodeSVG
-                    value={issuedPass.qrPayload}
-                    size={168}
-                    level="M"
-                    bgColor="#FFFFFF"
-                    fgColor="#0F1E3D"
-                  />
-                </div>
-
-                <p className="mt-3 font-mono text-sm font-extrabold tracking-wider tabular-nums">
-                  {issuedPass.ticketId}
-                </p>
-                <p className="text-xs text-[var(--text-muted)] mt-0.5">
-                  {issuedPass.kind === 'PLATFORM'
-                    ? `${issuedPass.stationName} (${issuedPass.stationCode}) · Platform Entry`
-                    : `${issuedPass.stationCode} → ${issuedPass.destinationCode} · II-Class Unreserved`}
-                </p>
-
+                {/* Top Header Band */}
                 <div
                   className={cn(
-                    'mt-4 w-full grid grid-cols-3 gap-2 rounded-xl border p-3 text-left text-xs',
+                    'px-4 py-3.5 border-b',
                     isDark
-                      ? 'bg-[#0B1120]/70 border-white/10'
-                      : 'bg-[#FAF9F6] border-slate-200'
+                      ? 'bg-[#0B1120]/90 border-[#E8C166]/20'
+                      : 'bg-[#0F1E3D] text-white border-[#0F1E3D]'
                   )}
                 >
-                  <div>
-                    <span className="block text-[10px] font-bold uppercase tracking-wider text-[var(--text-muted)]">
-                      Pax
-                    </span>
-                    <span className="font-bold tabular-nums">
-                      {issuedPass.passengers}{' '}
-                      {issuedPass.passengers === 1 ? 'Adult' : 'Adults'}
-                    </span>
-                  </div>
-                  <div>
-                    <span className="block text-[10px] font-bold uppercase tracking-wider text-[var(--text-muted)]">
-                      Valid Till
-                    </span>
-                    <span className="font-mono font-bold tabular-nums">
-                      {issuedPass.validTill}
-                    </span>
-                  </div>
-                  <div className="text-right">
-                    <span className="block text-[10px] font-bold uppercase tracking-wider text-[var(--text-muted)]">
-                      Paid
-                    </span>
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="flex items-center gap-2 min-w-0">
+                      <div
+                        className={cn(
+                          'rounded-lg p-1 shrink-0 border',
+                          isDark
+                            ? 'bg-[#131C31] border-[#E8C166]/35'
+                            : 'bg-white/95 border-white/20'
+                        )}
+                      >
+                        <IrctcLogo iconSize={22} showText={false} />
+                      </div>
+                      <div className="min-w-0">
+                        <p className="font-mono text-[9.5px] font-bold uppercase tracking-[0.16em] text-[#E8C166]">
+                          IRCTC · UTS PASS
+                        </p>
+                        <p className="font-mono text-sm font-extrabold tracking-tight text-white truncate">
+                          {issuedPass.kind === 'PLATFORM'
+                            ? `${issuedPass.stationCode} · PLATFORM`
+                            : `${issuedPass.stationCode} → ${issuedPass.destinationCode}`}
+                        </p>
+                      </div>
+                    </div>
+
                     <span
                       className={cn(
-                        'font-mono font-extrabold tabular-nums',
-                        isDark ? 'text-[#E8C166]' : 'text-[#0F1E3D]'
+                        'inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wider shrink-0 border',
+                        isDark
+                          ? 'bg-emerald-500/20 text-emerald-300 border-emerald-400/35'
+                          : 'bg-emerald-500/20 text-emerald-200 border-emerald-300/35'
                       )}
                     >
-                      ₹{issuedPass.finalFare}
+                      <CheckCircle2 size={11} />
+                      VALID PASS
                     </span>
+                  </div>
+
+                  <p className="mt-2 text-[11px] text-slate-300 truncate">
+                    {issuedPass.kind === 'PLATFORM'
+                      ? `${issuedPass.stationName} (${issuedPass.stationCode}) · Concourse & Platform Entry`
+                      : `${issuedPass.stationName} (${issuedPass.stationCode}) to ${issuedPass.destinationName} (${issuedPass.destinationCode})`}
+                  </p>
+                </div>
+
+                {/* Monospace Assignment Grid */}
+                <div className="px-4 py-3.5">
+                  <div
+                    className={cn(
+                      'grid grid-cols-3 gap-px rounded-xl overflow-hidden border',
+                      isDark
+                        ? 'bg-[#E8C166]/15 border-[#E8C166]/20'
+                        : 'bg-slate-200 border-slate-200'
+                    )}
+                  >
+                    {[
+                      { label: 'PASS ID', value: issuedPass.ticketId, highlight: true },
+                      {
+                        label: 'TYPE',
+                        value: issuedPass.kind === 'PLATFORM' ? 'PLATFORM' : 'II-CLASS',
+                        highlight: true,
+                      },
+                      {
+                        label: 'PAX',
+                        value: `${issuedPass.passengers} ${issuedPass.passengers === 1 ? 'ADULT' : 'ADULTS'}`,
+                        highlight: false,
+                      },
+                      { label: 'ISSUED', value: issuedPass.issuedAt.toUpperCase(), highlight: false },
+                      { label: 'VALID TILL', value: issuedPass.validTill.toUpperCase(), highlight: true },
+                      { label: 'PAID', value: `₹${issuedPass.finalFare}`, highlight: true },
+                    ].map((cell) => (
+                      <div
+                        key={cell.label}
+                        className={cn(
+                          'px-2.5 py-2',
+                          isDark ? 'bg-[#0B1120]/85' : 'bg-[#FAF9F6]'
+                        )}
+                      >
+                        <span
+                          className={cn(
+                            'block font-mono text-[9px] font-bold uppercase tracking-[0.14em]',
+                            isDark ? 'text-slate-400' : 'text-slate-500'
+                          )}
+                        >
+                          {cell.label}
+                        </span>
+                        <span
+                          className={cn(
+                            'mt-0.5 block font-mono text-[11px] font-extrabold tracking-tight truncate tabular-nums',
+                            cell.highlight
+                              ? isDark
+                                ? 'text-[#E8C166]'
+                                : 'text-[#0F1E3D]'
+                              : isDark
+                                ? 'text-slate-200'
+                                : 'text-slate-700'
+                          )}
+                        >
+                          {cell.value}
+                        </span>
+                      </div>
+                    ))}
                   </div>
                 </div>
 
-                {issuedPass.usedRWallet && (
-                  <div
-                    className={cn(
-                      'mt-3 w-full rounded-xl px-3 py-2 flex items-center justify-between text-[11px] font-semibold',
-                      isDark
-                        ? 'bg-[#E8C166]/10 text-[#E8C166]'
-                        : 'bg-amber-50 text-[#B45309]'
-                    )}
-                  >
-                    <span className="inline-flex items-center gap-1.5">
-                      <Sparkles size={12} />
-                      R-Wallet 3% Instant Rebate Applied
-                    </span>
-                    <span className="font-mono tabular-nums">-₹{issuedPass.discountAmount}</span>
-                  </div>
-                )}
-              </div>
+                {/* Semicircular Notches + Dashed Tear Line */}
+                <PerforatedTearLine
+                  isDark={isDark}
+                  surfaceClass={isDark ? 'bg-[#131C31]' : 'bg-white'}
+                />
 
-              <div className="flex gap-2.5">
+                {/* Scannable QR Code + Action Strip */}
+                <div className="px-4 pt-3.5 pb-4 space-y-3">
+                  <div className="flex flex-col items-center text-center">
+                    <div className="rounded-xl bg-white p-3 border border-slate-200 shadow-xs">
+                      <QRCodeSVG
+                        value={issuedPass.qrPayload}
+                        size={156}
+                        level="M"
+                        bgColor="#FFFFFF"
+                        fgColor="#0F1E3D"
+                      />
+                    </div>
+                    <p className="mt-2 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--text-muted)]">
+                      Paperless CRIS-UTS Concourse QR
+                    </p>
+                  </div>
+
+                  {issuedPass.usedRWallet && (
+                    <div
+                      className={cn(
+                        'w-full rounded-xl px-3 py-2 flex items-center justify-between text-[11px] font-semibold',
+                        isDark
+                          ? 'bg-[#E8C166]/10 text-[#E8C166]'
+                          : 'bg-amber-50 text-[#B45309]'
+                      )}
+                    >
+                      <span className="inline-flex items-center gap-1.5">
+                        <Sparkles size={12} />
+                        R-Wallet 3% Instant Rebate Applied
+                      </span>
+                      <span className="font-mono tabular-nums">-₹{issuedPass.discountAmount}</span>
+                    </div>
+                  )}
+
+                  <PassActionStrip
+                    isDark={isDark}
+                    copyLabel="Copy ID"
+                    copyValue={issuedPass.ticketId}
+                    copyToastMessage={`UTS Pass ${issuedPass.ticketId} copied to clipboard`}
+                    whatsappText={[
+                      '*IRCTC UTS Digital Pass*',
+                      `Pass ID: ${issuedPass.ticketId} (${issuedPass.kind === 'PLATFORM' ? 'Platform Ticket' : 'Unreserved II-Class'})`,
+                      issuedPass.kind === 'PLATFORM'
+                        ? `Station: ${issuedPass.stationName} (${issuedPass.stationCode})`
+                        : `Route: ${issuedPass.stationCode} → ${issuedPass.destinationCode}`,
+                      `Passengers: ${issuedPass.passengers} · Paid: ₹${issuedPass.finalFare}`,
+                      `Valid Till: ${issuedPass.validTill}`,
+                    ].join('\n')}
+                    onDownloadIcs={() => {
+                      const fmtIcs = (iso: string) =>
+                        iso.replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z');
+                      const summary =
+                        issuedPass.kind === 'PLATFORM'
+                          ? `IRCTC Platform Pass (${issuedPass.stationCode}) · ${issuedPass.ticketId}`
+                          : `IRCTC UTS (${issuedPass.stationCode} → ${issuedPass.destinationCode}) · ${issuedPass.ticketId}`;
+                      const icsBody = [
+                        'BEGIN:VCALENDAR',
+                        'VERSION:2.0',
+                        'PRODID:-//IRCTC NextGen//UTS Pass//EN',
+                        'BEGIN:VEVENT',
+                        `UID:${issuedPass.ticketId}@irctc-nextgen.in`,
+                        `DTSTAMP:${fmtIcs(issuedPass.issuedIso)}`,
+                        `DTSTART:${fmtIcs(issuedPass.issuedIso)}`,
+                        `DTEND:${fmtIcs(issuedPass.validUntilIso)}`,
+                        `SUMMARY:${summary}`,
+                        `DESCRIPTION:Valid till ${issuedPass.validTill} | Pax: ${issuedPass.passengers} | Fare: INR ${issuedPass.finalFare}`,
+                        'END:VEVENT',
+                        'END:VCALENDAR',
+                      ].join('\r\n');
+                      const blob = new Blob([icsBody], { type: 'text/calendar;charset=utf-8' });
+                      const url = URL.createObjectURL(blob);
+                      const link = document.createElement('a');
+                      link.href = url;
+                      link.download = `${issuedPass.ticketId}.ics`;
+                      document.body.appendChild(link);
+                      link.click();
+                      document.body.removeChild(link);
+                      URL.revokeObjectURL(url);
+                      toast.success('UTS .ics Calendar Pass downloaded');
+                    }}
+                  />
+                </div>
+              </article>
+
+              <div className="no-print flex gap-2.5">
                 <button
                   type="button"
                   onClick={() => setIssuedPass(null)}

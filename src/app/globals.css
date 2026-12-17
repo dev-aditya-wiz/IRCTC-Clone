@@ -656,4 +656,62 @@ html.dark .rail-input-focus:focus-within,
   .rail-track-flow {
     animation: none;
   }
+  .skeleton-shimmer {
+    animation: none !important;
+    background-image: none !important;
+  }
+}
+
+/* ============================================================================
+   THEME-TUNED SKELETON SHIMMER UTILITY
+   ============================================================================ */
+@keyframes skeleton-shimmer-sweep {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.skeleton-shimmer {
+  background-color: #EDE9E0;
+  background-image: linear-gradient(
+    105deg,
+    #EDE9E0 0%,
+    #EDE9E0 35%,
+    #FAF9F6 50%,
+    #EDE9E0 65%,
+    #EDE9E0 100%
+  );
+  background-size: 200% 100%;
+  animation: skeleton-shimmer-sweep 1.6s var(--ease-in-out) infinite;
+}
+
+html.dark .skeleton-shimmer,
+[data-theme="dark"] .skeleton-shimmer {
+  background-color: #162038;
+  background-image: linear-gradient(
+    105deg,
+    #162038 0%,
+    #162038 35%,
+    #243354 50%,
+    #162038 65%,
+    #162038 100%
+  );
+}
+
+/* Tactile Digital Boarding Pass Print Support */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #FFFFFF !important;
+    color: #0F1E3D !important;
+  }
+  .print-pass-target {
+    box-shadow: none !important;
+    break-inside: avoid;
+  }
 }

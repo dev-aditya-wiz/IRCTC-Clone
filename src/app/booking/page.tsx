@@ -331,6 +331,61 @@ function BookingPageContent() {
     });
   };
 
+  // Auto-assign available berths in the same bay for 2+ selected passengers
+  const handleSeatTogether = () => {
+    if (selectedPassengers.length < 2) return;
+
+    const availableSeats = baySeats
+      .filter((s) => s.status === 'AVAILABLE')
+      .sort((a, b) => a.berthNumber - b.berthNumber);
+
+    if (availableSeats.length === 0) {
+      toast.error('No available berths left in this bay to seat together.');
+      return;
+    }
+
+    const berthsPerBay = classCode === '2A' ? 6 : classCode === '1A' ? 4 : 8;
+    const seatsByBay = new Map<number, BaySeatState[]>();
+    for (const seat of availableSeats) {
+      const bayNo = Math.max(1, Math.floor((seat.berthNumber - 1) / berthsPerBay) + 1);
+      const group = seatsByBay.get(bayNo) ?? [];
+      group.push(seat);
+      seatsByBay.set(bayNo, group);
+    }
+
+    const sortedBays = Array.from(seatsByBay.entries()).sort((a, b) => b[1].length - a[1].length);
+    const [bestBayNumber, bestBaySeats] = sortedBays[0];
+    const pool =
+      bestBaySeats.length >= selectedPassengers.length ? [...bestBaySeats] : [...availableSeats];
+
+    const nextAssignments: Record<number, string> = {};
+    const assignedSummaries: string[] = [];
+
+    for (const pax of selectedPassengers) {
+      if (pool.length === 0) break;
+      const prefCode = preferredBerthCode(pax.berthPreference);
+      const prefIdx = prefCode ? pool.findIndex((s) => s.berthType === prefCode) : -1;
+      const chosen = pool.splice(prefIdx >= 0 ? prefIdx : 0, 1)[0];
+      nextAssignments[chosen.berthNumber] = pax.id;
+      assignedSummaries.push(`${chosen.berthNumber} (${chosen.berthType})`);
+    }
+
+    setSelectedAssignments(nextAssignments);
+
+    if (bestBaySeats.length >= selectedPassengers.length) {
+      toast.success(
+        `Seated ${selectedPassengers.length} passengers together in Bay ${bestBayNumber}`,
+        {
+          description: `Coach B4 • Berths ${assignedSummaries.join(', ')}`,
+        }
+      );
+    } else {
+      toast.info('Assigned closest available berths together', {
+        description: `Only ${bestBaySeats.length} seats open in Bay ${bestBayNumber}: ${assignedSummaries.join(', ')}`,
+      });
+    }
+  };
+
   // Step 1: Lock seats atomically via POST /api/bookings/lock (Redis SET NX EX 480 + PG FOR UPDATE SKIP LOCKED)
   const acquireBookingLock = async (): Promise<{ bookingId: string; lockToken: string } | null> => {
     if (selectedPassengers.length === 0) {
@@ -599,7 +654,7 @@ function BookingPageContent() {
           isDark ? 'border-[#E8C166]/15 bg-[#0D1426]/92' : 'border-slate-200/70 bg-white/90'
         )}
       >
-        <div className="mx-auto max-w-[1340px] px-4 sm:px-6 lg:px-8 flex flex-wrap items-center justify-between gap-3">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex flex-wrap items-center justify-between gap-3">
           <ol className="flex flex-wrap items-center gap-1.5 sm:gap-2.5 text-xs sm:text-[13px]">
             {BOOKING_STEPS.map((label, idx) => {
               const stepNo = idx + 1;
@@ -721,7 +776,7 @@ function BookingPageContent() {
       {/* =====================================================================
           MAIN TWO-COLUMN WORKSPACE
          ===================================================================== */}
-      <div className="mx-auto w-full max-w-[1340px] px-4 sm:px-6 lg:px-8 py-7 sm:py-8 flex-1">
+      <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 py-7 sm:py-8 flex-1">
         {/* Page Heading */}
         <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
           <div>
@@ -915,6 +970,8 @@ function BookingPageContent() {
                   baySeats={baySeats}
                   selectedAssignments={selectedAssignments}
                   passengerNamesById={passengerNamesById}
+                  selectedPassengerCount={selectedPassengers.length}
+                  onSeatTogether={handleSeatTogether}
                   onToggleBerth={handleToggleBerth}
                   isDark={isDark}
                 />
@@ -1553,15 +1610,113 @@ function BookingPageContent() {
   );
 }
 
+function BookingPageSkeleton() {
+  return (
+    <div className="min-h-screen flex flex-col bg-[var(--bg-canvas)] text-[var(--text-primary)]">
+      {/* Navbar Skeleton */}
+      <header className="sticky top-0 z-50 h-16 border-b border-[var(--border-card)] bg-[var(--bg-surface)]">
+        <div className="mx-auto max-w-7xl h-full px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
+          <div className="flex items-center gap-3">
+            <div className="skeleton-shimmer h-9 w-9 rounded-full" />
+            <div className="skeleton-shimmer h-7 w-32 rounded-lg" />
+          </div>
+          <div className="flex items-center gap-2">
+            <div className="skeleton-shimmer h-8 w-24 rounded-full" />
+            <div className="skeleton-shimmer h-8 w-8 rounded-full" />
+          </div>
+        </div>
+      </header>
+
+      {/* Stepper Sub-Bar Skeleton */}
+      <div className="border-b border-[var(--border-card)] bg-[var(--bg-surface)] py-3">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-2">
+            {[1, 2, 3, 4].map((step) => (
+              <div key={step} className="skeleton-shimmer h-7 w-32 rounded-full" />
+            ))}
+          </div>
+          <div className="flex items-center gap-2">
+            <div className="skeleton-shimmer h-7 w-36 rounded-full" />
+            <div className="skeleton-shimmer h-7 w-24 rounded-full" />
+          </div>
+        </div>
+      </div>
+
+      {/* Main Two-Column Workspace Skeleton */}
+      <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 py-7 sm:py-8 flex-1">
+        <div className="mb-6 space-y-2">
+          <div className="skeleton-shimmer h-8 w-80 rounded-lg" />
+          <div className="skeleton-shimmer h-4 w-96 max-w-full rounded" />
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <div className="lg:col-span-8 space-y-6">
+            {/* Saved Passengers Card Skeleton */}
+            <div className="rounded-2xl border border-[var(--border-card)] bg-[var(--bg-surface)] p-5 sm:p-6 space-y-4">
+              <div className="skeleton-shimmer h-5 w-72 rounded" />
+              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-3">
+                {[1, 2, 3, 4, 5].map((i) => (
+                  <div key={i} className="skeleton-shimmer h-[104px] rounded-xl" />
+                ))}
+              </div>
+              <div className="skeleton-shimmer h-7 w-64 rounded-full" />
+            </div>
+
+            {/* Coach Berth Selector Card Skeleton */}
+            <div className="rounded-2xl border border-[var(--border-card)] bg-[var(--bg-surface)] p-5 sm:p-6 space-y-4">
+              <div className="flex items-center justify-between gap-3">
+                <div className="space-y-1.5">
+                  <div className="skeleton-shimmer h-5 w-60 rounded" />
+                  <div className="skeleton-shimmer h-3.5 w-48 rounded" />
+                </div>
+                <div className="skeleton-shimmer h-7 w-44 rounded-full" />
+              </div>
+              <div className="skeleton-shimmer h-8 w-full rounded-xl" />
+              <div className="skeleton-shimmer h-56 w-full rounded-2xl" />
+            </div>
+
+            {/* Preferences Card Skeleton */}
+            <div className="rounded-2xl border border-[var(--border-card)] bg-[var(--bg-surface)] p-5 sm:p-6 space-y-4">
+              <div className="skeleton-shimmer h-5 w-48 rounded" />
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div className="skeleton-shimmer h-6 w-56 rounded" />
+                <div className="skeleton-shimmer h-6 w-60 rounded" />
+                <div className="skeleton-shimmer h-6 w-64 rounded" />
+                <div className="skeleton-shimmer h-6 w-52 rounded" />
+              </div>
+            </div>
+          </div>
+
+          {/* Sticky Trip Summary Card Skeleton */}
+          <aside className="lg:col-span-4">
+            <div className="rounded-2xl border border-[var(--border-card)] bg-[var(--bg-surface)] p-5 sm:p-6 space-y-4">
+              <div className="skeleton-shimmer h-6 w-32 rounded" />
+              <div className="flex items-center justify-between">
+                <div className="space-y-1.5">
+                  <div className="skeleton-shimmer h-4 w-44 rounded" />
+                  <div className="skeleton-shimmer h-3.5 w-52 rounded" />
+                </div>
+                <div className="skeleton-shimmer h-8 w-8 rounded-lg" />
+              </div>
+              <div className="skeleton-shimmer h-14 w-full rounded-xl" />
+              <div className="skeleton-shimmer h-16 w-full rounded-xl" />
+              <div className="space-y-2.5 pt-2">
+                <div className="skeleton-shimmer h-4 w-full rounded" />
+                <div className="skeleton-shimmer h-4 w-full rounded" />
+                <div className="skeleton-shimmer h-4 w-full rounded" />
+              </div>
+              <div className="skeleton-shimmer h-12 w-full rounded-xl" />
+            </div>
+          </aside>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export default function BookingPage() {
   return (
-    <Suspense
-      fallback={
-        <div className="min-h-screen bg-[#FAF9F6] dark:bg-[#0B1120] flex items-center justify-center text-sm font-semibold text-slate-500">
-          Loading 1-Click Tatkal Booking Engine...
-        </div>
-      }
-    >
+    <Suspense fallback={<BookingPageSkeleton />}>
       <BookingPageContent />
     </Suspense>
   );

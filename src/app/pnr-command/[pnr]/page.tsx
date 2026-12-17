@@ -2,7 +2,7 @@
 
 import React, { Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
-import { useParams, useRouter } from 'next/navigation';
+import { useParams, useRouter, useSearchParams } from 'next/navigation';
 import {
   Activity,
   Building2,
@@ -42,6 +42,7 @@ const HERO_RAILWAY_BACKDROP =
 function PnrCommandContent() {
   const params = useParams<{ pnr: string }>();
   const router = useRouter();
+  const searchParams = useSearchParams();
   const { theme } = useTheme();
   const isDark = theme === 'dark';
 
@@ -54,6 +55,14 @@ function PnrCommandContent() {
   const [heroImgError, setHeroImgError] = useState<boolean>(false);
   const [passingBtn, setPassingBtn] = useState<{ id: 'pass' | 'ics'; key: number } | null>(null);
   const passTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    if (searchParams.get('madad') === '1') {
+      const frame = window.requestAnimationFrame(() => setRailMadadOpen(true));
+      return () => window.cancelAnimationFrame(frame);
+    }
+    return undefined;
+  }, [searchParams]);
 
   useEffect(() => {
     return () => {
@@ -152,7 +161,7 @@ function PnrCommandContent() {
             : 'bg-[#FAF9F6]/92 border-[#E5E7EB]'
         )}
       >
-        <div className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8 h-12 flex items-center justify-between gap-4">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 h-12 flex items-center justify-between gap-4">
           <nav
             aria-label="PNR Command Center tabs"
             className="flex items-center gap-1 sm:gap-2 h-full overflow-x-auto no-scrollbar"
@@ -293,7 +302,7 @@ function PnrCommandContent() {
         {/* ===================================================================
             6-COLUMN HERO PNR SUMMARY CARD + OFFLINE QR / .ICS BOARDING PASS
            =================================================================== */}
-        <div className="relative z-10 mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8 pt-6 pb-3">
+        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-6 pb-3">
           <section
             aria-label="PNR Hero Summary"
             style={{ animationDelay: '0ms' }}
@@ -604,7 +613,7 @@ function PnrCommandContent() {
       {/* =====================================================================
           MAIN WORKSPACE
          ===================================================================== */}
-      <div className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8 pt-2 pb-8 space-y-5">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-2 pb-8 space-y-5">
         {/* ===================================================================
             2-COLUMN DASHBOARD (Live Route Timeline | Coach + E-Catering)
            =================================================================== */}
@@ -912,15 +921,132 @@ function PnrCommandContent() {
   );
 }
 
+function PnrCommandSkeleton() {
+  return (
+    <div className="min-h-screen bg-[var(--bg-canvas)] text-[var(--text-primary)]">
+      {/* Navbar Skeleton */}
+      <header className="sticky top-0 z-50 h-16 border-b border-[var(--border-card)] bg-[var(--bg-surface)]">
+        <div className="mx-auto max-w-7xl h-full px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
+          <div className="flex items-center gap-3">
+            <div className="skeleton-shimmer h-9 w-9 rounded-full" />
+            <div className="skeleton-shimmer h-7 w-32 rounded-lg" />
+          </div>
+          <div className="flex items-center gap-2">
+            <div className="skeleton-shimmer h-8 w-8 rounded-full" />
+            <div className="skeleton-shimmer h-8 w-24 rounded-full" />
+          </div>
+        </div>
+      </header>
+
+      {/* Secondary Sub-Bar Skeleton */}
+      <div className="border-b border-[var(--border-card)] bg-[var(--bg-surface)]">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 h-12 flex items-center justify-between gap-4">
+          <div className="flex items-center gap-3">
+            {[1, 2, 3, 4, 5].map((tab) => (
+              <div key={tab} className="skeleton-shimmer h-5 w-24 rounded" />
+            ))}
+          </div>
+          <div className="skeleton-shimmer hidden sm:block h-7 w-32 rounded-full" />
+        </div>
+      </div>
+
+      {/* Hero PNR Summary Card Skeleton */}
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-6 pb-3">
+        <div className="rounded-2xl border border-[var(--border-card)] bg-[var(--bg-surface)] overflow-hidden">
+          <div className="p-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1.8fr_auto_1fr_1fr_0.9fr_1.4fr] gap-4 lg:gap-5 items-center">
+            <div className="space-y-2">
+              <div className="skeleton-shimmer h-3 w-44 rounded" />
+              <div className="skeleton-shimmer h-7 w-52 rounded-md" />
+              <div className="skeleton-shimmer h-4 w-48 rounded" />
+            </div>
+            <div className="skeleton-shimmer h-10 w-11 rounded-lg" />
+            <div className="space-y-1.5">
+              <div className="skeleton-shimmer h-3 w-14 rounded" />
+              <div className="skeleton-shimmer h-5 w-28 rounded" />
+            </div>
+            <div className="space-y-1.5">
+              <div className="skeleton-shimmer h-3 w-16 rounded" />
+              <div className="skeleton-shimmer h-5 w-24 rounded" />
+            </div>
+            <div className="space-y-1.5">
+              <div className="skeleton-shimmer h-3 w-16 rounded" />
+              <div className="skeleton-shimmer h-5 w-24 rounded" />
+            </div>
+            <div className="grid grid-cols-2 gap-3">
+              <div className="skeleton-shimmer h-10 rounded-lg" />
+              <div className="skeleton-shimmer h-10 rounded-lg" />
+            </div>
+          </div>
+          <div className="px-5 py-2.5 border-t border-[var(--border-card)] flex flex-wrap items-center justify-between gap-2">
+            <div className="skeleton-shimmer h-4 w-64 rounded" />
+            <div className="flex gap-2">
+              <div className="skeleton-shimmer h-8 w-36 rounded-lg" />
+              <div className="skeleton-shimmer h-8 w-36 rounded-lg" />
+              <div className="skeleton-shimmer h-8 w-44 rounded-lg" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* 2-Column Dashboard Skeleton */}
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-2 pb-8">
+        <div className="grid grid-cols-1 lg:grid-cols-[360px_minmax(0,1fr)] xl:grid-cols-[390px_minmax(0,1fr)] gap-5 items-start">
+          {/* Live Route Timeline Card Skeleton */}
+          <div className="rounded-2xl border border-[var(--border-card)] bg-[var(--bg-surface)] p-5 space-y-4">
+            <div className="space-y-1.5">
+              <div className="skeleton-shimmer h-3 w-36 rounded" />
+              <div className="skeleton-shimmer h-6 w-44 rounded-md" />
+            </div>
+            <div className="skeleton-shimmer h-16 w-full rounded-xl" />
+            <div className="space-y-4 pt-1">
+              {[1, 2, 3, 4, 5].map((stop) => (
+                <div key={stop} className="flex items-center justify-between gap-3">
+                  <div className="flex items-center gap-3">
+                    <div className="skeleton-shimmer h-4 w-4 rounded-full" />
+                    <div className="space-y-1.5">
+                      <div className="skeleton-shimmer h-4 w-32 rounded" />
+                      <div className="skeleton-shimmer h-3 w-24 rounded" />
+                    </div>
+                  </div>
+                  <div className="skeleton-shimmer h-5 w-16 rounded-full" />
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Right Column: Coach Wayfinding + E-Catering Skeletons */}
+          <div className="space-y-5">
+            <div className="rounded-2xl border border-[var(--border-card)] bg-[var(--bg-surface)] p-5 space-y-4">
+              <div className="flex items-center justify-between">
+                <div className="skeleton-shimmer h-6 w-56 rounded-md" />
+                <div className="skeleton-shimmer h-7 w-28 rounded-full" />
+              </div>
+              <div className="skeleton-shimmer h-28 w-full rounded-xl" />
+              <div className="grid grid-cols-3 gap-3">
+                <div className="skeleton-shimmer h-16 rounded-xl" />
+                <div className="skeleton-shimmer h-16 rounded-xl" />
+                <div className="skeleton-shimmer h-16 rounded-xl" />
+              </div>
+            </div>
+
+            <div className="rounded-2xl border border-[var(--border-card)] bg-[var(--bg-surface)] p-5 space-y-4">
+              <div className="skeleton-shimmer h-6 w-48 rounded-md" />
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div className="skeleton-shimmer h-40 rounded-xl" />
+                <div className="skeleton-shimmer h-40 rounded-xl" />
+                <div className="skeleton-shimmer h-40 rounded-xl" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export default function PnrCommandPage() {
   return (
-    <Suspense
-      fallback={
-        <div className="min-h-screen flex items-center justify-center text-sm font-medium opacity-75">
-          Loading IRCTC Smart PNR Command Center...
-        </div>
-      }
-    >
+    <Suspense fallback={<PnrCommandSkeleton />}>
       <PnrCommandContent />
     </Suspense>
   );

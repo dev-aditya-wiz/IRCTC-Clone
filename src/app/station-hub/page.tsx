@@ -110,6 +110,14 @@ function StationHubContent() {
     setStationCode(initialStation);
   }, [initialStation]);
 
+  useEffect(() => {
+    if (searchParams.get('uts') === '1') {
+      const frame = window.requestAnimationFrame(() => setUtsDrawerOpen(true));
+      return () => window.cancelAnimationFrame(frame);
+    }
+    return undefined;
+  }, [searchParams]);
+
   const fetchBookings = useCallback(async (code: StationCode) => {
     try {
       const res = await fetch(`/api/station-hub/reserve?station=${code}`, {
