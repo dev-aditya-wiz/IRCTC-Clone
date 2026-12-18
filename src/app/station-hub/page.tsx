@@ -203,7 +203,7 @@ function StationHubContent() {
                 isDark ? 'text-[#F8FAFC]' : 'text-[var(--text-primary)]'
               )}
             >
-              IRCTC Station Hub
+              Bharat Rail Station Hub
             </span>
             <span
               className={cn(
@@ -600,7 +600,7 @@ function StationHubContent() {
               Available Services at {selectedStation.name} {selectedStation.code}
             </h2>
             <p className="text-xs sm:text-sm text-[var(--text-muted)] mt-1">
-              Verified IRCTC hospitality amenities, instant confirmation with PNR
+              Verified Bharat Rail hospitality amenities, instant confirmation with PNR
             </p>
           </div>
 
@@ -841,7 +841,7 @@ function StationHubContent() {
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
           <p className="text-center sm:text-left font-medium">
-            IRCTC Verified Partners • 24/7 Assistance • Full Refund Policy • Secure PNR Booking
+            Bharat Rail Verified Partners • 24/7 Assistance • Full Refund Policy • Secure PNR Booking
           </p>
           <div className="flex items-center gap-4 font-medium">
             <Link href="/" className="hover:underline">
@@ -895,7 +895,7 @@ export default function StationHubPage() {
     <Suspense
       fallback={
         <div className="min-h-screen bg-[var(--bg-canvas)] text-[var(--text-primary)] flex items-center justify-center text-sm font-medium">
-          Loading IRCTC Station Hub...
+          Loading Bharat Rail Station Hub...
         </div>
       }
     >

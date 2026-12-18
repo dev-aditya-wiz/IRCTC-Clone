@@ -226,7 +226,7 @@ export const SURAT_ECATERING_MEALS: CateringMealOption[] = [
     name: 'Premium Paneer Biryani Combo',
     price: 170,
     rating: 4.7,
-    vendor: 'IRCTC Express',
+    vendor: 'Bharat Rail Express',
     description: 'Fragrant Basmati Rice with spiced Paneer, Boondi Raita & Fresh Salad.',
     isVeg: true,
   },
@@ -245,20 +245,20 @@ export const SURAT_ECATERING_MEALS: CateringMealOption[] = [
  * Generates an RFC 5545 .ics calendar boarding pass for offline smartphone calendars.
  */
 export function buildBoardingPassIcs(details: PnrCommandDetails): string {
-  const uid = `irctc-pnr-${details.rawPnr}@irctc-nextgen.in`;
+  const uid = `bharat-rail-pnr-${details.rawPnr}@bharatrail.in`;
   const summary = `Train ${details.trainNumber} ${details.trainName} (${details.fromCode} to ${details.toCode})`;
   const description = [
     `PNR: ${details.formattedPnr} (${details.status})`,
     `Passenger: ${details.passengerName}`,
     `Coach: ${details.coach} | Berth: ${details.berth} (${details.berthType})`,
     `Next Halt: ${details.nextHalt} at ${details.nextHaltEta} (${details.platform})`,
-    `Offline Boarding Pass verified by IRCTC NextGen.`,
+    `Offline Boarding Pass verified by Bharat Rail.`,
   ].join('\\n');
 
   return [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
-    'PRODID:-//IRCTC NextGen//Smart PNR Command Center//EN',
+    'PRODID:-//Bharat Rail//Smart PNR Command Center//EN',
     'CALSCALE:GREGORIAN',
     'METHOD:PUBLISH',
     'BEGIN:VEVENT',

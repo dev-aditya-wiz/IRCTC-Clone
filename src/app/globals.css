@@ -110,6 +110,21 @@ html {
   overscroll-behavior: none;
 }
 
+html,
+body {
+  background-color: #F4F7FC;
+  color: #0B1F47;
+}
+
+html.dark,
+html.dark body,
+html[data-theme="dark"],
+html[data-theme="dark"] body {
+  background-color: #060D1F;
+  color: #F8FAFC;
+  color-scheme: dark;
+}
+
 @media (pointer: coarse) {
   input,
   textarea,
@@ -151,14 +166,11 @@ button,
 }
 
 body {
-  background-color: var(--bg-canvas);
   background-image:
     radial-gradient(ellipse 80% 50% at 15% -10%, rgba(29, 91, 255, 0.05), transparent 60%),
     radial-gradient(ellipse 70% 45% at 88% -8%, rgba(249, 115, 22, 0.04), transparent 58%);
   background-repeat: no-repeat;
-  color: var(--text-primary);
   font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
-  transition: background-color 0.28s var(--ease-out), color 0.28s var(--ease-out);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -237,6 +249,12 @@ html.dark .navy-btn,
 }
 .saffron-tatkal-btn:active {
   transform: scale(0.98);
+}
+html.dark .saffron-tatkal-btn.dark-gold-cta,
+[data-theme="dark"] .saffron-tatkal-btn.dark-gold-cta {
+  background: linear-gradient(135deg, #FDE08D 0%, #F5C451 50%, #E0A82E 100%);
+  color: #060D1F;
+  box-shadow: 0 4px 16px rgba(245, 196, 81, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.35);
 }
 
 /* Surface Cards */
@@ -747,4 +765,92 @@ html.dark .skeleton-shimmer,
     box-shadow: none !important;
     break-inside: avoid;
   }
+}
+
+/* ============================================================================
+   LEAFLET RAIL MAP THEME OVERRIDES (LIGHT & DARK PARITY)
+   ============================================================================ */
+.bharat-rail-map .leaflet-container {
+  font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+  background: #E8EEF7;
+}
+
+html.dark .bharat-rail-map .leaflet-container,
+[data-theme="dark"] .bharat-rail-map .leaflet-container {
+  background: #060D1F;
+}
+
+.bharat-rail-map .leaflet-popup-content-wrapper {
+  background: #FFFFFF;
+  color: #0B1F47;
+  border: 1px solid #DCE5F2;
+  border-radius: 14px;
+  box-shadow: 0 14px 34px -6px rgba(11, 37, 89, 0.22);
+  padding: 0;
+}
+
+html.dark .bharat-rail-map .leaflet-popup-content-wrapper,
+[data-theme="dark"] .bharat-rail-map .leaflet-popup-content-wrapper {
+  background: #0E1A33;
+  color: #F8FAFC;
+  border: 1px solid rgba(148, 197, 255, 0.22);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65);
+}
+
+.bharat-rail-map .leaflet-popup-content {
+  margin: 0;
+  min-width: 240px;
+  max-width: 280px;
+}
+
+.bharat-rail-map .leaflet-popup-tip {
+  background: #FFFFFF;
+  border-right: 1px solid #DCE5F2;
+  border-bottom: 1px solid #DCE5F2;
+}
+
+html.dark .bharat-rail-map .leaflet-popup-tip,
+[data-theme="dark"] .bharat-rail-map .leaflet-popup-tip {
+  background: #0E1A33;
+  border-right: 1px solid rgba(148, 197, 255, 0.22);
+  border-bottom: 1px solid rgba(148, 197, 255, 0.22);
+}
+
+.bharat-rail-map .leaflet-popup-close-button {
+  color: #64748B !important;
+  top: 8px !important;
+  right: 8px !important;
+  width: 22px !important;
+  height: 22px !important;
+  line-height: 22px !important;
+  border-radius: 9999px;
+}
+
+html.dark .bharat-rail-map .leaflet-popup-close-button,
+[data-theme="dark"] .bharat-rail-map .leaflet-popup-close-button {
+  color: #94A3B8 !important;
+}
+
+.bharat-rail-map .leaflet-control-attribution {
+  font-size: 10px !important;
+  padding: 2px 8px !important;
+  border-radius: 8px 0 0 0;
+  background: rgba(255, 255, 255, 0.78) !important;
+  color: #435574 !important;
+  backdrop-filter: blur(6px);
+}
+
+html.dark .bharat-rail-map .leaflet-control-attribution,
+[data-theme="dark"] .bharat-rail-map .leaflet-control-attribution {
+  background: rgba(6, 13, 31, 0.78) !important;
+  color: #94A3B8 !important;
+}
+
+.bharat-rail-map .leaflet-control-attribution a {
+  color: inherit !important;
+}
+
+.bharat-rail-div-icon {
+  background: transparent !important;
+  border: none !important;
 }

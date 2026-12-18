@@ -20,6 +20,12 @@ interface AuthContextValue {
     secret: string;
     method: 'password' | 'otp';
   }) => Promise<{ ok: boolean; error?: string }>;
+  register: (params: {
+    fullName: string;
+    email: string;
+    mobile: string;
+    password: string;
+  }) => Promise<{ ok: boolean; error?: string }>;
   logout: () => Promise<void>;
   refreshSession: () => Promise<boolean>;
 }
@@ -30,6 +36,7 @@ const AuthContext = createContext<AuthContextValue>({
   isRefreshing: false,
   lastRefreshedAt: null,
   login: async () => ({ ok: false }),
+  register: async () => ({ ok: false }),
   logout: async () => {},
   refreshSession: async () => false,
 });
@@ -136,6 +143,31 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     []
   );
 
+  const register = useCallback(
+    async (params: { fullName: string; email: string; mobile: string; password: string }) => {
+      try {
+        const res = await fetch('/api/auth/register', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(params),
+        });
+        const data = (await res.json()) as {
+          user?: ClientAuthUser;
+          error?: string;
+        };
+        if (!res.ok || !data.user) {
+          return { ok: false, error: data.error || 'Registration failed.' };
+        }
+        setUser(data.user);
+        setLastRefreshedAt(Date.now());
+        return { ok: true };
+      } catch {
+        return { ok: false, error: 'Network error during registration.' };
+      }
+    },
+    []
+  );
+
   const logout = useCallback(async () => {
     await fetch('/api/auth/logout', { method: 'POST' }).catch(() => {});
     setUser(null);
@@ -150,6 +182,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         isRefreshing,
         lastRefreshedAt,
         login,
+        register,
         logout,
         refreshSession,
       }}

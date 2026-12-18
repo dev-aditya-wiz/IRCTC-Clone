@@ -1,6 +1,6 @@
 {
-  "name": "IRCTC NextGen — Indian Railways Booking & Command Platform",
-  "short_name": "IRCTC NextGen",
+  "name": "Bharat Rail",
+  "short_name": "Bharat Rail",
   "description": "Race-condition-free Tatkal booking, live 72-berth chart vacancy, 1-stop connecting routes, AI travel assistant, PNR command center, and digital boarding pass.",
   "start_url": "/",
   "scope": "/",
@@ -11,22 +11,10 @@
   "categories": ["travel", "navigation", "utilities"],
   "icons": [
     {
-      "src": "/icons/icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any maskable"
-    },
-    {
-      "src": "/icons/icon-512.png",
+      "src": "/brand/bharat-rail-icon.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
-    },
-    {
-      "src": "/icons/icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any"
     }
   ],
   "shortcuts": [
@@ -34,19 +22,19 @@
       "name": "1-Tap Tatkal Booking",
       "short_name": "Tatkal",
       "url": "/booking",
-      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }]
+      "icons": [{ "src": "/brand/bharat-rail-icon.png", "sizes": "512x512", "type": "image/png" }]
     },
     {
       "name": "Digital Boarding Pass",
       "short_name": "Boarding Pass",
       "url": "/pass/4238910452",
-      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }]
+      "icons": [{ "src": "/brand/bharat-rail-icon.png", "sizes": "512x512", "type": "image/png" }]
     },
     {
       "name": "PNR Command Center",
       "short_name": "PNR Live",
       "url": "/pnr-command/4829104821",
-      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }]
+      "icons": [{ "src": "/brand/bharat-rail-icon.png", "sizes": "512x512", "type": "image/png" }]
     }
   ]
 }

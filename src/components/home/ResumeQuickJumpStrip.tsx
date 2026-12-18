@@ -59,10 +59,10 @@ export function ResumeQuickJumpStrip() {
       role="region"
       aria-label="Resume journey and quick actions"
       className={cn(
-        'mt-3 rounded-2xl border px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 transition-colors',
+        'mt-4 rounded-2xl border px-4 py-2.5 backdrop-blur-md flex flex-wrap items-center justify-between gap-3 transition-colors',
         isDark
-          ? 'bg-[#0E1A33]/88 border-[#94C5FF]/20 text-[#F8FAFC]'
-          : 'bg-white border-[#DCE5F2] text-[#0B1F47] shadow-[0_6px_20px_rgba(11,37,89,0.05)]'
+          ? 'bg-[#0E1A33]/85 border-[#94C5FF]/20 text-[#F8FAFC] shadow-[0_10px_28px_rgba(0,0,0,0.40)]'
+          : 'bg-white/88 border-[#DCE5F2] text-[#0B1F47] shadow-[0_6px_20px_rgba(11,37,89,0.05)]'
       )}
     >
       {/* 1. Active Upcoming PNR -> 1-click jump to live coach/platform board */}

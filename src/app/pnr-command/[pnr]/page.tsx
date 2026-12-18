@@ -118,7 +118,7 @@ function PnrCommandContent() {
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = `IRCTC-BoardingPass-${details.rawPnr}.ics`;
+    link.download = `BharatRail-BoardingPass-${details.rawPnr}.ics`;
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);

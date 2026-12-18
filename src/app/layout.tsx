@@ -30,14 +30,18 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "IRCTC NextGen — Indian Railways Booking & Command Platform",
+  title: "Bharat Rail — India's Next-Gen Railway Booking & Command Platform",
   description:
     "Race-condition-free Tatkal booking, live 72-berth chart vacancy, 1-stop connecting routes, PNR command center, e-catering, and station hospitality.",
   manifest: "/manifest.json",
+  icons: {
+    icon: "/brand/bharat-rail-icon.png",
+    apple: "/brand/bharat-rail-icon.png",
+  },
   appleWebApp: {
     capable: true,
     statusBarStyle: "default",
-    title: "IRCTC NextGen",
+    title: "Bharat Rail",
   },
 };
 

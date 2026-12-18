@@ -482,7 +482,7 @@ export const CATERING_ITEMS: ECateringItem[] = [
     name: 'Premium Paneer Biryani Combo',
     price: 170,
     rating: 4.7,
-    vendor: 'IRCTC Express',
+    vendor: 'Bharat Rail Express',
     description: 'Fragrant Basmati Rice cooked with spiced Paneer cubes, Served with Boondi Raita & Salad.',
     image: 'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=400&q=80',
     isPopular: true,

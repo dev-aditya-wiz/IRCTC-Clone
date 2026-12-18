@@ -85,6 +85,28 @@ export interface CoachVacancy {
   totalBerths: number;
 }
 
+export interface RouteStop {
+  stationCode: string;
+  stationName: string;
+  lat: number;
+  lng: number;
+  arrivalTime: string | null;
+  departureTime: string | null;
+  haltMinutes: number;
+  distanceKm: number;
+  platform: string;
+  elapsedFromOrigin: string;
+}
+
+export type LiveTrainDelayState = 'ON_TIME' | 'MINOR_DELAY' | 'DELAYED';
+
+export interface LiveTrainStatus {
+  state: LiveTrainDelayState;
+  delayMinutes: number;
+  reason: string;
+  updatedAgo: string;
+}
+
 export interface ConnectingLeg {
   trainNumber: string;
   trainName: string;
@@ -100,6 +122,8 @@ export interface ConnectingLeg {
   status: string;
   availableBerths: number;
   fare: number;
+  stops?: RouteStop[];
+  liveStatus?: LiveTrainStatus;
 }
 
 export interface ConnectingRoute {

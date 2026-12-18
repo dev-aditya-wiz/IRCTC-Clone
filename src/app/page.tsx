@@ -7,10 +7,9 @@ import { Toaster } from 'sonner';
 import { useTheme } from '@/context/ThemeContext';
 import { useLanguage } from '@/context/LanguageContext';
 import { PremiumNavbar } from '@/components/ui/PremiumNavbar';
-import { IrctcLogo } from '@/components/IrctcLogo';
+import { BharatRailLogo } from '@/components/BharatRailLogo';
 import { HeroTrainScene } from '@/lib/three/HeroTrainScene';
 import { HomeSearchBar } from '@/components/home/HomeSearchBar';
-import { ResumeQuickJumpStrip } from '@/components/home/ResumeQuickJumpStrip';
 import { ServicesShowcase } from '@/components/home/ServicesShowcase';
 import { MobileHomeView } from '@/components/mobile/MobileHomeView';
 
@@ -43,29 +42,25 @@ export default function HomePage() {
       <Toaster richColors position="top-right" theme={isDark ? 'dark' : 'light'} />
       <MobileHomeView />
 
-      <div className="hidden md:flex min-h-screen flex-col text-[var(--text-primary)]">
+      <div className="hidden md:flex min-h-screen flex-col bg-[#F4F7FC] text-[#0B1F47] dark:bg-[#060D1F] dark:text-[#F8FAFC]">
         <PremiumNavbar />
 
-      {/* Asymmetric Hero + Overlapping Floating Search Bar */}
-      <section ref={heroRef} className="relative pt-10 sm:pt-14 pb-10 sm:pb-14 overflow-hidden">
+      {/* Asymmetric Hero + Elevated Glass Search Bar */}
+      <section ref={heroRef} className="relative pt-8 sm:pt-10 pb-6 sm:pb-8 overflow-hidden bg-[#F4F7FC] dark:bg-[#060D1F]">
         <HeroTrainScene isDark={isDark} />
 
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="max-w-xl pt-4 sm:pt-8 pb-10 sm:pb-14">
+          <div className="max-w-xl pt-3 sm:pt-5 pb-8 sm:pb-10">
             <p
               data-hero-enter
-              className={`inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.16em] mb-4 min-h-[18px] ${
-                isDark ? 'text-[#F5C451]' : 'text-[#EA580C]'
-              }`}
+              className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.16em] mb-4 min-h-[18px] text-[#EA580C] dark:text-[#F5C451]"
             >
               {t.heroEyebrow}
             </p>
 
             <h1
               data-hero-enter
-              className={`text-4xl sm:text-5xl lg:text-[54px] font-extrabold tracking-[-0.025em] leading-[1.08] mb-5 min-h-[86px] sm:min-h-[108px] lg:min-h-[118px] ${
-                isDark ? 'text-[#F8FAFC]' : 'text-[var(--text-primary)]'
-              }`}
+              className="text-4xl sm:text-5xl lg:text-[54px] font-extrabold tracking-[-0.025em] leading-[1.08] mb-5 min-h-[86px] sm:min-h-[108px] lg:min-h-[118px] text-[#0B1F47] dark:text-[#F8FAFC]"
             >
               {t.heroTitleLine1}
               <br />
@@ -74,9 +69,7 @@ export default function HomePage() {
 
             <p
               data-hero-enter
-              className={`text-sm sm:text-base leading-relaxed max-w-md min-h-[48px] ${
-                isDark ? 'text-slate-300' : 'text-[var(--text-secondary)]'
-              }`}
+              className="text-sm sm:text-base leading-relaxed max-w-md min-h-[48px] text-[#435574] dark:text-slate-300"
             >
               {t.heroSubtitle}
             </p>
@@ -84,7 +77,6 @@ export default function HomePage() {
 
           <div data-hero-enter>
             <HomeSearchBar />
-            <ResumeQuickJumpStrip />
           </div>
         </div>
       </section>
@@ -95,17 +87,11 @@ export default function HomePage() {
       </div>
 
       {/* Footer */}
-      <footer
-        className={`py-8 border-t ${
-          isDark
-            ? 'bg-[#060D1F] border-[#94C5FF]/15 text-slate-400'
-            : 'bg-white border-[#DCE5F2] text-[#435574]'
-        }`}
-      >
+      <footer className="py-8 border-t bg-white border-[#DCE5F2] text-[#435574] dark:bg-[#060D1F] dark:border-[#94C5FF]/15 dark:text-slate-400">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
           <div className="flex items-center gap-3">
-            <IrctcLogo iconSize={28} layout="horizontal" variant="compact" />
-            <span className="opacity-75">· IRCTC NextGen Platform</span>
+            <BharatRailLogo variant="compact" className="h-8 w-auto" />
+            <span className="opacity-75">· Bharat Rail Platform</span>
           </div>
           <div className="flex flex-wrap items-center gap-5 font-medium">
             <Link href="/trips" className="hover:underline">

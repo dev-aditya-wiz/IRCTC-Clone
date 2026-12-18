@@ -25,6 +25,7 @@ import {
   X,
 } from 'lucide-react';
 import { useTheme } from '@/context/ThemeContext';
+import { BharatRailLogo } from '@/components/BharatRailLogo';
 import { useAuth } from '@/context/AuthContext';
 import { useWallet } from '@/context/WalletContext';
 import {
@@ -210,23 +211,26 @@ export function AccountMenuDrawer({ open, onClose }: AccountMenuDrawerProps) {
             isDark ? 'border-[#E8C166]/15 bg-[#131C31]/70' : 'border-[#E5E7EB] bg-white/85'
           )}
         >
-          <div>
-            <p
-              className={cn(
-                'eyebrow text-[10px]',
-                isDark ? 'text-[#E8C166]' : 'text-[#D97706]'
-              )}
-            >
-              IRCTC NEXTGEN
-            </p>
-            <h2
-              className={cn(
-                'font-display text-base font-bold tracking-tight',
-                isDark ? 'text-[#F8FAFC]' : 'text-[#0F1E3D]'
-              )}
-            >
-              Passenger Hub
-            </h2>
+          <div className="flex items-center gap-2.5">
+            <BharatRailLogo variant="icon" height={28} />
+            <div>
+              <p
+                className={cn(
+                  'eyebrow text-[10px]',
+                  isDark ? 'text-[#E8C166]' : 'text-[#D97706]'
+                )}
+              >
+                BHARAT RAIL
+              </p>
+              <h2
+                className={cn(
+                  'font-display text-base font-bold tracking-tight',
+                  isDark ? 'text-[#F8FAFC]' : 'text-[#0F1E3D]'
+                )}
+              >
+                Passenger Hub
+              </h2>
+            </div>
           </div>
 
           <button
@@ -394,7 +398,7 @@ export function AccountMenuDrawer({ open, onClose }: AccountMenuDrawerProps) {
                     isDark ? 'text-slate-200' : 'text-[#0F1E3D]'
                   )}
                 >
-                  IRCTC R-Wallet
+                  Bharat Rail R-Wallet
                 </span>
               </div>
 

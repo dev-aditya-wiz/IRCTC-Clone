@@ -2,10 +2,34 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
+import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import gsap from 'gsap';
+import {
+  type CoachSharedMaps,
+  createBallastPbrTextures,
+  createCoachPbrTextures,
+  createViaductPbrTextures,
+  createWindshieldTextures,
+} from './vandeBharatTextures';
+import {
+  createBogieAssembly,
+  createContouredWindshieldGeometry,
+  createGangwayAssembly,
+  createLoftedLeadNoseGeometry,
+  createNormalizedCoachGeometry,
+  createOheLatticeMast,
+} from './vandeBharatGeometry';
+
+// Shared vertical grounding stack (zero floating gaps, zero clipping)
+const DECK_TOP_Y = 0.0;
+const BALLAST_TOP_Y = 0.045;
+const SLEEPER_TOP_Y = 0.075;
+const RAIL_TOP_Y = 0.13; // Wheels rest dead-flush on y = 0.13
+const CONTACT_WIRE_Y = RAIL_TOP_Y + 1.585; // 1.715 — exact pantograph collector height
+const CATENARY_WIRE_Y = CONTACT_WIRE_Y + 0.22; // 1.935
 
 function createRadialGlowTexture(innerHex: string, midHex: string): THREE.CanvasTexture {
-  const size = 256;
+  const size = 128;
   const canvas = document.createElement('canvas');
   canvas.width = size;
   canvas.height = size;
@@ -13,7 +37,7 @@ function createRadialGlowTexture(innerHex: string, midHex: string): THREE.Canvas
   if (ctx) {
     const grad = ctx.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
     grad.addColorStop(0, innerHex);
-    grad.addColorStop(0.35, midHex);
+    grad.addColorStop(0.32, midHex);
     grad.addColorStop(1, 'rgba(0,0,0,0)');
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, size, size);
@@ -23,26 +47,29 @@ function createRadialGlowTexture(innerHex: string, midHex: string): THREE.Canvas
   return tex;
 }
 
-function createBeamTexture(): THREE.CanvasTexture {
-  const width = 256;
-  const height = 128;
+function createSoftBeamTexture(): THREE.CanvasTexture {
+  const width = 128;
+  const height = 64;
   const canvas = document.createElement('canvas');
   canvas.width = width;
   canvas.height = height;
   const ctx = canvas.getContext('2d');
   if (ctx) {
-    const horiz = ctx.createLinearGradient(0, 0, width, 0);
-    horiz.addColorStop(0, 'rgba(255, 244, 200, 0.95)');
-    horiz.addColorStop(0.35, 'rgba(253, 224, 130, 0.45)');
-    horiz.addColorStop(1, 'rgba(253, 224, 130, 0)');
+    const horiz = ctx.createLinearGradient(width, 0, 0, 0);
+    horiz.addColorStop(0.0, 'rgba(255, 246, 214, 0.78)');
+    horiz.addColorStop(0.25, 'rgba(253, 224, 130, 0.32)');
+    horiz.addColorStop(0.65, 'rgba(245, 196, 81, 0.08)');
+    horiz.addColorStop(1.0, 'rgba(245, 196, 81, 0)');
     ctx.fillStyle = horiz;
     ctx.fillRect(0, 0, width, height);
 
     ctx.globalCompositeOperation = 'destination-in';
     const vert = ctx.createLinearGradient(0, 0, 0, height);
-    vert.addColorStop(0, 'rgba(0,0,0,0)');
+    vert.addColorStop(0.0, 'rgba(0,0,0,0)');
+    vert.addColorStop(0.35, 'rgba(0,0,0,0.85)');
     vert.addColorStop(0.5, 'rgba(0,0,0,1)');
-    vert.addColorStop(1, 'rgba(0,0,0,0)');
+    vert.addColorStop(0.65, 'rgba(0,0,0,0.85)');
+    vert.addColorStop(1.0, 'rgba(0,0,0,0)');
     ctx.fillStyle = vert;
     ctx.fillRect(0, 0, width, height);
   }
@@ -56,18 +83,95 @@ function seededValue(seed: number): number {
   return x - Math.floor(x);
 }
 
+/** Helper to batch repeated static meshes into a single GPU InstancedMesh draw call */
+function buildInstanced(
+  geo: THREE.BufferGeometry,
+  mat: THREE.Material,
+  positions: Array<[number, number, number]>
+): THREE.InstancedMesh {
+  const mesh = new THREE.InstancedMesh(geo, mat, positions.length);
+  const m = new THREE.Matrix4();
+  for (let i = 0; i < positions.length; i++) {
+    const [x, y, z] = positions[i];
+    m.makeTranslation(x, y, z);
+    mesh.setMatrixAt(i, m);
+  }
+  mesh.instanceMatrix.needsUpdate = true;
+  return mesh;
+}
+
 /**
- * Studio-grade Vande Bharat Express Three.js + GSAP horizon scene
- * with optional local video background (`public/videos/hero-train.mp4`).
+ * Adds sculpted 3D exterior depth to a Vande Bharat coach:
+ * - Ribbed roof HVAC condenser pod + cooling louver slats
+ * - Under-chassis traction inverter, battery box & air-brake reservoirs between bogies
+ * - Raised metallic window brow trim & lower side rubbing rail
  */
-export function HeroTrainScene({ isDark }: { isDark: boolean }) {
+function buildCoachExteriorDepth(
+  length: number,
+  xCenter: number,
+  darkMat: THREE.Material,
+  trimMat: THREE.Material,
+  isLead = false
+): THREE.Group {
+  const detail = new THREE.Group();
+
+  const hvacLen = isLead ? 1.55 : 2.35;
+  const hvacBase = new THREE.Mesh(new THREE.BoxGeometry(hvacLen, 0.055, 0.56), darkMat);
+  hvacBase.position.set(xCenter, 1.032, 0);
+  detail.add(hvacBase);
+
+  const louverCount = isLead ? 5 : 8;
+  const louverPositions: Array<[number, number, number]> = [];
+  for (let i = 0; i < louverCount; i++) {
+    const lx = xCenter - hvacLen * 0.42 + (i / Math.max(1, louverCount - 1)) * (hvacLen * 0.84);
+    louverPositions.push([lx, 1.066, 0]);
+  }
+  detail.add(buildInstanced(new THREE.BoxGeometry(0.06, 0.022, 0.52), trimMat, louverPositions));
+
+  const equipLen = isLead ? 1.1 : 1.32;
+  const equipBox = new THREE.Mesh(new THREE.BoxGeometry(equipLen, 0.125, 0.68), darkMat);
+  equipBox.position.set(xCenter, 0.145, 0);
+  detail.add(equipBox);
+
+  const coverGeo = new THREE.BoxGeometry(equipLen * 0.86, 0.085, 0.025);
+  detail.add(
+    buildInstanced(coverGeo, trimMat, [
+      [xCenter, 0.145, -0.35],
+      [xCenter, 0.145, 0.35],
+    ])
+  );
+
+  const trimLen = isLead ? length * 0.52 : length * 0.94;
+  const trimX = isLead ? xCenter + 0.28 : xCenter;
+  detail.add(
+    buildInstanced(new THREE.BoxGeometry(trimLen, 0.018, 0.018), darkMat, [
+      [trimX, 0.815, -0.494],
+      [trimX, 0.815, 0.494],
+    ])
+  );
+  detail.add(
+    buildInstanced(new THREE.BoxGeometry(trimLen, 0.02, 0.02), trimMat, [
+      [trimX, 0.34, -0.494],
+      [trimX, 0.34, 0.494],
+    ])
+  );
+
+  return detail;
+}
+
+/**
+ * Blended Vande Bharat Express 2.0 Three.js + GSAP hero scene
+ * with instanced viaduct architecture (~20 draw calls vs 360+), fast ImageData PBR maps,
+ * shared standard coach maps, shader pre-compilation before glide, and off-screen pause.
+ */
+export function HeroTrainScene({ isDark }: { isDark?: boolean }) {
   const containerRef = useRef<HTMLDivElement | null>(null);
-  const themeRef = useRef(isDark);
+  const themeRef = useRef(Boolean(isDark));
   const [hasVideo, setHasVideo] = useState(false);
   const [videoFailed, setVideoFailed] = useState(false);
   const [webglReady, setWebglReady] = useState(true);
 
-  themeRef.current = isDark;
+  themeRef.current = Boolean(isDark);
 
   useEffect(() => {
     let active = true;
@@ -106,680 +210,624 @@ export function HeroTrainScene({ isDark }: { isDark: boolean }) {
       return;
     }
 
-    const width = container.clientWidth || window.innerWidth;
-    const height = container.clientHeight || 540;
+    const readDomDark = () =>
+      document.documentElement.classList.contains('dark') ||
+      document.documentElement.getAttribute('data-theme') === 'dark';
+    const initialDark = readDomDark() || themeRef.current;
 
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    const width = container.clientWidth || window.innerWidth;
+    const height = container.clientHeight || 580;
+
+    // Cap DPR at 1.5 for smooth 60fps Retina fill-rate without visual softness
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
     renderer.setSize(width, height, false);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.08;
+    renderer.toneMappingExposure = initialDark ? 0.96 : 1.08;
     renderer.setClearColor(0x000000, 0);
     renderer.domElement.style.width = '100%';
     renderer.domElement.style.height = '100%';
     renderer.domElement.style.display = 'block';
     container.appendChild(renderer.domElement);
 
+    const maxAniso = Math.min(4, renderer.capabilities?.getMaxAnisotropy?.() ?? 4);
+
     const scene = new THREE.Scene();
-    scene.fog = new THREE.FogExp2(themeRef.current ? 0x0b1120 : 0xfaf9f6, 0.022);
 
-    const camera = new THREE.PerspectiveCamera(36, width / height, 0.1, 160);
-    camera.position.set(-1.5, 1.8, 17.5);
-    camera.lookAt(2.2, 0.6, 0);
+    // PMREM environment reflections tuned for crisp metallic coach depth
+    const pmremGenerator = new THREE.PMREMGenerator(renderer);
+    const roomEnvironment = new RoomEnvironment();
+    const envRenderTarget = pmremGenerator.fromScene(roomEnvironment, 0.04);
+    scene.environment = envRenderTarget.texture;
+    scene.environmentIntensity = initialDark ? 0.56 : 1.02;
+    roomEnvironment.dispose();
+    pmremGenerator.dispose();
 
-    // Lighting
-    const hemiLight = new THREE.HemisphereLight(0xfff4d6, 0x334155, 1.3);
+    const getAdaptiveFov = (aspect: number) => (aspect < 1.6 ? 40 : aspect < 1.9 ? 36 : 34);
+    const initialAspect = width / height;
+    const camera = new THREE.PerspectiveCamera(getAdaptiveFov(initialAspect), initialAspect, 0.1, 160);
+    const baseCamPos = { x: -1.85, y: 1.12, z: 12.8 };
+    const baseLookAt = { x: 0.95, y: -0.68, z: 0 };
+    camera.position.set(baseCamPos.x, baseCamPos.y, baseCamPos.z);
+    camera.lookAt(baseLookAt.x, baseLookAt.y, baseLookAt.z);
+
+    const hemiLight = new THREE.HemisphereLight(
+      initialDark ? 0x26446e : 0xdbeafe,
+      initialDark ? 0x070d1a : 0x3f4e45,
+      initialDark ? 0.64 : 1.15
+    );
     scene.add(hemiLight);
 
-    const sunLight = new THREE.DirectionalLight(0xffe7b3, 2.4);
-    sunLight.position.set(14, 9, 8);
+    const sunLight = new THREE.DirectionalLight(
+      initialDark ? 0x9ec5f5 : 0xfff6e5,
+      initialDark ? 0.88 : 2.35
+    );
+    sunLight.position.set(14, 12, 10);
     scene.add(sunLight);
 
-    const rimLight = new THREE.DirectionalLight(0x93c5fd, 0.9);
-    rimLight.position.set(-10, 5, -6);
+    const rimLight = new THREE.DirectionalLight(
+      initialDark ? 0x7dd3fc : 0xbae6fd,
+      initialDark ? 1.15 : 0.85
+    );
+    rimLight.position.set(-10, 6, -7);
     scene.add(rimLight);
 
-    const headlampLight = new THREE.PointLight(0xfde68a, 40, 14, 2);
+    const headlampLight = new THREE.PointLight(0xfde68a, initialDark ? 24 : 6, 12, 2);
     scene.add(headlampLight);
 
-    // Sky atmospheric shader plane
-    const skyUniforms = {
-      uTopColor: { value: new THREE.Color(themeRef.current ? 0x0b1120 : 0xfaf9f6) },
-      uMidColor: { value: new THREE.Color(themeRef.current ? 0x131e38 : 0xfbf3df) },
-      uHorizonColor: { value: new THREE.Color(themeRef.current ? 0x262642 : 0xf4e0ba) },
-      uSunColor: { value: new THREE.Color(themeRef.current ? 0xe8c166 : 0xfff7d6) },
-      uSunIntensity: { value: themeRef.current ? 0.42 : 0.92 },
-    };
-
-    const skyMat = new THREE.ShaderMaterial({
-      uniforms: skyUniforms,
-      depthWrite: false,
-      vertexShader: `
-        varying vec2 vUv;
-        void main() {
-          vUv = uv;
-          gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
-        }
-      `,
-      fragmentShader: `
-        uniform vec3 uTopColor;
-        uniform vec3 uMidColor;
-        uniform vec3 uHorizonColor;
-        uniform vec3 uSunColor;
-        uniform float uSunIntensity;
-        varying vec2 vUv;
-        void main() {
-          float h = clamp(vUv.y, 0.0, 1.0);
-          vec3 col = mix(uHorizonColor, uMidColor, smoothstep(0.15, 0.58, h));
-          col = mix(col, uTopColor, smoothstep(0.55, 0.98, h));
-          vec2 sunUv = vec2(0.74, 0.70);
-          float d = distance(vUv * vec2(2.29, 1.0), sunUv * vec2(2.29, 1.0));
-          float halo = exp(-d * 4.8) * uSunIntensity;
-          float disc = smoothstep(0.088, 0.072, d) * uSunIntensity;
-          col = mix(col, uSunColor, clamp(halo * 0.55 + disc * 0.85, 0.0, 1.0));
-          gl_FragColor = vec4(col, 1.0);
-        }
-      `,
-    });
-    const skyPlane = new THREE.Mesh(new THREE.PlaneGeometry(78, 34), skyMat);
-    skyPlane.position.set(2, 2, -26);
-    scene.add(skyPlane);
-
-    // Night starfield (visible in Dark Mode)
-    const starCount = 90;
-    const starPositions = new Float32Array(starCount * 3);
-    for (let i = 0; i < starCount; i++) {
-      starPositions[i * 3] = -14 + seededValue(i * 3 + 1) * 34;
-      starPositions[i * 3 + 1] = 1.6 + seededValue(i * 3 + 2) * 8.5;
-      starPositions[i * 3 + 2] = -22 - seededValue(i * 3 + 3) * 2;
-    }
-    const starGeo = new THREE.BufferGeometry();
-    starGeo.setAttribute('position', new THREE.Float32BufferAttribute(starPositions, 3));
-    const starMat = new THREE.PointsMaterial({
-      color: 0xf8fafc,
-      size: 0.12,
-      transparent: true,
-      opacity: themeRef.current ? 0.65 : 0,
-      depthWrite: false,
-    });
-    const stars = new THREE.Points(starGeo, starMat);
-    scene.add(stars);
-
-    // Layered misty mountain ridges
-    const createMountainRidge = (
-      points: Array<[number, number]>,
-      zPos: number,
-      colorHex: number,
-      opacity: number
-    ) => {
-      const shape = new THREE.Shape();
-      shape.moveTo(points[0][0], -6);
-      for (const [px, py] of points) {
-        shape.lineTo(px, py);
-      }
-      shape.lineTo(points[points.length - 1][0], -6);
-      shape.closePath();
-
-      const geo = new THREE.ExtrudeGeometry(shape, { depth: 0.4, bevelEnabled: false });
-      const mat = new THREE.MeshStandardMaterial({
-        color: colorHex,
-        roughness: 0.95,
-        metalness: 0.02,
-        transparent: true,
-        opacity,
-      });
-      const mesh = new THREE.Mesh(geo, mat);
-      mesh.position.set(0, 0, zPos);
-      return { mesh, mat };
-    };
-
-    const farMountains = createMountainRidge(
-      [
-        [-22, 0.2],
-        [-12, 2.2],
-        [-5, 1.3],
-        [2, 3.3],
-        [9, 1.9],
-        [16, 3.6],
-        [24, 1.8],
-        [30, 2.4],
-      ],
-      -18,
-      themeRef.current ? 0x1d2948 : 0xd5decb,
-      0.86
-    );
-    scene.add(farMountains.mesh);
-
-    const midMountains = createMountainRidge(
-      [
-        [-22, -0.4],
-        [-10, 1.4],
-        [-3, 0.6],
-        [4, 2.2],
-        [11, 1.0],
-        [18, 2.5],
-        [27, 1.1],
-      ],
-      -12,
-      themeRef.current ? 0x15203b : 0x9cb59f,
-      0.92
-    );
-    scene.add(midMountains.mesh);
-
-    // Reflective valley lagoon plane
-    const waterMat = new THREE.MeshStandardMaterial({
-      color: themeRef.current ? 0x121f3b : 0xb8ccc1,
-      roughness: 0.2,
-      metalness: 0.55,
-      emissive: themeRef.current ? 0x1a1520 : 0x3a3222,
-      emissiveIntensity: 0.16,
-    });
-    const waterPlane = new THREE.Mesh(new THREE.PlaneGeometry(70, 18), waterMat);
-    waterPlane.rotation.x = -Math.PI / 2;
-    waterPlane.position.set(2, -2.35, -8);
-    scene.add(waterPlane);
-
-    // Golden sun reflection shimmer on water
-    const shimmerTex = createGlowPlaneTexture(themeRef.current);
-    const shimmerMat = new THREE.MeshBasicMaterial({
-      map: shimmerTex,
-      transparent: true,
-      opacity: themeRef.current ? 0.36 : 0.48,
-      blending: THREE.AdditiveBlending,
-      depthWrite: false,
-    });
-    const waterShimmer = new THREE.Mesh(new THREE.PlaneGeometry(14, 3.2), shimmerMat);
-    waterShimmer.rotation.x = -Math.PI / 2;
-    waterShimmer.position.set(7.5, -2.33, -7);
-    scene.add(waterShimmer);
-
-    // Elevated Viaduct World Group (tilted subtly toward right horizon for dynamic perspective)
+    // =========================================================================
+    // INSTANCED GROUNDED ELEVATED VIADUCT (~20 draw calls total, zero float)
+    // =========================================================================
     const viaductGroup = new THREE.Group();
-    viaductGroup.position.set(1.3, -0.25, 0);
-    viaductGroup.rotation.set(0.05, -0.22, 0.085);
+    viaductGroup.position.set(1.55, -0.38, 0);
+    viaductGroup.rotation.set(0.032, -0.22, 0.042);
     scene.add(viaductGroup);
 
-    const stoneMat = new THREE.MeshStandardMaterial({
-      color: themeRef.current ? 0x26324d : 0x938270,
-      roughness: 0.85,
-      metalness: 0.1,
-    });
-    const railSteelMat = new THREE.MeshStandardMaterial({
-      color: themeRef.current ? 0x94a3b8 : 0x475569,
-      roughness: 0.3,
-      metalness: 0.85,
+    const viaductTextures = createViaductPbrTextures(maxAniso);
+    const ballastTextures = createBallastPbrTextures(maxAniso);
+
+    const concreteMat = new THREE.MeshStandardMaterial({
+      color: initialDark ? 0x22324d : 0x949fae,
+      map: viaductTextures.map,
+      roughnessMap: viaductTextures.roughnessMap,
+      bumpMap: viaductTextures.bumpMap,
+      bumpScale: 0.058,
+      roughness: 0.93,
+      metalness: 0.05,
+      envMapIntensity: initialDark ? 0.24 : 0.38,
     });
 
-    // Viaduct deck
-    const deck = new THREE.Mesh(new THREE.BoxGeometry(44, 0.34, 1.5), stoneMat);
-    deck.position.set(4, -0.18, 0);
+    const concreteTrimMat = new THREE.MeshStandardMaterial({
+      color: initialDark ? 0x2d4163 : 0xaab4c2,
+      map: viaductTextures.map,
+      roughnessMap: viaductTextures.roughnessMap,
+      bumpMap: viaductTextures.bumpMap,
+      bumpScale: 0.045,
+      roughness: 0.88,
+      metalness: 0.06,
+      envMapIntensity: initialDark ? 0.28 : 0.42,
+    });
+
+    const concreteShadowMat = new THREE.MeshStandardMaterial({
+      color: initialDark ? 0x141f33 : 0x677282,
+      map: viaductTextures.map,
+      roughnessMap: viaductTextures.roughnessMap,
+      bumpMap: viaductTextures.bumpMap,
+      bumpScale: 0.05,
+      roughness: 0.96,
+      metalness: 0.04,
+      envMapIntensity: 0.16,
+    });
+
+    const ballastMat = new THREE.MeshStandardMaterial({
+      color: initialDark ? 0x1a2232 : 0x63666c,
+      map: ballastTextures.map,
+      roughnessMap: ballastTextures.roughnessMap,
+      bumpMap: ballastTextures.bumpMap,
+      bumpScale: 0.042,
+      roughness: 0.96,
+      metalness: 0.04,
+      envMapIntensity: 0.18,
+    });
+
+    const sleeperMat = new THREE.MeshStandardMaterial({
+      color: initialDark ? 0x1e293b : 0x565c66,
+      roughness: 0.92,
+      metalness: 0.06,
+    });
+
+    const railSteelMat = new THREE.MeshStandardMaterial({
+      color: initialDark ? 0x94a3b8 : 0x64748b,
+      roughness: 0.24,
+      metalness: 0.92,
+      envMapIntensity: initialDark ? 1.0 : 1.3,
+    });
+
+    const insulatorMat = new THREE.MeshStandardMaterial({
+      color: 0x9a3412,
+      roughness: 0.28,
+      metalness: 0.15,
+    });
+
+    const spanLen = 58;
+    const spanCenterX = 5;
+
+    // 1. Precast Box-Girder Deck, Cornice & Stiffener Ribs
+    const deck = new THREE.Mesh(new THREE.BoxGeometry(spanLen, 0.36, 1.96), concreteMat);
+    deck.position.set(spanCenterX, DECK_TOP_Y - 0.18, 0);
     viaductGroup.add(deck);
 
-    // Steel rails
-    for (const rz of [-0.32, 0.32]) {
-      const rail = new THREE.Mesh(new THREE.BoxGeometry(44, 0.06, 0.06), railSteelMat);
-      rail.position.set(4, 0.02, rz);
-      viaductGroup.add(rail);
-    }
+    const underGirder = new THREE.Mesh(new THREE.BoxGeometry(spanLen, 0.24, 1.36), concreteShadowMat);
+    underGirder.position.set(spanCenterX, DECK_TOP_Y - 0.47, 0);
+    viaductGroup.add(underGirder);
 
-    // Viaduct piers
-    const pierGeo = new THREE.BoxGeometry(0.65, 5.2, 1.25);
-    for (let px = -12; px <= 20; px += 3.6) {
-      const pier = new THREE.Mesh(pierGeo, stoneMat);
-      pier.position.set(px, -2.8, 0);
-      viaductGroup.add(pier);
-    }
-
-    // Overhead catenary masts & wire
-    const mastGeo = new THREE.BoxGeometry(0.07, 1.85, 0.07);
-    const catenaryMat = new THREE.LineBasicMaterial({
-      color: themeRef.current ? 0xe8c166 : 0x475569,
-      transparent: true,
-      opacity: 0.45,
-    });
-    for (let mx = -10; mx <= 20; mx += 5.0) {
-      const mast = new THREE.Mesh(mastGeo, railSteelMat);
-      mast.position.set(mx, 0.92, -0.68);
-      viaductGroup.add(mast);
-      const arm = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.05, 0.78), railSteelMat);
-      arm.position.set(mx, 1.68, -0.32);
-      viaductGroup.add(arm);
-    }
-    const wireGeo = new THREE.BufferGeometry().setAttribute(
-      'position',
-      new THREE.Float32BufferAttribute([-18, 1.58, 0, 26, 1.58, 0], 3)
+    viaductGroup.add(
+      buildInstanced(new THREE.BoxGeometry(spanLen, 0.065, 0.09), concreteTrimMat, [
+        [spanCenterX, DECK_TOP_Y - 0.02, -1.01],
+        [spanCenterX, DECK_TOP_Y - 0.02, 1.01],
+      ])
     );
-    const contactWire = new THREE.Line(wireGeo, catenaryMat);
-    viaductGroup.add(contactWire);
+    viaductGroup.add(
+      buildInstanced(new THREE.BoxGeometry(spanLen, 0.055, 0.07), concreteShadowMat, [
+        [spanCenterX, DECK_TOP_Y - 0.34, -0.9898],
+        [spanCenterX, DECK_TOP_Y - 0.34, 0.9898],
+      ])
+    );
+
+    const ribPositions: Array<[number, number, number]> = [];
+    const postPositions: Array<[number, number, number]> = [];
+    for (let rx = -21; rx <= 31; rx += 1.4) {
+      ribPositions.push([rx, DECK_TOP_Y - 0.18, 0.99]);
+      postPositions.push([rx, DECK_TOP_Y + 0.26, 0.93]);
+    }
+    viaductGroup.add(buildInstanced(new THREE.BoxGeometry(0.11, 0.28, 0.06), concreteTrimMat, ribPositions));
+    viaductGroup.add(buildInstanced(new THREE.BoxGeometry(0.028, 0.27, 0.028), railSteelMat, postPositions));
+
+    viaductGroup.add(
+      buildInstanced(new THREE.BoxGeometry(spanLen, 0.018, 0.02), railSteelMat, [
+        [spanCenterX, DECK_TOP_Y + 0.28, 0.93],
+        [spanCenterX, DECK_TOP_Y + 0.39, 0.93],
+      ])
+    );
+
+    viaductGroup.add(
+      buildInstanced(new THREE.BoxGeometry(spanLen, 0.16, 0.14), concreteTrimMat, [
+        [spanCenterX, DECK_TOP_Y + 0.06, -0.9],
+        [spanCenterX, DECK_TOP_Y + 0.06, 0.9],
+      ])
+    );
+
+    // 2. Crushed granite ballast bed
+    const ballast = new THREE.Mesh(new THREE.BoxGeometry(spanLen, 0.055, 1.24), ballastMat);
+    ballast.position.set(spanCenterX, DECK_TOP_Y + 0.0175, 0);
+    viaductGroup.add(ballast);
+
+    // 3. Instanced concrete sleepers (123 sleepers -> 1 draw call)
+    const sleeperPositions: Array<[number, number, number]> = [];
+    for (let sx = -22; sx <= 32; sx += 0.44) {
+      sleeperPositions.push([sx, SLEEPER_TOP_Y - 0.0225, 0]);
+    }
+    viaductGroup.add(buildInstanced(new THREE.BoxGeometry(0.13, 0.045, 0.9), sleeperMat, sleeperPositions));
+
+    // 4. Twin brushed-steel rails
+    viaductGroup.add(
+      buildInstanced(new THREE.BoxGeometry(spanLen, 0.057, 0.055), railSteelMat, [
+        [spanCenterX, RAIL_TOP_Y - 0.0285, -0.32],
+        [spanCenterX, RAIL_TOP_Y - 0.0285, 0.32],
+      ])
+    );
+
+    // 5. Instanced Fluted Hammerhead Viaduct Piers (156 meshes -> 7 draw calls)
+    const bearingPositions: Array<[number, number, number]> = [];
+    const capTopPositions: Array<[number, number, number]> = [];
+    const capLowerPositions: Array<[number, number, number]> = [];
+    const pierCorePositions: Array<[number, number, number]> = [];
+    const pilasterPositions: Array<[number, number, number]> = [];
+    const collarPositions: Array<[number, number, number]> = [];
+    const scupperPositions: Array<[number, number, number]> = [];
+
+    for (let px = -19; px <= 31; px += 4.2) {
+      bearingPositions.push([px - 0.36, DECK_TOP_Y - 0.62, 0], [px + 0.36, DECK_TOP_Y - 0.62, 0]);
+      capTopPositions.push([px, DECK_TOP_Y - 0.78, 0]);
+      capLowerPositions.push([px, DECK_TOP_Y - 1.02, 0]);
+      pierCorePositions.push([px, DECK_TOP_Y - 9.85, 0]);
+      pilasterPositions.push(
+        [px - 0.34, DECK_TOP_Y - 9.85, -0.58],
+        [px - 0.34, DECK_TOP_Y - 9.85, 0.58],
+        [px + 0.34, DECK_TOP_Y - 9.85, -0.58],
+        [px + 0.34, DECK_TOP_Y - 9.85, 0.58]
+      );
+      collarPositions.push(
+        [px, DECK_TOP_Y - 2.4, 0],
+        [px, DECK_TOP_Y - 4.8, 0],
+        [px, DECK_TOP_Y - 7.2, 0]
+      );
+      scupperPositions.push([px + 1.1, DECK_TOP_Y - 0.44, 0.86]);
+    }
+
+    viaductGroup.add(buildInstanced(new THREE.BoxGeometry(0.32, 0.1, 0.34), concreteShadowMat, bearingPositions));
+    viaductGroup.add(buildInstanced(new THREE.BoxGeometry(1.48, 0.24, 1.72), concreteTrimMat, capTopPositions));
+    viaductGroup.add(buildInstanced(new THREE.BoxGeometry(1.16, 0.28, 1.48), concreteMat, capLowerPositions));
+    viaductGroup.add(buildInstanced(new THREE.BoxGeometry(0.76, 17.5, 1.24), concreteShadowMat, pierCorePositions));
+    viaductGroup.add(buildInstanced(new THREE.BoxGeometry(0.18, 17.5, 0.16), concreteMat, pilasterPositions));
+    viaductGroup.add(buildInstanced(new THREE.BoxGeometry(0.92, 0.13, 1.42), concreteTrimMat, collarPositions));
+    viaductGroup.add(buildInstanced(new THREE.CylinderGeometry(0.035, 0.035, 0.26, 8), railSteelMat, scupperPositions));
+
+    // 6. Grounded OHE Lattice Masts & Dual Catenary Wires
+    const catenaryMat = new THREE.LineBasicMaterial({
+      color: initialDark ? 0x94a3b8 : 0x475569,
+      transparent: true,
+      opacity: initialDark ? 0.36 : 0.45,
+    });
+    for (let mx = -14; mx <= 28; mx += 6.0) {
+      const mast = createOheLatticeMast(railSteelMat, insulatorMat, concreteTrimMat);
+      mast.position.set(mx, DECK_TOP_Y, -0.96);
+      viaductGroup.add(mast);
+    }
+    const contactWireGeo = new THREE.BufferGeometry().setAttribute(
+      'position',
+      new THREE.Float32BufferAttribute([-24, CONTACT_WIRE_Y, 0, 34, CONTACT_WIRE_Y, 0], 3)
+    );
+    const catenaryWireGeo = new THREE.BufferGeometry().setAttribute(
+      'position',
+      new THREE.Float32BufferAttribute([-24, CATENARY_WIRE_Y, 0, 34, CATENARY_WIRE_Y, 0], 3)
+    );
+    viaductGroup.add(new THREE.Line(contactWireGeo, catenaryMat));
+    viaductGroup.add(new THREE.Line(catenaryWireGeo, catenaryMat));
 
     // =========================================================================
-    // VANDE BHARAT EXPRESS 2.0 — SCULPTED 3D RAKE (+ AUTO GLB LOADER HOOK)
+    // VANDE BHARAT EXPRESS 2.0 — SCULPTED 3D DEPTH, SHARED PBR MAPS, ZERO FLOAT
     // =========================================================================
     const trainGroup = new THREE.Group();
+    trainGroup.position.set(reducedMotion ? 0.72 : 14.8, RAIL_TOP_Y, 0);
     viaductGroup.add(trainGroup);
 
     const proceduralRake = new THREE.Group();
     trainGroup.add(proceduralRake);
 
-    // Metallic Pearl-White / Silver Fuselage
-    const fuselageMat = new THREE.MeshPhysicalMaterial({
-      color: themeRef.current ? 0xe2e8f0 : 0xf8fafc,
-      roughness: 0.18,
-      metalness: 0.42,
-      clearcoat: 0.92,
+    const hardwareDarkMat = new THREE.MeshStandardMaterial({
+      color: 0x162032,
+      roughness: 0.42,
+      metalness: 0.68,
+      envMapIntensity: 0.95,
+    });
+
+    const brushedTrimMat = new THREE.MeshStandardMaterial({
+      color: 0xb8c4d4,
+      roughness: 0.26,
+      metalness: 0.88,
+      envMapIntensity: 1.35,
+    });
+
+    const gangwayRubberMat = new THREE.MeshStandardMaterial({
+      color: 0x0f172a,
+      roughness: 0.9,
+      metalness: 0.08,
+    });
+
+    const wheelSteelMat = new THREE.MeshStandardMaterial({
+      color: 0x64748b,
+      roughness: 0.26,
+      metalness: 0.9,
+      envMapIntensity: 1.25,
+    });
+
+    const brakeDiscMat = new THREE.MeshStandardMaterial({
+      color: 0xcbd5e1,
+      roughness: 0.2,
+      metalness: 0.94,
+      envMapIntensity: 1.4,
+    });
+
+    const saffronAccentMat = new THREE.MeshPhysicalMaterial({
+      color: 0xea580c,
+      emissive: initialDark ? 0x9a3412 : 0x7c2d12,
+      emissiveIntensity: initialDark ? 0.14 : 0.04,
+      roughness: 0.22,
+      metalness: 0.38,
+      clearcoat: 0.9,
       clearcoatRoughness: 0.1,
     });
 
-    // Iconic Vande Bharat 2.0 Saffron-Orange Livery Accent
-    const saffronLiveryMat = new THREE.MeshPhysicalMaterial({
-      color: 0xea580c,
-      emissive: themeRef.current ? 0xc2410c : 0x9a3412,
-      emissiveIntensity: themeRef.current ? 0.28 : 0.08,
-      roughness: 0.24,
-      metalness: 0.35,
-      clearcoat: 0.8,
-    });
-
-    // Secondary Royal Cobalt / Gold Lower Trim Stripe
-    const stripeMat = new THREE.MeshStandardMaterial({
-      color: themeRef.current ? 0xe8c166 : 0x0b2559,
-      emissive: themeRef.current ? 0xd4a338 : 0x0b2559,
-      emissiveIntensity: themeRef.current ? 0.28 : 0.1,
-      roughness: 0.28,
-      metalness: 0.55,
-    });
-
-    // Continuous Smoked Panoramic Window Band (dark tinted glass)
-    const windowBandMat = new THREE.MeshPhysicalMaterial({
-      color: 0x091326,
-      roughness: 0.06,
-      metalness: 0.25,
-      clearcoat: 1.0,
-      clearcoatRoughness: 0.05,
-    });
-
-    // Soft Warm Interior Cabin Glow behind the panoramic glass
-    const cabinWindowMat = new THREE.MeshStandardMaterial({
-      color: themeRef.current ? 0xfde68a : 0x1e3a5f,
-      emissive: themeRef.current ? 0xfbbf24 : 0x93c5fd,
-      emissiveIntensity: themeRef.current ? 1.15 : 0.28,
-      roughness: 0.2,
-      metalness: 0.15,
-    });
-
-    // Gloss Black Cockpit Visor & Aerodynamic Nose Mask
-    const windshieldMat = new THREE.MeshPhysicalMaterial({
-      color: 0x050914,
-      roughness: 0.05,
-      metalness: 0.35,
-      clearcoat: 1.0,
-    });
-
-    // Charcoal Undercarriage Skirts, Roof Fairing & Vestibule Bellows
-    const skirtMat = new THREE.MeshStandardMaterial({
-      color: 0x1e293b,
-      roughness: 0.58,
-      metalness: 0.45,
-    });
-
-    const wheelMat = new THREE.MeshStandardMaterial({
-      color: 0x334155,
-      roughness: 0.35,
-      metalness: 0.85,
-    });
-
-    // Crisp White-Gold LED DRL Headlights
     const drlMat = new THREE.MeshStandardMaterial({
       color: 0xffffff,
       emissive: 0xfffbeb,
-      emissiveIntensity: 3.2,
+      emissiveIntensity: initialDark ? 2.6 : 2.2,
       roughness: 0.1,
     });
 
-    // 1. Sculpted Aerodynamic Vande Bharat Driving Trailer Nose Coach (facing -X)
-    const noseShape = new THREE.Shape();
-    noseShape.moveTo(-2.72, 0.18);
-    noseShape.bezierCurveTo(-2.68, 0.46, -2.18, 0.82, -1.25, 0.94);
-    noseShape.lineTo(1.85, 0.94);
-    noseShape.lineTo(1.85, 0.12);
-    noseShape.lineTo(-2.52, 0.12);
-    noseShape.quadraticCurveTo(-2.74, 0.12, -2.72, 0.18);
+    const coachShellMaterials: THREE.MeshPhysicalMaterial[] = [];
+    const spinningWheelsets: THREE.Object3D[] = [];
 
-    const noseGeo = new THREE.ExtrudeGeometry(noseShape, {
-      depth: 0.86,
-      bevelEnabled: true,
-      bevelThickness: 0.08,
-      bevelSize: 0.06,
-      bevelSegments: 6,
-      curveSegments: 24,
+    // 1. Lead Driving Trailer Coach (`C1`)
+    const leadTextures = createCoachPbrTextures('C1', maxAniso, { isLead: true });
+    const leadShellMat = new THREE.MeshPhysicalMaterial({
+      color: initialDark ? 0xcad6ea : 0xffffff,
+      map: leadTextures.map,
+      roughnessMap: leadTextures.roughnessMap,
+      bumpMap: leadTextures.bumpMap,
+      bumpScale: 0.032,
+      emissive: 0xffffff,
+      emissiveMap: leadTextures.emissiveMap,
+      emissiveIntensity: initialDark ? 1.05 : 0.12,
+      metalness: 0.48,
+      roughness: 0.68,
+      clearcoat: 0.96,
+      clearcoatRoughness: 0.08,
+      envMapIntensity: initialDark ? 0.9 : 1.32,
     });
-    const noseMesh = new THREE.Mesh(noseGeo, fuselageMat);
-    noseMesh.position.set(0, 0.04, -0.43);
-    proceduralRake.add(noseMesh);
+    coachShellMaterials.push(leadShellMat);
 
-    // Sculpted Saffron Aerodynamic Nose Livery Sweep
-    const noseCrownShape = new THREE.Shape();
-    noseCrownShape.moveTo(-2.56, 0.25);
-    noseCrownShape.bezierCurveTo(-2.32, 0.46, -1.85, 0.62, -1.18, 0.64);
-    noseCrownShape.lineTo(1.86, 0.64);
-    noseCrownShape.lineTo(1.86, 0.46);
-    noseCrownShape.lineTo(-1.45, 0.46);
-    noseCrownShape.quadraticCurveTo(-2.22, 0.42, -2.56, 0.25);
-    const noseCrownGeo = new THREE.ExtrudeGeometry(noseCrownShape, {
-      depth: 0.96,
-      bevelEnabled: true,
-      bevelThickness: 0.02,
-      bevelSize: 0.015,
-      bevelSegments: 2,
-      curveSegments: 16,
+    proceduralRake.add(new THREE.Mesh(createLoftedLeadNoseGeometry(), leadShellMat));
+
+    const windshieldTextures = createWindshieldTextures(maxAniso);
+    const windshieldMat = new THREE.MeshPhysicalMaterial({
+      color: 0xffffff,
+      map: windshieldTextures.map,
+      emissive: 0xffffff,
+      emissiveMap: windshieldTextures.emissiveMap,
+      emissiveIntensity: initialDark ? 0.78 : 0.2,
+      roughness: 0.04,
+      metalness: 0.28,
+      clearcoat: 1.0,
+      clearcoatRoughness: 0.04,
+      envMapIntensity: initialDark ? 1.25 : 1.65,
     });
-    const noseCrown = new THREE.Mesh(noseCrownGeo, saffronLiveryMat);
-    noseCrown.position.set(0, -0.09, -0.48);
-    proceduralRake.add(noseCrown);
+    proceduralRake.add(new THREE.Mesh(createContouredWindshieldGeometry(), windshieldMat));
 
-    // Swept Wrap-Around Gloss-Black Vande Bharat Cockpit Visor
-    const visorShape = new THREE.Shape();
-    visorShape.moveTo(-2.12, 0.56);
-    visorShape.bezierCurveTo(-1.88, 0.78, -1.48, 0.9, -1.05, 0.9);
-    visorShape.lineTo(-0.78, 0.9);
-    visorShape.lineTo(-0.98, 0.56);
-    visorShape.closePath();
-    const visorGeo = new THREE.ExtrudeGeometry(visorShape, {
-      depth: 0.94,
-      bevelEnabled: true,
-      bevelThickness: 0.025,
-      bevelSize: 0.02,
-      bevelSegments: 3,
-      curveSegments: 14,
-    });
-    const windshield = new THREE.Mesh(visorGeo, windshieldMat);
-    windshield.position.set(0, 0.01, -0.47);
-    proceduralRake.add(windshield);
+    const cowcatcherShape = new THREE.Shape();
+    cowcatcherShape.moveTo(-2.9, 0.075);
+    cowcatcherShape.quadraticCurveTo(-2.65, 0.19, -2.05, 0.21);
+    cowcatcherShape.lineTo(-1.85, 0.14);
+    cowcatcherShape.lineTo(-1.85, 0.075);
+    cowcatcherShape.closePath();
+    const cowcatcher = new THREE.Mesh(
+      new THREE.ExtrudeGeometry(cowcatcherShape, {
+        depth: 0.46,
+        bevelEnabled: true,
+        bevelThickness: 0.03,
+        bevelSize: 0.02,
+        bevelSegments: 2,
+        curveSegments: 8,
+      }),
+      hardwareDarkMat
+    );
+    cowcatcher.position.set(0, 0, -0.23);
+    proceduralRake.add(cowcatcher);
 
-    // Front Coupler Cover & Aerodynamic Lower Valance
-    const noseSkirt = new THREE.Mesh(new THREE.BoxGeometry(4.25, 0.14, 0.88), skirtMat);
-    noseSkirt.position.set(-0.32, 0.11, 0);
-    proceduralRake.add(noseSkirt);
+    const couplerHatch = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.075, 0.22), brushedTrimMat);
+    couplerHatch.position.set(-2.79, 0.165, 0);
+    couplerHatch.rotation.z = 0.25;
+    proceduralRake.add(couplerHatch);
 
-    // Lower Navy/Gold Trim Line on Nose
-    const noseLowerStripe = new THREE.Mesh(new THREE.BoxGeometry(4.15, 0.055, 0.99), stripeMat);
-    noseLowerStripe.position.set(-0.22, 0.25, 0);
-    proceduralRake.add(noseLowerStripe);
-
-    // Continuous Smoked Glass Window Band on Lead Coach
-    const leadGlassBand = new THREE.Mesh(new THREE.BoxGeometry(2.45, 0.25, 0.99), windowBandMat);
-    leadGlassBand.position.set(0.55, 0.65, 0);
-    proceduralRake.add(leadGlassBand);
-
-    for (let wx = -0.32; wx <= 1.48; wx += 0.52) {
-      const paneGlow = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.17, 1.005), cabinWindowMat);
-      paneGlow.position.set(wx, 0.65, 0);
-      proceduralRake.add(paneGlow);
+    for (let g = 0; g < 3; g++) {
+      const slat = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.015, 0.34 - g * 0.04), brushedTrimMat);
+      slat.position.set(-2.68 + g * 0.06, 0.21 + g * 0.022, 0);
+      proceduralRake.add(slat);
     }
 
-    // Twin Sleek LED DRL Headlamps
-    for (const dz of [-0.26, 0.26]) {
-      const drl = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.05, 0.14), drlMat);
-      drl.position.set(-2.52, 0.29, dz);
-      drl.rotation.z = 0.26;
-      proceduralRake.add(drl);
+    for (const dz of [-0.21, 0.21]) {
+      const bezel = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.075, 0.11), hardwareDarkMat);
+      bezel.position.set(-2.52, 0.295, dz);
+      bezel.rotation.z = 0.24;
+      bezel.rotation.y = dz > 0 ? -0.28 : 0.28;
+      proceduralRake.add(bezel);
+
+      const projectorLens = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.026, 0.026, 0.04, 12),
+        drlMat
+      );
+      projectorLens.rotation.z = Math.PI / 2;
+      projectorLens.position.set(-2.62, 0.285, dz * 0.94);
+      proceduralRake.add(projectorLens);
+
+      const drlStrip = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.024, 0.045), drlMat);
+      drlStrip.position.set(-2.48, 0.328, dz * 1.04);
+      drlStrip.rotation.z = 0.28;
+      drlStrip.rotation.y = dz > 0 ? -0.26 : 0.26;
+      proceduralRake.add(drlStrip);
     }
 
-    // Volumetric Golden Headlamp Cone + Lens Flare Sprite
-    const beamTex = createBeamTexture();
+    for (const cz of [-0.51, 0.51]) {
+      const camStalk = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.025, 0.09), hardwareDarkMat);
+      camStalk.position.set(-1.02, 0.74, cz * 0.95);
+      proceduralRake.add(camStalk);
+
+      const camPod = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.038, 0.045), hardwareDarkMat);
+      camPod.position.set(-1.0, 0.74, cz);
+      proceduralRake.add(camPod);
+    }
+
+    proceduralRake.add(buildCoachExteriorDepth(4.4, 0.55, hardwareDarkMat, brushedTrimMat, true));
+
+    for (const bx of [-1.2, 1.15]) {
+      const bogie = createBogieAssembly(
+        hardwareDarkMat,
+        wheelSteelMat,
+        brakeDiscMat,
+        spinningWheelsets
+      );
+      bogie.position.set(bx, 0, 0);
+      proceduralRake.add(bogie);
+    }
+
+    const beamTex = createSoftBeamTexture();
     const beamMat = new THREE.MeshBasicMaterial({
       map: beamTex,
       transparent: true,
-      opacity: themeRef.current ? 0.9 : 0.48,
+      opacity: initialDark ? 0.38 : 0.04,
       blending: THREE.AdditiveBlending,
       depthWrite: false,
       side: THREE.DoubleSide,
     });
-    const beamPlane1 = new THREE.Mesh(new THREE.PlaneGeometry(5.6, 1.8), beamMat);
-    beamPlane1.position.set(-5.35, 0.24, 0.02);
-    beamPlane1.rotation.z = 0.06;
-    proceduralRake.add(beamPlane1);
+    for (const bz of [-0.19, 0.2]) {
+      const coneHoriz = new THREE.Mesh(new THREE.PlaneGeometry(4.4, 0.95), beamMat);
+      coneHoriz.position.set(-4.85, 0.24, bz);
+      coneHoriz.rotation.z = 0.03;
+      proceduralRake.add(coneHoriz);
+    }
 
-    const beamPlane2 = new THREE.Mesh(new THREE.PlaneGeometry(5.2, 1.3), beamMat);
-    beamPlane2.position.set(-5.15, 0.24, 0.02);
-    beamPlane2.rotation.x = Math.PI / 2.6;
-    beamPlane2.rotation.z = 0.06;
-    proceduralRake.add(beamPlane2);
+    const flareTex = createRadialGlowTexture('rgba(255,250,224,0.9)', 'rgba(245,158,11,0.34)');
+    const flareSprites: THREE.Sprite[] = [];
+    for (const fz of [-0.2, 0.2]) {
+      const sprite = new THREE.Sprite(
+        new THREE.SpriteMaterial({
+          map: flareTex,
+          transparent: true,
+          opacity: initialDark ? 0.68 : 0.28,
+          blending: THREE.AdditiveBlending,
+          depthWrite: false,
+        })
+      );
+      sprite.scale.set(0.76, 0.76, 1);
+      sprite.position.set(-2.66, 0.28, fz);
+      proceduralRake.add(sprite);
+      flareSprites.push(sprite);
+    }
 
-    const flareTex = createRadialGlowTexture('rgba(255,250,220,1)', 'rgba(234,88,12,0.52)');
-    const flareSprite = new THREE.Sprite(
-      new THREE.SpriteMaterial({
-        map: flareTex,
-        transparent: true,
-        opacity: themeRef.current ? 0.95 : 0.72,
-        blending: THREE.AdditiveBlending,
-        depthWrite: false,
-      })
-    );
-    flareSprite.scale.set(1.2, 1.2, 1);
-    flareSprite.position.set(-2.68, 0.27, 0.26);
-    proceduralRake.add(flareSprite);
+    // 2. Standard Passenger Coaches (`C2`, `EC`, `C3`, `C4`) sharing roughness/bump/emissive maps
+    const coachBodyGeo = createNormalizedCoachGeometry(3.52);
+    const coachCodes = ['C2', 'EC', 'C3', 'C4'];
+    let sharedCoachMaps: CoachSharedMaps | undefined;
 
-    // 2. Sculpted Chamfered Coach Profile (Rounded Roof + Tapered Lower Skirt)
-    const coachProfile = new THREE.Shape();
-    coachProfile.moveTo(-0.44, 0.14);
-    coachProfile.lineTo(0.44, 0.14);
-    coachProfile.quadraticCurveTo(0.49, 0.55, 0.45, 0.88);
-    coachProfile.quadraticCurveTo(0.38, 1.0, 0.0, 1.01);
-    coachProfile.quadraticCurveTo(-0.38, 1.0, -0.45, 0.88);
-    coachProfile.quadraticCurveTo(-0.49, 0.55, -0.44, 0.14);
-
-    const coachBodyGeo = new THREE.ExtrudeGeometry(coachProfile, {
-      depth: 3.52,
-      bevelEnabled: true,
-      bevelThickness: 0.03,
-      bevelSize: 0.02,
-      bevelSegments: 3,
-      curveSegments: 12,
-    });
-
-    const coachSaffronGeo = new THREE.BoxGeometry(3.56, 0.15, 0.99);
-    const coachLowerStripeGeo = new THREE.BoxGeometry(3.56, 0.055, 0.995);
-    const coachWindowBandGeo = new THREE.BoxGeometry(3.26, 0.25, 0.995);
-    const coachGlassPaneGeo = new THREE.BoxGeometry(0.42, 0.17, 1.01);
-    const coachDoorGeo = new THREE.BoxGeometry(0.24, 0.62, 1.0);
-    const coachSkirtGeo = new THREE.BoxGeometry(3.4, 0.15, 0.86);
-    const roofFairingGeo = new THREE.BoxGeometry(2.65, 0.075, 0.56);
-    const gangwayGeo = new THREE.BoxGeometry(0.24, 0.74, 0.78);
-    const wheelGeo = new THREE.CylinderGeometry(0.11, 0.11, 0.82, 16);
-
-    // Authentic Diamond/Z-Arm Pantograph reaching Overhead Catenary Wire
     const buildPantograph = () => {
       const pGroup = new THREE.Group();
-      const base = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.05, 0.42), skirtMat);
+      const base = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.05, 0.42), hardwareDarkMat);
       pGroup.add(base);
-      const lowerArm = new THREE.Mesh(new THREE.BoxGeometry(0.52, 0.035, 0.035), railSteelMat);
+      const lowerArm = new THREE.Mesh(new THREE.BoxGeometry(0.54, 0.035, 0.035), railSteelMat);
       lowerArm.position.set(0.14, 0.16, 0);
       lowerArm.rotation.z = 0.58;
       pGroup.add(lowerArm);
-      const upperArm = new THREE.Mesh(new THREE.BoxGeometry(0.54, 0.03, 0.03), railSteelMat);
-      upperArm.position.set(0.12, 0.4, 0);
+      const upperArm = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.03, 0.03), railSteelMat);
+      upperArm.position.set(0.12, 0.41, 0);
       upperArm.rotation.z = -0.52;
       pGroup.add(upperArm);
-      const panHead = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.03, 0.56), saffronLiveryMat);
-      panHead.position.set(-0.08, 0.53, 0);
+      const panHead = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.03, 0.56), saffronAccentMat);
+      panHead.position.set(-0.08, 0.555, 0);
       pGroup.add(panHead);
       return pGroup;
     };
 
-    for (let c = 0; c < 4; c++) {
-      const cx = 3.78 + c * 3.76;
+    for (let c = 0; c < coachCodes.length; c++) {
+      const cx = 3.74 + c * 3.74;
       const coach = new THREE.Group();
       coach.position.set(cx, 0, 0);
 
-      const gangway = new THREE.Mesh(gangwayGeo, skirtMat);
-      gangway.position.set(-1.88, 0.54, 0);
+      const gangway = createGangwayAssembly(gangwayRubberMat);
+      gangway.position.set(-1.87, 0, 0);
       coach.add(gangway);
 
-      const body = new THREE.Mesh(coachBodyGeo, fuselageMat);
-      body.rotation.y = Math.PI / 2;
-      body.position.set(-1.76, 0, 0);
-      coach.add(body);
-
-      const saffronBand = new THREE.Mesh(coachSaffronGeo, saffronLiveryMat);
-      saffronBand.position.set(0, 0.44, 0);
-      coach.add(saffronBand);
-
-      const lowerTrim = new THREE.Mesh(coachLowerStripeGeo, stripeMat);
-      lowerTrim.position.set(0, 0.25, 0);
-      coach.add(lowerTrim);
-
-      const winBand = new THREE.Mesh(coachWindowBandGeo, windowBandMat);
-      winBand.position.set(0, 0.66, 0);
-      coach.add(winBand);
-
-      for (let w = -1.26; w <= 1.26; w += 0.505) {
-        const pane = new THREE.Mesh(coachGlassPaneGeo, cabinWindowMat);
-        pane.position.set(w, 0.66, 0);
-        coach.add(pane);
+      const cTex = createCoachPbrTextures(coachCodes[c], maxAniso, {
+        sharedMaps: sharedCoachMaps,
+      });
+      if (!sharedCoachMaps) {
+        sharedCoachMaps = {
+          roughnessMap: cTex.roughnessMap,
+          bumpMap: cTex.bumpMap,
+          emissiveMap: cTex.emissiveMap,
+        };
       }
 
-      for (const dx of [-1.52, 1.52]) {
-        const door = new THREE.Mesh(coachDoorGeo, windowBandMat);
-        door.position.set(dx, 0.52, 0);
-        coach.add(door);
+      const coachMat = new THREE.MeshPhysicalMaterial({
+        color: initialDark ? 0xcad6ea : 0xffffff,
+        map: cTex.map,
+        roughnessMap: cTex.roughnessMap,
+        bumpMap: cTex.bumpMap,
+        bumpScale: 0.032,
+        emissive: 0xffffff,
+        emissiveMap: cTex.emissiveMap,
+        emissiveIntensity: initialDark ? 1.05 : 0.12,
+        metalness: 0.48,
+        roughness: 0.68,
+        clearcoat: 0.96,
+        clearcoatRoughness: 0.08,
+        envMapIntensity: initialDark ? 0.9 : 1.32,
+      });
+      coachShellMaterials.push(coachMat);
+
+      coach.add(new THREE.Mesh(coachBodyGeo, coachMat));
+      coach.add(buildCoachExteriorDepth(3.52, 0, hardwareDarkMat, brushedTrimMat, false));
+
+      for (const bx of [-1.06, 1.06]) {
+        const bogie = createBogieAssembly(
+          hardwareDarkMat,
+          wheelSteelMat,
+          brakeDiscMat,
+          spinningWheelsets
+        );
+        bogie.position.set(bx, 0, 0);
+        coach.add(bogie);
       }
-
-      const skirt = new THREE.Mesh(coachSkirtGeo, skirtMat);
-      skirt.position.set(0, 0.11, 0);
-      coach.add(skirt);
-
-      for (const wx of [-1.2, -0.82, 0.82, 1.2]) {
-        const wheel = new THREE.Mesh(wheelGeo, wheelMat);
-        wheel.rotation.x = Math.PI / 2;
-        wheel.position.set(wx, 0.09, 0);
-        coach.add(wheel);
-      }
-
-      const fairing = new THREE.Mesh(roofFairingGeo, skirtMat);
-      fairing.position.set(0, 1.02, 0);
-      coach.add(fairing);
 
       if (c === 1) {
         const panto = buildPantograph();
-        panto.position.set(0, 1.05, 0);
+        panto.position.set(0, 1.03, 0);
         coach.add(panto);
       }
 
       proceduralRake.add(coach);
     }
 
-    // Auto-Load Custom Sketchfab / Blender `.glb` Vande Bharat Model if placed at `public/models/vande-bharat.glb`
-    let disposed = false;
-    fetch('/models/vande-bharat.glb', { method: 'HEAD' })
-      .then(async (res) => {
-        if (!res.ok || disposed) return;
-        // @ts-expect-error three/examples jsm loader has no bundled .d.ts in this project
-        const mod = await import('three/examples/jsm/loaders/GLTFLoader.js');
-        if (disposed || !mod?.GLTFLoader) return;
-        const gltfLoader = new mod.GLTFLoader();
-        const ThreeAny = THREE as unknown as Record<string, new () => { setFromObject: (o: unknown) => { getSize: (v: THREE.Vector3) => void; getCenter: (v: THREE.Vector3) => void; min: { y: number } } }>;
-        gltfLoader.load(
-          '/models/vande-bharat.glb',
-          (gltf: { scene: THREE.Group }) => {
-            if (disposed) return;
-            const model = gltf.scene;
-            const box = new ThreeAny.Box3().setFromObject(model);
-            const size = new THREE.Vector3();
-            box.getSize(size);
-            const maxDim = Math.max(size.x, size.y, size.z) || 1;
-            const scale = 17.5 / maxDim;
-            model.scale.set(scale, scale, scale);
-
-            const scaledBox = new ThreeAny.Box3().setFromObject(model);
-            const center = new THREE.Vector3();
-            scaledBox.getCenter(center);
-            model.position.set(-center.x + 5.8, -scaledBox.min.y + 0.04, -center.z);
-
-            proceduralRake.visible = false;
-            trainGroup.add(model);
-          },
-          undefined,
-          () => {
-            // Keep upgraded procedural Vande Bharat rake on load error
-          }
-        );
-      })
-      .catch(() => {
-        // Keep upgraded procedural Vande Bharat rake when no custom GLB is present
-      });
-
-    // Glowing Speed Light-Trails behind & beside the train
-    const trailCount = 26;
+    // Subtle atmospheric speed particles streaming behind the train
+    const trailCount = 16;
     const trailPositions = new Float32Array(trailCount * 3);
     const trailSpeeds: number[] = [];
     for (let i = 0; i < trailCount; i++) {
-      trailPositions[i * 3] = -2 + seededValue(i * 5 + 11) * 20;
-      trailPositions[i * 3 + 1] = 0.18 + seededValue(i * 5 + 12) * 0.75;
-      trailPositions[i * 3 + 2] = (seededValue(i * 5 + 13) - 0.5) * 1.4;
-      trailSpeeds.push(4.5 + seededValue(i * 5 + 14) * 6.5);
+      trailPositions[i * 3] = -1 + seededValue(i * 5 + 11) * 18;
+      trailPositions[i * 3 + 1] = RAIL_TOP_Y + 0.18 + seededValue(i * 5 + 12) * 0.7;
+      trailPositions[i * 3 + 2] = (seededValue(i * 5 + 13) - 0.5) * 1.1;
+      trailSpeeds.push(4.0 + seededValue(i * 5 + 14) * 5.0);
     }
     const trailGeo = new THREE.BufferGeometry();
     trailGeo.setAttribute('position', new THREE.Float32BufferAttribute(trailPositions, 3));
-    const trailTex = createGlowPlaneTexture(true);
+    const trailTex = createRadialGlowTexture('rgba(243,213,141,0.8)', 'rgba(232,193,102,0.18)');
     const trailMat = new THREE.PointsMaterial({
       map: trailTex,
-      color: themeRef.current ? 0xf3d58d : 0x60a5fa,
-      size: 0.48,
+      color: initialDark ? 0xf3d58d : 0x60a5fa,
+      size: 0.32,
       transparent: true,
-      opacity: themeRef.current ? 0.85 : 0.58,
+      opacity: initialDark ? 0.38 : 0.22,
       blending: THREE.AdditiveBlending,
       depthWrite: false,
     });
     const speedTrails = new THREE.Points(trailGeo, trailMat);
     viaductGroup.add(speedTrails);
 
-    // Position headlamp point light relative to train nose
-    headlampLight.position.set(-2.2, 0.4, 1.5);
+    headlampLight.position.set(-1.6, 0.55, 1.8);
 
-    // Mouse parallax targets
-    const pointer = { x: 0, y: 0 };
-    const currentCamOffset = { x: 0, y: 0 };
-    const onPointerMove = (e: PointerEvent) => {
-      if (reducedMotion) return;
-      const rect = container.getBoundingClientRect();
-      if (!rect.width || !rect.height) return;
-      pointer.x = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
-      pointer.y = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
-    };
-    window.addEventListener('pointermove', onPointerMove, { passive: true });
+    // Pre-compile WebGL shaders and paint frame 0 before starting GSAP glide (eliminates first-frame hitch)
+    renderer.compile(scene, camera);
+    renderer.render(scene, camera);
 
-    // GSAP Train Glide Entrance & Continuous Cruise
-    const gsapCtx = gsap.context(() => {
-      if (reducedMotion) {
-        trainGroup.position.x = 1.1;
-        return;
-      }
-
-      gsap.fromTo(
-        trainGroup.position,
-        { x: 16.5 },
-        {
-          x: 1.05,
-          duration: 2.4,
-          ease: 'power3.out',
+    let prevTrainX = reducedMotion ? 0.72 : 14.8;
+    let gsapCtx: gsap.Context | null = null;
+    const startRafId = requestAnimationFrame(() => {
+      gsapCtx = gsap.context(() => {
+        if (reducedMotion) {
+          trainGroup.position.x = 0.72;
+          return;
         }
-      );
 
-      gsap.to(trainGroup.position, {
-        y: 0.035,
-        duration: 1.6,
-        repeat: -1,
-        yoyo: true,
-        ease: 'sine.inOut',
-      });
+        gsap.fromTo(
+          trainGroup.position,
+          { x: 14.8 },
+          {
+            x: 0.72,
+            duration: 2.2,
+            ease: 'power3.out',
+          }
+        );
 
-      gsap.to(flareSprite.scale, {
-        x: 1.48,
-        y: 1.48,
-        duration: 1.3,
-        repeat: -1,
-        yoyo: true,
-        ease: 'sine.inOut',
+        gsap.to(
+          flareSprites.map((s) => s.scale),
+          {
+            x: 0.92,
+            y: 0.92,
+            duration: 1.4,
+            repeat: -1,
+            yoyo: true,
+            ease: 'sine.inOut',
+          }
+        );
       });
     });
 
@@ -787,8 +835,10 @@ export function HeroTrainScene({ isDark }: { isDark: boolean }) {
     const handleResize = () => {
       if (!container) return;
       const w = container.clientWidth || window.innerWidth;
-      const h = container.clientHeight || 540;
-      camera.aspect = w / h;
+      const h = container.clientHeight || 580;
+      const aspect = w / h;
+      camera.aspect = aspect;
+      camera.fov = getAdaptiveFov(aspect);
       camera.updateProjectionMatrix();
       renderer.setSize(w, h, false);
     };
@@ -796,43 +846,66 @@ export function HeroTrainScene({ isDark }: { isDark: boolean }) {
     const resizeObserver = new ResizeObserver(handleResize);
     resizeObserver.observe(container);
 
-    // Theme synchronization helper (smoothly adapts colors without rebuilding WebGL)
-    let lastDark = themeRef.current;
+    // Theme synchronization driven by MutationObserver (zero per-frame DOM reads)
+    let lastDark = initialDark;
     const syncThemeColors = (dark: boolean) => {
-      if (scene.fog instanceof THREE.FogExp2) {
-        scene.fog.color.setHex(dark ? 0x060d1f : 0xf4f7fc);
+      scene.environmentIntensity = dark ? 0.56 : 1.02;
+      renderer.toneMappingExposure = dark ? 0.96 : 1.08;
+
+      concreteMat.color.setHex(dark ? 0x22324d : 0x949fae);
+      concreteMat.envMapIntensity = dark ? 0.24 : 0.38;
+      concreteTrimMat.color.setHex(dark ? 0x2d4163 : 0xaab4c2);
+      concreteTrimMat.envMapIntensity = dark ? 0.28 : 0.42;
+      concreteShadowMat.color.setHex(dark ? 0x141f33 : 0x677282);
+      ballastMat.color.setHex(dark ? 0x1a2232 : 0x63666c);
+      sleeperMat.color.setHex(dark ? 0x1e293b : 0x565c66);
+      railSteelMat.color.setHex(dark ? 0x94a3b8 : 0x64748b);
+      railSteelMat.envMapIntensity = dark ? 1.0 : 1.3;
+      catenaryMat.color.setHex(dark ? 0x94a3b8 : 0x475569);
+      catenaryMat.opacity = dark ? 0.36 : 0.45;
+
+      for (const mat of coachShellMaterials) {
+        mat.color.setHex(dark ? 0xcad6ea : 0xffffff);
+        mat.emissiveIntensity = dark ? 1.05 : 0.12;
+        mat.envMapIntensity = dark ? 0.9 : 1.32;
       }
-      skyUniforms.uTopColor.value.setHex(dark ? 0x060d1f : 0xf4f7fc);
-      skyUniforms.uMidColor.value.setHex(dark ? 0x131e38 : 0xfbf3df);
-      skyUniforms.uHorizonColor.value.setHex(dark ? 0x262642 : 0xf4e0ba);
-      skyUniforms.uSunColor.value.setHex(dark ? 0xe8c166 : 0xfff7d6);
-      skyUniforms.uSunIntensity.value = dark ? 0.42 : 0.92;
+      windshieldMat.emissiveIntensity = dark ? 0.78 : 0.2;
+      windshieldMat.envMapIntensity = dark ? 1.25 : 1.65;
+      saffronAccentMat.emissive.setHex(dark ? 0x9a3412 : 0x7c2d12);
+      saffronAccentMat.emissiveIntensity = dark ? 0.14 : 0.04;
+      drlMat.emissiveIntensity = dark ? 2.6 : 2.2;
 
-      starMat.opacity = dark ? 0.65 : 0;
-      farMountains.mat.color.setHex(dark ? 0x1d2948 : 0xd5decb);
-      midMountains.mat.color.setHex(dark ? 0x15203b : 0x9cb59f);
-      waterMat.color.setHex(dark ? 0x121f3b : 0xb8ccc1);
-      shimmerMat.opacity = dark ? 0.36 : 0.48;
-      stoneMat.color.setHex(dark ? 0x26324d : 0x938270);
-      catenaryMat.color.setHex(dark ? 0xe8c166 : 0x475569);
-
-      fuselageMat.color.setHex(dark ? 0xe2e8f0 : 0xf8fafc);
-      saffronLiveryMat.emissive.setHex(dark ? 0xc2410c : 0x9a3412);
-      saffronLiveryMat.emissiveIntensity = dark ? 0.28 : 0.08;
-      stripeMat.color.setHex(dark ? 0xe8c166 : 0x0b2559);
-      stripeMat.emissive.setHex(dark ? 0xd4a338 : 0x0b2559);
-      stripeMat.emissiveIntensity = dark ? 0.28 : 0.1;
-      cabinWindowMat.color.setHex(dark ? 0xfde68a : 0x1e3a5f);
-      cabinWindowMat.emissive.setHex(dark ? 0xfbbf24 : 0x93c5fd);
-      cabinWindowMat.emissiveIntensity = dark ? 1.15 : 0.28;
-      beamMat.opacity = dark ? 0.9 : 0.48;
-      flareSprite.material.opacity = dark ? 0.98 : 0.8;
+      beamMat.opacity = dark ? 0.38 : 0.04;
+      headlampLight.intensity = dark ? 24 : 6;
+      for (const sprite of flareSprites) {
+        sprite.material.opacity = dark ? 0.68 : 0.28;
+      }
       trailMat.color.setHex(dark ? 0xf3d58d : 0x60a5fa);
-      trailMat.opacity = dark ? 0.85 : 0.58;
+      trailMat.opacity = dark ? 0.38 : 0.22;
 
-      hemiLight.intensity = dark ? 0.95 : 1.35;
-      sunLight.intensity = dark ? 1.55 : 2.4;
+      hemiLight.color.setHex(dark ? 0x26446e : 0xdbeafe);
+      hemiLight.groundColor.setHex(dark ? 0x070d1a : 0x3f4e45);
+      hemiLight.intensity = dark ? 0.64 : 1.15;
+
+      sunLight.color.setHex(dark ? 0x9ec5f5 : 0xfff6e5);
+      sunLight.intensity = dark ? 0.88 : 2.35;
+
+      rimLight.color.setHex(dark ? 0x7dd3fc : 0xbae6fd);
+      rimLight.intensity = dark ? 1.15 : 0.85;
     };
+
+    const themeObserver = new MutationObserver(() => {
+      const liveDark = readDomDark();
+      if (lastDark !== liveDark) {
+        lastDark = liveDark;
+        syncThemeColors(lastDark);
+        if (reducedMotion) renderer.render(scene, camera);
+      }
+    });
+    themeObserver.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['class', 'data-theme'],
+    });
 
     const timer = new THREE.Timer();
     timer.connect(document);
@@ -842,19 +915,16 @@ export function HeroTrainScene({ isDark }: { isDark: boolean }) {
       const dt = Math.min(timer.getDelta(), 0.05);
       const elapsed = timer.getElapsed();
 
-      if (lastDark !== themeRef.current) {
-        lastDark = themeRef.current;
-        syncThemeColors(lastDark);
-      }
-
       if (!reducedMotion) {
-        // Subtle parallax camera damping
-        currentCamOffset.x += (pointer.x * 0.42 - currentCamOffset.x) * 0.05;
-        currentCamOffset.y += (-pointer.y * 0.18 - currentCamOffset.y) * 0.05;
-        camera.position.set(-1.5 + currentCamOffset.x, 1.8 + currentCamOffset.y, 17.5);
-        camera.lookAt(2.2 + currentCamOffset.x * 0.25, 0.55 + currentCamOffset.y * 0.25, 0);
+        const dx = prevTrainX - trainGroup.position.x;
+        prevTrainX = trainGroup.position.x;
+        if (Math.abs(dx) > 0.0001) {
+          const wheelDelta = dx / 0.105;
+          for (const ws of spinningWheelsets) {
+            ws.rotation.z += wheelDelta;
+          }
+        }
 
-        // Animate speed light trails streaming backward (+X) behind the train
         const posAttr = trailGeo.attributes.position;
         const arr = posAttr.array;
         for (let i = 0; i < trailCount; i++) {
@@ -864,41 +934,54 @@ export function HeroTrainScene({ isDark }: { isDark: boolean }) {
           }
         }
         posAttr.needsUpdate = true;
-
-        // Subtle water shimmer pulse
-        waterShimmer.scale.x = 1 + Math.sin(elapsed * 1.4) * 0.06;
       }
 
       renderer.render(scene, camera);
     };
 
-    if (reducedMotion) {
-      renderFrame();
-    } else {
-      renderer.setAnimationLoop(renderFrame);
-    }
-
-    const onMotionPrefChange = (e: MediaQueryListEvent) => {
-      reducedMotion = e.matches;
-      if (reducedMotion) {
+    let isVisible = true;
+    const updateLoopState = () => {
+      if (reducedMotion || !isVisible) {
         renderer.setAnimationLoop(null);
-        renderFrame();
       } else {
         renderer.setAnimationLoop(renderFrame);
       }
     };
+
+    // Pause WebGL loop automatically whenever hero scrolls out of viewport
+    const intersectionObserver = new IntersectionObserver(
+      (entries) => {
+        isVisible = entries[0]?.isIntersecting ?? true;
+        updateLoopState();
+      },
+      { threshold: 0.01 }
+    );
+    intersectionObserver.observe(container);
+
+    updateLoopState();
+
+    const onMotionPrefChange = (e: MediaQueryListEvent) => {
+      reducedMotion = e.matches;
+      updateLoopState();
+      if (reducedMotion) renderFrame();
+    };
     motionMq.addEventListener('change', onMotionPrefChange);
 
     return () => {
-      disposed = true;
+      cancelAnimationFrame(startRafId);
       motionMq.removeEventListener('change', onMotionPrefChange);
-      window.removeEventListener('pointermove', onPointerMove);
       window.removeEventListener('resize', handleResize);
       resizeObserver.disconnect();
-      gsapCtx.revert();
+      intersectionObserver.disconnect();
+      themeObserver.disconnect();
+      gsapCtx?.revert();
       timer.dispose();
       renderer.setAnimationLoop(null);
 
+      scene.environment = null;
+      envRenderTarget.dispose();
+
+      const disposedTextures = new Set<THREE.Texture>();
       scene.traverse((obj) => {
         if ('geometry' in obj && obj.geometry instanceof THREE.BufferGeometry) {
           obj.geometry.dispose();
@@ -907,7 +990,8 @@ export function HeroTrainScene({ isDark }: { isDark: boolean }) {
           const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
           for (const m of mats) {
             for (const val of Object.values(m)) {
-              if (val instanceof THREE.Texture) {
+              if (val instanceof THREE.Texture && !disposedTextures.has(val)) {
+                disposedTextures.add(val);
                 val.dispose();
               }
             }
@@ -925,19 +1009,38 @@ export function HeroTrainScene({ isDark }: { isDark: boolean }) {
 
   return (
     <div
-      className="absolute inset-0 overflow-hidden pointer-events-none select-none"
+      className="absolute inset-0 z-0 overflow-hidden pointer-events-none select-none"
       aria-hidden="true"
     >
-      {/* Fallback / Base Sky Gradient */}
-      <div
-        className={`absolute inset-0 transition-colors duration-500 ${
-          isDark
-            ? 'bg-gradient-to-br from-[#060D1F] via-[#0E1A33] to-[#13254D]'
-            : 'bg-gradient-to-br from-[#F4F7FC] via-[#EAF0FA] to-[#FFF1E6]'
-        }`}
-      />
+      {/* Base Canvas Background */}
+      <div className="absolute inset-0 bg-[#F4F7FC] dark:bg-[#060D1F]" />
 
-      {/* Optional Local Video Background (`public/videos/hero-train.mp4`) */}
+      {/* Rock-Solid Anchored Alpine Scenery Backdrop (Zero Hover Float/Parallax) */}
+      <div className="absolute inset-0 z-0">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/hero/scenery-day.webp"
+          alt=""
+          aria-hidden="true"
+          decoding="async"
+          fetchPriority="high"
+          className="block dark:hidden absolute inset-0 h-full w-full object-cover object-center opacity-80"
+        />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/hero/scenery-night.webp"
+          alt=""
+          aria-hidden="true"
+          decoding="async"
+          fetchPriority="high"
+          className="hidden dark:block absolute inset-0 h-full w-full object-cover object-center opacity-85"
+        />
+      </div>
+
+      {/* Soft Atmospheric Color Wash over Backdrop so 3D Scene & UI Feel Unified */}
+      <div className="pointer-events-none absolute inset-0 z-[5] bg-[#F4F7FC]/25 dark:bg-[#060D1F]/30" />
+
+      {/* Transparent WebGL Layer (Vande Bharat 2.0 + Grounded Viaduct) */}
       {hasVideo && !videoFailed ? (
         <video
           autoPlay
@@ -945,40 +1048,23 @@ export function HeroTrainScene({ isDark }: { isDark: boolean }) {
           loop
           playsInline
           onError={() => setVideoFailed(true)}
-          className="absolute inset-0 h-full w-full object-cover object-right opacity-85"
+          className="relative z-10 h-full w-full object-cover object-right opacity-85 pointer-events-none"
           src="/videos/hero-train.mp4"
         />
       ) : (
         webglReady && (
           <div
             ref={containerRef}
-            className="absolute inset-0 h-full w-full"
+            className="relative z-10 h-full w-full pointer-events-none"
           />
         )
       )}
 
-      {/* Left & bottom atmospheric scrims preserving crisp editorial headline contrast */}
-      <div
-        className={`absolute inset-0 ${
-          isDark
-            ? 'bg-gradient-to-r from-[#060D1F] via-[#060D1F]/75 via-30% to-transparent'
-            : 'bg-gradient-to-r from-[#F4F7FC] via-[#F4F7FC]/78 via-30% to-transparent'
-        }`}
-      />
-      <div
-        className={`absolute inset-x-0 bottom-0 h-28 ${
-          isDark
-            ? 'bg-gradient-to-t from-[#060D1F] to-transparent'
-            : 'bg-gradient-to-t from-[#F4F7FC] to-transparent'
-        }`}
-      />
+      {/* Seamless Atmospheric Edge Blending Scrims (Left Headline + Top + Bottom + Right Edge) */}
+      <div className="pointer-events-none absolute inset-y-0 left-0 z-20 w-[64%] lg:w-[54%] bg-gradient-to-r from-[#F4F7FC] via-[#F4F7FC]/72 to-transparent dark:from-[#060D1F] dark:via-[#060D1F]/76 to-transparent" />
+      <div className="pointer-events-none absolute inset-x-0 top-0 z-20 h-20 bg-gradient-to-b from-[#F4F7FC]/70 to-transparent dark:from-[#060D1F]/75 to-transparent" />
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-44 bg-gradient-to-t from-[#F4F7FC] via-[#F4F7FC]/75 to-transparent dark:from-[#060D1F] dark:via-[#060D1F]/80 to-transparent" />
+      <div className="pointer-events-none absolute inset-y-0 right-0 z-20 w-24 bg-gradient-to-l from-[#F4F7FC]/55 to-transparent dark:from-[#060D1F]/65 to-transparent" />
     </div>
-  );
-}
-
-function createGlowPlaneTexture(isDark: boolean): THREE.CanvasTexture {
-  return createRadialGlowTexture(
-    isDark ? 'rgba(243, 213, 141, 0.95)' : 'rgba(255, 248, 220, 0.95)',
-    isDark ? 'rgba(232, 193, 102, 0.3)' : 'rgba(245, 158, 11, 0.25)'
   );
 }

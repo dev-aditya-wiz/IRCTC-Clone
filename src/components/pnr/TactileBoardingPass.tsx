@@ -13,7 +13,7 @@ import {
 import { QRCodeSVG } from 'qrcode.react';
 import { toast } from 'sonner';
 
-import { IrctcLogo } from '@/components/IrctcLogo';
+import { BharatRailLogo } from '@/components/BharatRailLogo';
 import type { PnrCommandDetails } from '@/lib/pnr-command-data';
 import { cn } from '@/lib/utils';
 
@@ -176,7 +176,7 @@ export function TactileBoardingPass({
   });
 
   const whatsappSummary = [
-    `*IRCTC Digital Boarding Pass*`,
+    `*Bharat Rail Digital Boarding Pass*`,
     `Train: ${details.trainNumber} ${details.trainName}`,
     `Route: ${details.fromCode} → ${details.toCode} (${details.departureTime} – ${details.arrivalTime})`,
     `PNR: ${details.formattedPnr} · ${details.status}`,
@@ -195,7 +195,7 @@ export function TactileBoardingPass({
           : 'bg-white border-slate-200 text-[#0F1E3D] shadow-[0_16px_42px_rgba(15,30,61,0.12)]'
       )}
     >
-      {/* Top Header Band: IRCTC Emblem + Route + Confirmed Emerald Pill */}
+      {/* Top Header Band: Bharat Rail Emblem + Route + Confirmed Emerald Pill */}
       <div
         className={cn(
           'px-5 py-4 border-b',
@@ -214,11 +214,11 @@ export function TactileBoardingPass({
                   : 'bg-white/95 border-white/20'
               )}
             >
-              <IrctcLogo iconSize={24} showText={false} />
+              <BharatRailLogo variant="icon" height={24} />
             </div>
             <div className="min-w-0">
               <p className="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#E8C166]">
-                IRCTC · RAIL PASS
+                BHARAT RAIL · PASS
               </p>
               <p className="text-xs font-bold text-white truncate tabular-nums">
                 {details.trainNumber} {details.trainName}

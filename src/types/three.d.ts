@@ -1,12 +1,20 @@
 declare module 'three' {
   export const ACESFilmicToneMapping: number;
   export const SRGBColorSpace: string;
+  export const NoColorSpace: string;
+  export const LinearSRGBColorSpace: string;
   export const AdditiveBlending: number;
   export const NormalBlending: number;
   export const DoubleSide: number;
   export const FrontSide: number;
   export const BackSide: number;
   export const PCFShadowMap: number;
+  export const RepeatWrapping: number;
+  export const ClampToEdgeWrapping: number;
+  export const MirroredRepeatWrapping: number;
+  export const LinearFilter: number;
+  export const LinearMipmapLinearFilter: number;
+  export const NearestFilter: number;
 
   export class Color {
     constructor(color?: string | number);
@@ -41,10 +49,16 @@ declare module 'three' {
     set(x: number, y: number, z: number, order?: string): this;
   }
 
+  export class Matrix4 {
+    constructor();
+    makeTranslation(x: number, y: number, z: number): this;
+  }
+
   export class Object3D {
     position: Vector3;
     rotation: Euler;
     scale: Vector3;
+    matrix: Matrix4;
     visible: boolean;
     renderOrder: number;
     frustumCulled: boolean;
@@ -64,6 +78,8 @@ declare module 'three' {
 
   export class Scene extends Object3D {
     background: Color | Texture | null;
+    environment: Texture | null;
+    environmentIntensity: number;
     fog: Fog | FogExp2 | null;
     constructor();
   }
@@ -155,6 +171,19 @@ declare module 'three' {
     );
   }
 
+  export class LatheGeometry extends BufferGeometry {
+    constructor(points: Vector2[], segments?: number, phiStart?: number, phiLength?: number);
+  }
+
+  export class Box3 {
+    min: Vector3;
+    max: Vector3;
+    constructor(min?: Vector3, max?: Vector3);
+    setFromObject(object: Object3D): this;
+    getSize(target: Vector3): Vector3;
+    getCenter(target: Vector3): Vector3;
+  }
+
   export class Shape {
     moveTo(x: number, y: number): this;
     lineTo(x: number, y: number): this;
@@ -180,6 +209,16 @@ declare module 'three' {
 
   export class Texture {
     colorSpace: string;
+    wrapS: number;
+    wrapT: number;
+    repeat: Vector2;
+    offset: Vector2;
+    center: Vector2;
+    rotation: number;
+    anisotropy: number;
+    minFilter: number;
+    magFilter: number;
+    generateMipmaps: boolean;
     needsUpdate: boolean;
     dispose(): void;
   }
@@ -218,16 +257,32 @@ declare module 'three' {
     color: Color;
     emissive: Color;
     emissiveIntensity: number;
+    emissiveMap: Texture | null;
     roughness: number;
     metalness: number;
     map: Texture | null;
+    roughnessMap: Texture | null;
+    metalnessMap: Texture | null;
+    bumpMap: Texture | null;
+    bumpScale: number;
+    aoMap: Texture | null;
+    aoMapIntensity: number;
+    envMapIntensity: number;
     constructor(params?: {
       color?: string | number;
       emissive?: string | number;
       emissiveIntensity?: number;
+      emissiveMap?: Texture | null;
       roughness?: number;
       metalness?: number;
       map?: Texture | null;
+      roughnessMap?: Texture | null;
+      metalnessMap?: Texture | null;
+      bumpMap?: Texture | null;
+      bumpScale?: number;
+      aoMap?: Texture | null;
+      aoMapIntensity?: number;
+      envMapIntensity?: number;
       transparent?: boolean;
       opacity?: number;
       depthWrite?: boolean;
@@ -241,16 +296,27 @@ declare module 'three' {
     clearcoat: number;
     clearcoatRoughness: number;
     transmission: number;
+    ior: number;
+    reflectivity: number;
     roughness: number;
     constructor(params?: {
       color?: string | number;
       emissive?: string | number;
       emissiveIntensity?: number;
+      emissiveMap?: Texture | null;
       roughness?: number;
       metalness?: number;
+      map?: Texture | null;
+      roughnessMap?: Texture | null;
+      metalnessMap?: Texture | null;
+      bumpMap?: Texture | null;
+      bumpScale?: number;
+      envMapIntensity?: number;
       clearcoat?: number;
       clearcoatRoughness?: number;
       transmission?: number;
+      ior?: number;
+      reflectivity?: number;
       transparent?: boolean;
       opacity?: number;
       depthWrite?: boolean;
@@ -308,6 +374,14 @@ declare module 'three' {
     material: Material | Material[];
     isMesh: boolean;
     constructor(geometry?: BufferGeometry, material?: Material | Material[]);
+    dispose(): void;
+  }
+
+  export class InstancedMesh extends Mesh {
+    count: number;
+    instanceMatrix: { needsUpdate: boolean };
+    constructor(geometry: BufferGeometry, material: Material | Material[], count: number);
+    setMatrixAt(index: number, matrix: Matrix4): void;
     dispose(): void;
   }
 
@@ -391,11 +465,24 @@ declare module 'three' {
     dispose(): void;
   }
 
+  export class WebGLRenderTarget {
+    texture: Texture;
+    dispose(): void;
+  }
+
+  export class PMREMGenerator {
+    constructor(renderer: WebGLRenderer);
+    fromScene(scene: Scene, sigma?: number, near?: number, far?: number): WebGLRenderTarget;
+    compileEquirectangularShader(): void;
+    dispose(): void;
+  }
+
   export class WebGLRenderer {
     domElement: HTMLCanvasElement;
     toneMapping: number;
     toneMappingExposure: number;
     shadowMap: { enabled: boolean; type: number };
+    capabilities: { getMaxAnisotropy(): number };
     constructor(params?: {
       canvas?: HTMLCanvasElement;
       antialias?: boolean;
@@ -405,9 +492,18 @@ declare module 'three' {
     setPixelRatio(value: number): void;
     setSize(width: number, height: number, updateStyle?: boolean): void;
     setClearColor(color: string | number, alpha?: number): void;
+    compile(scene: Scene, camera: Camera): void;
     render(scene: Scene, camera: Camera): void;
     setAnimationLoop(callback: ((time: number) => void) | null): void;
     dispose(): void;
     forceContextLoss(): void;
+  }
+}
+
+declare module 'three/examples/jsm/environments/RoomEnvironment.js' {
+  import type { Scene } from 'three';
+  export class RoomEnvironment extends Scene {
+    constructor();
+    dispose(): void;
   }
 }

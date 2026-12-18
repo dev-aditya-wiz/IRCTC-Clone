@@ -18,7 +18,7 @@ import {
 import { QRCodeSVG } from 'qrcode.react';
 import { toast } from 'sonner';
 
-import { IrctcLogo } from '@/components/IrctcLogo';
+import { BharatRailLogo } from '@/components/BharatRailLogo';
 import { PassActionStrip, PerforatedTearLine } from '@/components/pnr/TactileBoardingPass';
 import { STATIONS } from '@/lib/mock-data';
 import { useTheme } from '@/context/ThemeContext';
@@ -302,11 +302,11 @@ export function UtsTicketDrawer({
                             : 'bg-white/95 border-white/20'
                         )}
                       >
-                        <IrctcLogo iconSize={22} showText={false} />
+                        <BharatRailLogo variant="icon" height={22} />
                       </div>
                       <div className="min-w-0">
                         <p className="font-mono text-[9.5px] font-bold uppercase tracking-[0.16em] text-[#F5C451]">
-                          IRCTC · UTS PASS
+                          BHARAT RAIL · UTS PASS
                         </p>
                         <p className="font-mono text-sm font-extrabold tracking-tight text-white truncate">
                           {issuedPass.kind === 'PLATFORM'
@@ -442,7 +442,7 @@ export function UtsTicketDrawer({
                     copyValue={issuedPass.ticketId}
                     copyToastMessage={`UTS Pass ${issuedPass.ticketId} copied to clipboard`}
                     whatsappText={[
-                      '*IRCTC UTS Digital Pass*',
+                      '*Bharat Rail UTS Digital Pass*',
                       `Pass ID: ${issuedPass.ticketId} (${issuedPass.kind === 'PLATFORM' ? 'Platform Ticket' : 'Unreserved II-Class'})`,
                       issuedPass.kind === 'PLATFORM'
                         ? `Station: ${issuedPass.stationName} (${issuedPass.stationCode})`
@@ -455,14 +455,14 @@ export function UtsTicketDrawer({
                         iso.replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z');
                       const summary =
                         issuedPass.kind === 'PLATFORM'
-                          ? `IRCTC Platform Pass (${issuedPass.stationCode}) · ${issuedPass.ticketId}`
-                          : `IRCTC UTS (${issuedPass.stationCode} → ${issuedPass.destinationCode}) · ${issuedPass.ticketId}`;
+                          ? `Bharat Rail Platform Pass (${issuedPass.stationCode}) · ${issuedPass.ticketId}`
+                          : `Bharat Rail UTS (${issuedPass.stationCode} → ${issuedPass.destinationCode}) · ${issuedPass.ticketId}`;
                       const icsBody = [
                         'BEGIN:VCALENDAR',
                         'VERSION:2.0',
-                        'PRODID:-//IRCTC NextGen//UTS Pass//EN',
+                        'PRODID:-//Bharat Rail//UTS Pass//EN',
                         'BEGIN:VEVENT',
-                        `UID:${issuedPass.ticketId}@irctc-nextgen.in`,
+                        `UID:${issuedPass.ticketId}@bharatrail.in`,
                         `DTSTAMP:${fmtIcs(issuedPass.issuedIso)}`,
                         `DTSTART:${fmtIcs(issuedPass.issuedIso)}`,
                         `DTEND:${fmtIcs(issuedPass.validUntilIso)}`,

@@ -1607,7 +1607,7 @@ function BookingPageContent() {
 
                 <div className="flex items-center justify-between">
                   <span className={isDark ? 'text-slate-300' : 'text-[var(--text-secondary)]'}>
-                    IRCTC Convenience Fee &amp; GST
+                    Bharat Rail Convenience Fee &amp; GST
                   </span>
                   <span className="font-semibold tabular-nums">
                     {formatInr(fareBreakdown.convenienceFeeGst)}

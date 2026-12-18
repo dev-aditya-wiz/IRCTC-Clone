@@ -102,7 +102,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDictionary> = {
     quickFind: 'Quick Find',
     support: 'Support',
     login: 'Login',
-    heroEyebrow: "India's National Railways · Next-Gen Travel",
+    heroEyebrow: "Bharat Rail · India's Next-Gen Travel",
     heroTitleLine1: 'Journey Across India,',
     heroTitleLine2: 'Reimagined.',
     heroSubtitle:
@@ -169,7 +169,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDictionary> = {
     quickFind: 'त्वरित खोज',
     support: 'सहायता',
     login: 'लॉगिन',
-    heroEyebrow: 'भारतीय राष्ट्रीय रेल · अगली पीढ़ी की यात्रा',
+    heroEyebrow: 'भारत रेल · अगली पीढ़ी की रेल यात्रा',
     heroTitleLine1: 'भारत की रेल यात्रा,',
     heroTitleLine2: 'नए अंदाज़ में।',
     heroSubtitle:
@@ -236,7 +236,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationDictionary> = {
     quickFind: 'ઝડપી શોધ',
     support: 'મદદ',
     login: 'લૉગિન',
-    heroEyebrow: 'ભારતીય રાષ્ટ્રીય રેલવે · નેક્સ્ટ-જેન મુસાફરી',
+    heroEyebrow: 'ભારત રેલ · નેક્સ્ટ-જેન રેલ મુસાફરી',
     heroTitleLine1: 'ભારતની રેલ યાત્રા,',
     heroTitleLine2: 'નવા સ્વરૂપે.',
     heroSubtitle:

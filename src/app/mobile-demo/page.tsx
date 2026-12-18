@@ -40,7 +40,7 @@ export default function MobileShowcase() {
             Stage 8 • Mobile PWA Experience
           </p>
           <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
-            IRCTC NextGen Mobile Showcase
+            Bharat Rail Mobile Showcase
           </h1>
           <p className={cn('text-xs sm:text-sm mt-1', isDark ? 'text-slate-400' : 'text-slate-600')}>
             Preview all 3 mobile PWA flows side-by-side or open the full responsive routes below.

@@ -151,7 +151,7 @@ export const SmartAnalyticsSidebar: React.FC<SmartAnalyticsSidebarProps> = ({
                   isDark ? 'text-slate-300' : 'text-slate-600'
                 )}
               >
-                IRCTC Covered — If Leg 1 is delayed, alternate transport or full refund is automatically initiated.
+                Bharat Rail Covered — If Leg 1 is delayed, alternate transport or full refund is automatically initiated.
               </p>
             </div>
           </div>

@@ -85,7 +85,7 @@ const CATEGORIES: ReadonlyArray<{
   {
     id: 'Catering Issue',
     subtitle: 'Meal quality, hygiene, or pantry overcharge',
-    assignedUnit: 'IRCTC Pantry Manager',
+    assignedUnit: 'Bharat Rail Pantry Manager',
     etaLabel: '~15 mins response',
     icon: UtensilsCrossed,
   },

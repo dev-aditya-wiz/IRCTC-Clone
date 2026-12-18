@@ -5,6 +5,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Menu, Moon, Search, Sun, Ticket, Train, X } from 'lucide-react';
+import { BharatRailLogo } from '@/components/BharatRailLogo';
 import { useTheme } from '@/context/ThemeContext';
 
 const NAV_ITEMS: ReadonlyArray<{
@@ -64,18 +65,8 @@ function NavbarInner() {
 
         <div className="flex items-center justify-between gap-4 h-16">
           {/* Logo */}
-          <Link href="/" className="flex items-center gap-2.5 shrink-0">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#0F1E3D] dark:bg-[#E8C166]/20 text-white dark:text-[#E8C166] shrink-0">
-              <Train size={18} />
-            </div>
-            <div className="text-left leading-tight whitespace-nowrap">
-              <span className="block text-[14px] font-bold text-slate-900 dark:text-white tracking-tight">
-                IRCTC NEXTGEN
-              </span>
-              <span className="block text-[10px] text-slate-500 dark:text-slate-400 uppercase tracking-wider font-medium">
-                Indian Railways
-              </span>
-            </div>
+          <Link href="/" aria-label="Bharat Rail Home" className="flex items-center shrink-0">
+            <BharatRailLogo variant="compact" className="h-9 sm:h-10 w-auto" />
           </Link>
 
           {/* Primary nav */}

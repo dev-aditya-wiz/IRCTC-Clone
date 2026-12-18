@@ -111,7 +111,7 @@ function parseNaturalQuery(raw: string, currentTheme: 'light' | 'dark'): ParsedI
     return {
       kind: 'theme',
       label: 'Switch to Light Mode',
-      subtitle: 'NextGen Clean (#F4F7FC warm canvas & #0F1E3D railway navy)',
+      subtitle: 'Bharat Rail Clean (#F4F7FC warm canvas & #0F1E3D railway navy)',
       target: 'light',
       badge: 'Theme',
     };
@@ -359,7 +359,7 @@ export function CommandFinder({
             }`}
           >
             <Command
-              label="IRCTC Travel Command Bar"
+              label="Bharat Rail Travel Command Bar"
               value={selectedValue}
               onValueChange={setSelectedValue}
               loop
@@ -492,12 +492,12 @@ export function CommandFinder({
                     <span>1-Stop Connecting Routes · NDLS → AGC → MMCT</span>
                   </Command.Item>
                   <Command.Item
-                    value="IRCTC Station Hub Lounges & Retiring Rooms"
+                    value="Bharat Rail Station Hub Lounges & Retiring Rooms"
                     onSelect={() => navigate('/station-hub')}
                     className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm cursor-pointer aria-selected:bg-slate-100 dark:aria-selected:bg-white/10"
                   >
                     <Building2 size={15} className="text-[#D96B27]" />
-                    <span>IRCTC Station Hub · Lounges &amp; Cloakrooms</span>
+                    <span>Bharat Rail Station Hub · Lounges &amp; Cloakrooms</span>
                   </Command.Item>
                 </Command.Group>
 
@@ -561,7 +561,7 @@ export function CommandFinder({
                   isDark ? 'border-[#E8C166]/15 bg-[#0B1120]/70' : 'border-slate-100 bg-[#F4F7FC]'
                 }`}
               >
-                <span>IRCTC Travel Command Bar</span>
+                <span>Bharat Rail Travel Command Bar</span>
                 <span className="font-mono text-[10.5px] tracking-tight tabular-nums">
                   ↑↓ Navigate · ↵ Open · Esc Close
                 </span>

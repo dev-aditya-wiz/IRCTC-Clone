@@ -145,7 +145,7 @@ export function AiAssistantSheet() {
           {
             id: `err_${Date.now()}`,
             role: 'assistant',
-            content: 'Network hiccup reaching IRCTC AI Assistant. Please retry in a moment.',
+            content: 'Network hiccup reaching Bharat Rail AI Assistant. Please retry in a moment.',
             timestamp: 'Now',
           },
         ]);
@@ -510,7 +510,7 @@ export function AiAssistantSheet() {
       <button
         type="button"
         onClick={() => openAssistant()}
-        aria-label="Open IRCTC AI Assistant"
+        aria-label="Open Bharat Rail AI Assistant"
         className={cn(
           'hidden md:inline-flex fixed bottom-6 right-6 z-40 items-center gap-2.5 rounded-full px-4 py-3 text-xs font-bold shadow-xl border transition-transform hover:scale-[1.03] active:scale-[0.97] cursor-pointer',
           isDark
@@ -527,7 +527,7 @@ export function AiAssistantSheet() {
         <Drawer.Portal>
           <Drawer.Overlay className="fixed inset-0 z-50 bg-black/55 backdrop-blur-xs" />
           <Drawer.Content
-            aria-label="IRCTC AI Assistant"
+            aria-label="Bharat Rail AI Assistant"
             className={cn(
               'fixed bottom-0 inset-x-0 md:inset-auto md:right-6 md:bottom-6 md:w-[440px] z-50 flex flex-col rounded-t-3xl md:rounded-2xl border shadow-2xl max-h-[86dvh] md:max-h-[82vh] pb-safe outline-none',
               isDark
@@ -563,7 +563,7 @@ export function AiAssistantSheet() {
                 </div>
                 <div>
                   <Drawer.Title className="text-sm font-extrabold tracking-tight">
-                    IRCTC AI Assistant
+                    Bharat Rail AI Assistant
                   </Drawer.Title>
                   <Drawer.Description
                     className={cn('text-[11px]', isDark ? 'text-slate-400' : 'text-slate-500')}

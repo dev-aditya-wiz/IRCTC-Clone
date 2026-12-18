@@ -14,7 +14,7 @@ export async function POST(req: NextRequest) {
     const parsed = loginSchema.safeParse(body);
     if (!parsed.success) {
       return NextResponse.json(
-        { error: 'Please enter a valid IRCTC ID/email and password or 6-digit OTP.' },
+        { error: 'Please enter a valid Bharat Rail ID/email and password or 6-digit OTP.' },
         { status: 400 }
       );
     }
@@ -27,7 +27,7 @@ export async function POST(req: NextRequest) {
 
     if (!user) {
       return NextResponse.json(
-        { error: 'Invalid credentials. Try rohan.kapoor@irctc-nextgen.in / Tatkal@2026 (or OTP 123456).' },
+        { error: 'Invalid credentials. Try rohan.kapoor@bharatrail.in / Tatkal@2026 (or OTP 123456).' },
         { status: 401 }
       );
     }

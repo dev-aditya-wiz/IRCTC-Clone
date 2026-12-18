@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { queryDb } from '@/lib/db';
 import {
   CONNECTING_ROUTES_PLAN,
+  computeEffectiveBufferMinutes,
   type ConnectingRoutePlan,
   type ConnectingRoutesApiResponse,
 } from '@/lib/connecting-routes-data';
@@ -68,14 +69,12 @@ function formatMinutesLabel(totalMinutes: number): string {
   return `${hrs}h ${String(mins).padStart(2, '0')}m`;
 }
 
-function format12HourTime(hhmm: string): string {
+function format24HourTime(hhmm: string): string {
   const [hRaw, mRaw] = hhmm.split(':');
   const h = Number.parseInt(hRaw ?? '0', 10);
   const m = Number.parseInt(mRaw ?? '0', 10);
   if (Number.isNaN(h) || Number.isNaN(m)) return hhmm;
-  const suffix = h >= 12 ? 'PM' : 'AM';
-  const h12 = h % 12 === 0 ? 12 : h % 12;
-  return `${String(h12).padStart(2, '0')}:${String(m).padStart(2, '0')} ${suffix}`;
+  return `${String(((h % 24) + 24) % 24).padStart(2, '0')}:${String(((m % 60) + 60) % 60).padStart(2, '0')}`;
 }
 
 function parseClockMinutes(hhmm: string): number {
@@ -209,12 +208,16 @@ export async function GET(request: NextRequest) {
         totalDistance: `${totalDist.toLocaleString('en-IN')} km`,
         bufferDuration: formatMinutesLabel(row.buffer_minutes),
         bufferMinutes: row.buffer_minutes,
+        effectiveBufferMinutes: computeEffectiveBufferMinutes(
+          row.buffer_minutes,
+          template.leg1.liveStatus.delayMinutes
+        ),
         bufferStationName: `${row.hub_name} (${row.hub_code})`,
-        bufferPlatform: `${row.leg1_platform} to ${row.leg2_platform}`,
+        bufferPlatform: `${row.leg1_platform} → ${row.leg2_platform}`,
         bufferLabelShort:
           row.leg1_platform === row.leg2_platform
             ? `Same Platform (${row.leg1_platform})`
-            : `${row.leg1_platform} to ${row.leg2_platform}`,
+            : `${row.leg1_platform} → ${row.leg2_platform}`,
         isRecommended: idx === 0,
         leg1DistanceKm: row.leg1_distance_km,
         leg2DistanceKm: row.leg2_distance_km,
@@ -226,8 +229,8 @@ export async function GET(request: NextRequest) {
           fromStation: from,
           toStation: row.hub_code,
           toStationName: row.hub_name,
-          departureTime: format12HourTime(row.leg1_dep_time),
-          arrivalTime: format12HourTime(row.leg1_arr_time),
+          departureTime: format24HourTime(row.leg1_dep_time),
+          arrivalTime: format24HourTime(row.leg1_arr_time),
           duration: formatMinutesLabel(leg1Mins),
           classCode: row.leg1_class_code ?? template.leg1.classCode,
           className: row.leg1_class_name ?? template.leg1.className,
@@ -241,8 +244,8 @@ export async function GET(request: NextRequest) {
           fromStation: row.hub_code,
           fromStationName: row.hub_name,
           toStation: to,
-          departureTime: format12HourTime(row.leg2_dep_time),
-          arrivalTime: format12HourTime(row.leg2_arr_time),
+          departureTime: format24HourTime(row.leg2_dep_time),
+          arrivalTime: format24HourTime(row.leg2_arr_time),
           duration: formatMinutesLabel(leg2Mins),
           classCode: row.leg2_class_code ?? template.leg2.classCode,
           className: row.leg2_class_name ?? template.leg2.className,
@@ -302,11 +305,16 @@ export async function GET(request: NextRequest) {
       const dbMatch = savedRows.find((r) => r.hub_station_code === fallback.hubStationCode);
       if (!dbMatch) return fallback;
       const bufMins = parseMinutesFromDuration(dbMatch.buffer_duration);
+      const effectiveBufMins = bufMins > 0 ? bufMins : fallback.bufferMinutes;
       return {
         ...fallback,
         id: dbMatch.id,
         bufferDuration: dbMatch.buffer_duration,
-        bufferMinutes: bufMins > 0 ? bufMins : fallback.bufferMinutes,
+        bufferMinutes: effectiveBufMins,
+        effectiveBufferMinutes: computeEffectiveBufferMinutes(
+          effectiveBufMins,
+          fallback.leg1.liveStatus.delayMinutes
+        ),
         bufferPlatform: dbMatch.buffer_platform_note,
         historicalOnTime: dbMatch.historical_on_time,
         totalDuration: dbMatch.total_duration,

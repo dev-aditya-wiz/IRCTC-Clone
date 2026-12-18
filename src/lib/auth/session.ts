@@ -35,7 +35,7 @@ interface RefreshFallbackRecord {
 const DEMO_FALLBACK_USER: AuthUser = {
   id: 'user_rohan_1',
   irctcId: 'ROHAN_K94',
-  email: 'rohan.kapoor@irctc-nextgen.in',
+  email: 'rohan.kapoor@bharatrail.in',
   fullName: 'Rohan Kapoor',
   role: 'passenger',
 };
@@ -101,6 +101,7 @@ export async function authenticateCredentials(
 
   // Fallback for local preview when PostgreSQL isn't running yet
   const isDemoId =
+    normalized === 'rohan.kapoor@bharatrail.in' ||
     normalized === 'rohan.kapoor@irctc-nextgen.in' ||
     normalized === 'rohan_k94' ||
     normalized === 'rohan_sharma' ||

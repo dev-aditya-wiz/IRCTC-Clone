@@ -32,7 +32,7 @@ export function RWalletCard() {
 
   return (
     <aside
-      aria-label="IRCTC R-Wallet"
+      aria-label="Bharat Rail R-Wallet"
       className={cn(
         'premium-card p-5 space-y-5 lg:sticky lg:top-24',
         isDark
@@ -60,7 +60,7 @@ export function RWalletCard() {
                 isDark ? 'text-[#E8C166]' : 'text-[#D97706]'
               )}
             >
-              IRCTC R-Wallet
+              Bharat Rail R-Wallet
             </span>
             <h2 className="text-base font-extrabold tracking-tight">
               Instant Rail Pay

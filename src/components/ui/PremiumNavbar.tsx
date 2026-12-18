@@ -14,7 +14,6 @@ import {
   Check,
   Globe,
 } from 'lucide-react';
-import { useTheme } from '@/context/ThemeContext';
 import { useAuth } from '@/context/AuthContext';
 import {
   LANGUAGE_OPTIONS,
@@ -23,7 +22,7 @@ import {
   type LanguageCode,
   type TranslationDictionary,
 } from '@/context/LanguageContext';
-import { IrctcLogo } from '@/components/IrctcLogo';
+import { BharatRailLogo } from '@/components/BharatRailLogo';
 import ThemeToggle from '@/components/ui/ThemeToggle';
 import { CommandFinder } from '@/components/ui/CommandFinder';
 import { ActiveJourneyStrip } from '@/components/ui/ActiveJourneyStrip';
@@ -85,10 +84,8 @@ function StableTranslatedText({
 }
 
 function PremiumNavbarInner() {
-  const { theme } = useTheme();
   const { user, logout, isRefreshing } = useAuth();
   const { language, setLanguage, t } = useLanguage();
-  const isDark = theme === 'dark';
   const pathname = usePathname();
 
   const [drawerOpen, setDrawerOpen] = useState(false);
@@ -137,13 +134,9 @@ function PremiumNavbarInner() {
     <>
       <header
         className={`sticky top-0 left-0 right-0 z-50 transition-[background-color,border-color,box-shadow] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] ${
-          isDark
-            ? scrolled
-              ? 'bg-[#060D1F]/90 backdrop-blur-xl border-b border-[#94C5FF]/20 shadow-[0_8px_28px_-6px_rgba(0,0,0,0.55)]'
-              : 'bg-[#060D1F]/88 backdrop-blur-md border-b border-[#94C5FF]/14'
-            : scrolled
-              ? 'bg-white/92 backdrop-blur-xl border-b border-[#0B2559]/10 shadow-[0_6px_24px_-6px_rgba(11,37,89,0.08)]'
-              : 'bg-white/95 backdrop-blur-md border-b border-[#DCE5F2]'
+          scrolled
+            ? 'bg-white/90 dark:bg-[#060D1F]/90 backdrop-blur-xl border-b border-slate-200/80 dark:border-slate-800/80 shadow-[0_6px_24px_-6px_rgba(11,37,89,0.08)] dark:shadow-[0_8px_28px_-6px_rgba(0,0,0,0.55)]'
+            : 'bg-white/90 dark:bg-[#060D1F]/90 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800/80'
         }`}
       >
         <nav aria-label="Primary navigation" className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -154,18 +147,14 @@ function PremiumNavbarInner() {
                 <Link
                   href="/"
                   aria-label="Back to home"
-                  className={`flex items-center justify-center h-9 w-9 rounded-full border transition-colors shrink-0 ${
-                    isDark
-                      ? 'border-[#F5C451]/30 text-[#F5C451] hover:bg-white/5'
-                      : 'border-[#DCE5F2] text-[#0B2559] hover:bg-[#F4F7FC]'
-                  }`}
+                  className="flex items-center justify-center h-9 w-9 rounded-full border transition-colors shrink-0 border-slate-200/80 text-[#0B2559] hover:bg-[#F4F7FC] dark:border-slate-800/80 dark:text-[#F5C451] dark:hover:bg-white/5"
                 >
                   <ArrowLeft size={16} />
                 </Link>
               )}
 
-              <Link href="/" aria-label="IRCTC Home" className="shrink-0 whitespace-nowrap">
-                <IrctcLogo iconSize={34} layout="horizontal" variant="compact" />
+              <Link href="/" aria-label="Bharat Rail Home" className="shrink-0 whitespace-nowrap flex items-center">
+                <BharatRailLogo variant="compact" className="h-9 sm:h-10 w-auto" />
               </Link>
 
               {/* Desktop nav links */}
@@ -190,12 +179,8 @@ function PremiumNavbarInner() {
                       data-active={isActive ? 'true' : undefined}
                       className={`rail-nav-link px-2 py-2 text-[13px] font-medium transition-colors duration-200 whitespace-nowrap shrink-0 items-center ${bpClass} ${
                         isActive
-                          ? isDark
-                            ? 'text-[#F5C451] font-semibold'
-                            : 'text-[#0B2559] font-semibold'
-                          : isDark
-                            ? 'text-slate-300 hover:text-white'
-                            : 'text-[#435574] hover:text-[#0B2559]'
+                          ? 'text-[#0B2559] dark:text-[#F5C451] font-semibold'
+                          : 'text-[#0B2559]/75 hover:text-[#0B2559] dark:text-[#F8FAFC]/80 dark:hover:text-[#F8FAFC]'
                       }`}
                     >
                       <StableTranslatedText labelKey={link.labelKey} value={t[link.labelKey]} />
@@ -211,32 +196,20 @@ function PremiumNavbarInner() {
                 type="button"
                 onClick={() => setFinderOpen(true)}
                 aria-label="Open natural-language command finder"
-                className={`group inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium border transition-all duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] hover:-translate-y-0.5 active:scale-[0.97] cursor-pointer whitespace-nowrap shrink-0 ${
-                  isDark
-                    ? 'border-[#94C5FF]/25 bg-white/5 text-slate-200 hover:border-[#F5C451]/60 hover:bg-white/[0.08]'
-                    : 'border-[#DCE5F2] bg-[var(--bg-canvas)] text-[#435574] hover:border-[#0B2559]/25 hover:text-[#0B2559] hover:bg-white hover:shadow-xs'
-                }`}
+                className="group inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium border transition-all duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] hover:-translate-y-0.5 active:scale-[0.97] cursor-pointer whitespace-nowrap shrink-0 border-slate-200/80 bg-[var(--bg-canvas)] text-[#0B2559] hover:border-[#0B2559]/25 hover:bg-white hover:shadow-xs dark:border-slate-800/80 dark:bg-white/5 dark:text-[#F8FAFC] dark:hover:border-[#F5C451]/60 dark:hover:bg-white/[0.08]"
               >
                 <Search size={14} className="shrink-0" />
                 <span className="hidden xl:inline-grid items-center justify-items-start">
                   <StableTranslatedText labelKey="quickFind" value={t.quickFind} />
                 </span>
-                <kbd
-                  className={`hidden sm:inline-block px-1.5 py-0.5 rounded border text-[10px] font-mono whitespace-nowrap shrink-0 transition-all duration-150 group-active:translate-y-[1px] group-active:shadow-none ${
-                    isDark
-                      ? 'bg-white/10 text-[#F5C451] border-transparent shadow-[0_1px_0_rgba(0,0,0,0.55)]'
-                      : 'bg-white text-[#435574] border-[#DCE5F2] shadow-[0_1px_0_rgba(11,37,89,0.12)]'
-                  }`}
-                >
+                <kbd className="hidden sm:inline-block px-1.5 py-0.5 rounded border text-[10px] font-mono whitespace-nowrap shrink-0 transition-all duration-150 group-active:translate-y-[1px] group-active:shadow-none bg-white text-[#0B2559] border-slate-200/80 shadow-[0_1px_0_rgba(11,37,89,0.12)] dark:bg-white/10 dark:text-[#F5C451] dark:border-slate-800/80 dark:shadow-[0_1px_0_rgba(0,0,0,0.55)]">
                   ⌘K
                 </kbd>
               </button>
 
               <a
                 href="tel:139"
-                className={`hidden xl:inline-flex items-center gap-1 text-[13px] font-medium transition-colors whitespace-nowrap shrink-0 ${
-                  isDark ? 'text-slate-300 hover:text-[#F5C451]' : 'text-[#435574] hover:text-[#0B2559]'
-                }`}
+                className="hidden xl:inline-flex items-center gap-1 text-[13px] font-medium transition-colors whitespace-nowrap shrink-0 text-[#0B2559]/80 hover:text-[#0B2559] dark:text-[#F8FAFC]/80 dark:hover:text-[#F5C451]"
               >
                 <StableTranslatedText labelKey="support" value={t.support} />
               </a>
@@ -249,11 +222,7 @@ function PremiumNavbarInner() {
                   aria-haspopup="listbox"
                   aria-expanded={langMenuOpen}
                   aria-label="Switch interface language"
-                  className={`w-[86px] inline-flex items-center justify-between gap-1 px-2.5 py-1.5 rounded-full border text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
-                    isDark
-                      ? 'border-[#94C5FF]/25 bg-white/5 text-slate-200 hover:border-[#F5C451]/55'
-                      : 'border-[#DCE5F2] bg-white text-[#0B2559] hover:border-[#0B2559]/25'
-                  }`}
+                  className="w-[86px] inline-flex items-center justify-between gap-1 px-2.5 py-1.5 rounded-full border text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 border-slate-200/80 bg-white text-[#0B2559] hover:border-[#0B2559]/25 dark:border-slate-800/80 dark:bg-white/5 dark:text-[#F8FAFC] dark:hover:border-[#F5C451]/55"
                 >
                   <span className="truncate">{currentLangOption.shortLabel}</span>
                   <ChevronDown
@@ -268,11 +237,7 @@ function PremiumNavbarInner() {
                   <div
                     role="listbox"
                     aria-label="Language options"
-                    className={`absolute right-0 mt-2 w-44 rounded-xl border p-1.5 shadow-xl z-50 ${
-                      isDark
-                        ? 'bg-[#0E1A33] border-[#94C5FF]/25 text-[#F8FAFC]'
-                        : 'bg-white border-[#DCE5F2] text-[#0B1F47]'
-                    }`}
+                    className="absolute right-0 mt-2 w-44 rounded-xl border p-1.5 shadow-xl z-50 bg-white border-slate-200/80 text-[#0B2559] dark:bg-[#0E1A33] dark:border-slate-800/80 dark:text-[#F8FAFC]"
                   >
                     {LANGUAGE_OPTIONS.map((opt) => {
                       const active = opt.code === language;
@@ -285,12 +250,8 @@ function PremiumNavbarInner() {
                           onClick={() => handleLanguageSelect(opt.code)}
                           className={`w-full flex items-center justify-between gap-2 px-3 py-2 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
                             active
-                              ? isDark
-                                ? 'bg-[#F5C451]/15 text-[#F5C451]'
-                                : 'bg-[var(--bg-canvas)] text-[#0B2559] ring-1 ring-[#EA580C]/35'
-                              : isDark
-                                ? 'text-slate-300 hover:bg-white/5'
-                                : 'text-[#435574] hover:bg-[var(--bg-canvas)]'
+                              ? 'bg-[var(--bg-canvas)] text-[#0B2559] ring-1 ring-[#EA580C]/35 dark:bg-[#F5C451]/15 dark:text-[#F5C451] dark:ring-0'
+                              : 'text-[#435574] hover:bg-[var(--bg-canvas)] dark:text-slate-300 dark:hover:bg-white/5'
                           }`}
                         >
                           <span className="flex items-center gap-2">
@@ -300,7 +261,7 @@ function PremiumNavbarInner() {
                           {active && (
                             <Check
                               size={13}
-                              className={isDark ? 'text-[#F5C451]' : 'text-[#EA580C]'}
+                              className="text-[#EA580C] dark:text-[#F5C451]"
                             />
                           )}
                         </button>
@@ -316,11 +277,7 @@ function PremiumNavbarInner() {
                 <div className="flex items-center gap-2 shrink-0">
                   <div
                     title={`Silent session active (${user.irctcId})`}
-                    className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold border whitespace-nowrap shrink-0 ${
-                      isDark
-                        ? 'border-[#F5C451]/30 bg-[#0E1A33] text-[#F5C451]'
-                        : 'border-[#DCE5F2] bg-[var(--bg-canvas)] text-[#0B2559]'
-                    }`}
+                    className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold border whitespace-nowrap shrink-0 border-slate-200/80 bg-[var(--bg-canvas)] text-[#0B2559] dark:border-[#F5C451]/30 dark:bg-[#0E1A33] dark:text-[#F5C451]"
                   >
                     <ShieldCheck
                       size={14}
@@ -333,11 +290,7 @@ function PremiumNavbarInner() {
                     onClick={() => void logout()}
                     aria-label="Sign out"
                     title="Sign out"
-                    className={`p-2 rounded-full border transition-colors cursor-pointer shrink-0 ${
-                      isDark
-                        ? 'border-[#94C5FF]/20 text-slate-300 hover:text-white hover:bg-white/5'
-                        : 'border-[#DCE5F2] text-slate-500 hover:text-[#0B2559] hover:bg-[var(--bg-canvas)]'
-                    }`}
+                    className="p-2 rounded-full border transition-colors cursor-pointer shrink-0 border-slate-200/80 text-slate-500 hover:text-[#0B2559] hover:bg-[var(--bg-canvas)] dark:border-slate-800/80 dark:text-slate-300 dark:hover:text-white dark:hover:bg-white/5"
                   >
                     <LogOut size={14} />
                   </button>
@@ -345,9 +298,7 @@ function PremiumNavbarInner() {
               ) : (
                 <Link
                   href="/login"
-                  className={`rail-track-btn inline-flex items-center gap-2 px-4 py-2 rounded-full text-[13px] font-bold whitespace-nowrap shrink-0 ${
-                    isDark ? 'gold-gradient-btn' : 'navy-btn'
-                  }`}
+                  className="rail-track-btn navy-btn inline-flex items-center gap-2 px-4 py-2 rounded-full text-[13px] font-bold whitespace-nowrap shrink-0"
                 >
                   <User size={14} className="shrink-0" />
                   <StableTranslatedText labelKey="login" value={t.login} />
@@ -359,11 +310,7 @@ function PremiumNavbarInner() {
                 aria-label="Open passenger account & hub menu"
                 aria-expanded={drawerOpen}
                 onClick={() => setDrawerOpen(true)}
-                className={`inline-flex items-center justify-center h-9 w-9 rounded-full border transition-colors cursor-pointer shrink-0 ${
-                  isDark
-                    ? 'border-[#94C5FF]/25 bg-white/5 text-slate-200 hover:border-[#F5C451]/60 hover:bg-white/10'
-                    : 'border-[#DCE5F2] bg-white text-[#0B2559] hover:border-[#0B2559]/25 hover:bg-[var(--bg-canvas)]'
-                }`}
+                className="inline-flex items-center justify-center h-9 w-9 rounded-full border transition-colors cursor-pointer shrink-0 border-slate-200/80 bg-white text-[#0B2559] hover:border-[#0B2559]/25 hover:bg-[var(--bg-canvas)] dark:border-slate-800/80 dark:bg-white/5 dark:text-[#F8FAFC] dark:hover:border-[#F5C451]/60 dark:hover:bg-white/10"
               >
                 <Menu size={18} />
               </button>
@@ -383,7 +330,11 @@ function PremiumNavbarInner() {
 
 export function PremiumNavbar() {
   return (
-    <Suspense fallback={<div className="h-16 border-b border-slate-200/60" />}>
+    <Suspense
+      fallback={
+        <div className="h-16 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/90 dark:bg-[#060D1F]/90" />
+      }
+    >
       <PremiumNavbarInner />
     </Suspense>
   );

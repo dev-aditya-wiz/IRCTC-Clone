@@ -85,7 +85,7 @@ function runLocalRailIntentEngine(rawMessage: string): {
   ) {
     const pnrDetails = getPnrCommandDetails('4829104821');
     return {
-      reply: `Here are top-rated IRCTC E-Catering options for delivery straight to Coach ${pnrDetails.coach}, Berth ${pnrDetails.berth} when ${pnrDetails.trainNumber} arrives at Surat (ST) at ${pnrDetails.nextHaltEta} (${pnrDetails.platform}):`,
+      reply: `Here are top-rated Bharat Rail E-Catering options for delivery straight to Coach ${pnrDetails.coach}, Berth ${pnrDetails.berth} when ${pnrDetails.trainNumber} arrives at Surat (ST) at ${pnrDetails.nextHaltEta} (${pnrDetails.platform}):`,
       cards: [
         {
           kind: 'catering',
@@ -410,7 +410,7 @@ async function tryEnhanceReplyWithGemini(
               role: 'user',
               parts: [
                 {
-                  text: `You are IRCTC NextGen AI Rail Assistant. Keep replies under 2 concise, warm sentences using only the verified rail facts below (do not invent train numbers, PNRs, or prices).\nUser question: ${userMessage}\nVerified facts: ${localReply}\nStructured cards attached: ${JSON.stringify(cards)}`,
+                  text: `You are Bharat Rail AI Assistant. Keep replies under 2 concise, warm sentences using only the verified rail facts below (do not invent train numbers, PNRs, or prices).\nUser question: ${userMessage}\nVerified facts: ${localReply}\nStructured cards attached: ${JSON.stringify(cards)}`,
                 },
               ],
             },

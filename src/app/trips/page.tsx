@@ -64,14 +64,14 @@ interface RefundTrackerRecord {
   refundAmount: number;
   refundModeLabel: string;
   referenceId: string;
-  /** 0 = Ticket Cancelled, 1 = IRCTC Verified, 2 = Bank Settlement, 3 = Credited */
+  /** 0 = Ticket Cancelled, 1 = Bharat Rail Verified, 2 = Bank Settlement, 3 = Credited */
   stageIndex: 0 | 1 | 2 | 3;
   stageTimestamps: [string, string, string, string];
 }
 
 const REFUND_STAGES = [
   'Ticket Cancelled',
-  'IRCTC Verified',
+  'Bharat Rail Verified',
   'Bank Settlement',
   'Credited',
 ] as const;
@@ -196,7 +196,7 @@ const INITIAL_REFUNDS: RefundTrackerRecord[] = [
     dateLabel: '12 Dec 2026',
     reasonBadge: 'Auto-Refund · R-Wallet',
     refundAmount: 1380,
-    refundModeLabel: 'IRCTC R-Wallet Instant Credit',
+    refundModeLabel: 'Bharat Rail R-Wallet Instant Credit',
     referenceId: 'RF-59011284',
     stageIndex: 3,
     stageTimestamps: [
@@ -267,7 +267,7 @@ function TripsHubContent() {
       refundAmount: submission.claimAmount,
       refundModeLabel:
         submission.refundMode === 'RWALLET'
-          ? 'IRCTC R-Wallet (Fast-Track)'
+          ? 'Bharat Rail R-Wallet (Fast-Track)'
           : 'Original UPI / Bank Account',
       referenceId: tdrRef,
       stageIndex: 1,
@@ -836,7 +836,7 @@ function TripsHubContent() {
                       <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                         <span className="text-[var(--text-muted)] inline-flex items-center gap-1.5">
                           <ShieldCheck size={13} className="text-emerald-500" />
-                          CRIS / IRCTC Automated Settlement Audit Trail
+                          Bharat Rail Automated Settlement Audit Trail
                         </span>
 
                         {!isCredited && (

@@ -47,7 +47,7 @@ const TDR_REASONS: ReadonlyArray<{
   {
     key: 'DELAY_3H',
     label: 'Train Delay > 3 Hours (Passenger Not Travelled)',
-    desc: '100% full fare refund under IRCTC late-running rule.',
+    desc: '100% full fare refund under Bharat Rail late-running rule.',
     refundPct: 1,
   },
   {
@@ -167,7 +167,7 @@ export function FileTdrModal({
                 File Ticket Deposit Receipt (TDR)
               </h2>
               <p className="text-[11px] text-[var(--text-muted)]">
-                Online Refund Claim · IRCTC Automated Verification
+                Online Refund Claim · Bharat Rail Automated Verification
               </p>
             </div>
           </div>
